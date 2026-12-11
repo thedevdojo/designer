@@ -4,13 +4,14 @@ What fills the gap when real content has not been supplied — faces, names, bac
 
 ## The source ladder
 
-Work down the list and stop at the first rung that applies. Say which rung you used in your status line or hand-off.
+Work down the list and stop at the first rung that applies. Say which rung you used in your status line or hand-off. The full version, with the shot list every picture starts from, is [process/images.md](../process/images.md).
 
-1. **Real assets first.** Anything the owner or the project already has — their logo, their photos, team portraits, files already under `public/` — beats any stand-in. Look before you generate or hotlink.
-2. **An image generator, when you have one.** If your session offers an image-generation tool (some load on demand, so search your tool list before concluding there is none), generate the asset instead of hotlinking: portraits, hero and block photographs, backdrops and textures all come out on-brand, in the palette relation and at the slot's ratio. If you have none, do not ask for one and do not stall — go to rung 3.
-3. **Public fallbacks, or draw it.** The catalog below, or an asset authored in markup, SVG and CSS.
+1. **Real assets first.** Anything the owner or the project already has — their logo, their photos, team portraits, files already under `public/` — beats any stand-in. Look before you generate or search.
+2. **An image generator, when one is available and allowed.** If the session offers an image-generation tool (some load on demand, so search your tool list before concluding there is none) and the host's settings and budget permit it, generate original pictures for illustrative and decorative slots: on-brand, in the palette relation, at the slot's ratio. A generator is never required. If you have none, do not ask for one and do not stall — go to rung 3.
+3. **A licensed catalog picture.** The bundled pack and any catalog the host connects, chosen with `node scripts/pick-photo.mjs` so the match is strong and nothing repeats; copied into the project with its source, licence and credit recorded.
+4. **An honest slot, a drawn asset, or a composition without the picture.** A labelled, replaceable frame the owner will fill; an asset authored in markup, SVG and CSS; or a direction that carries itself on type and colour.
 
-Whatever the rung: a stand-in is a stand-in. Names suit any face, a generated person is never presented as a real one, and a stand-in never reads as a factual claim — an award, a press quote, a real company's endorsement.
+Whatever the rung: a stand-in is a stand-in. Names suit any face, a generated or stock person is never presented as a real one, a real business's staff, premises and products are shown only in pictures it supplied, and a stand-in never reads as a factual claim — an award, a press quote, a real company's endorsement.
 
 ## Hotlink or copy?
 
@@ -25,10 +26,10 @@ Whatever the rung: a stand-in is a stand-in. Names suit any face, a generated pe
 | Missing | Stand-in | Source |
 |---|---|---|
 | Product UI — dashboard, inbox, app window | Drawn in markup with token utilities and plausible data, inside a window frame (`bg-card`, `border-border-strong`, the page radius, its one shadow recipe). Sharp at any size, retunes with the tokens, easy to edit. | none — never a screenshot service, never a photo of a laptop |
-| The site's own logo | An inline SVG mark using `currentColor` (one or two `<path>`s, legible at 24px) beside the site name set as text; the same mark in header, footer and favicon. An image generator may draft a concept to trace; the raster never ships. | none — never an icon-library glyph, an emoji, or an image-model logo |
+| The site's own logo | A simple vector mark drawn for this site, `currentColor` only, beside the site name set as text; the same geometry in header, footer and favicon. If it does not read at 16px, a wordmark and an initial favicon ([marks.md](marks.md)). An image generator may draft a concept to redraw; the raster never ships. | none — never an icon-library glyph, an emoji, an image-model logo, or one of the bundled style references used as is |
 | Customer or partner logos | Invented wordmarks set as text in two or three weights with a small geometric SVG mark, all `text-muted-foreground/80` ([Social proof](../standards/social-proof.md)). Names like Looply, Orbital, Relay, Axiom, Quirk, Pinelabs. Real brand marks (`https://cdn.simpleicons.org/{slug}/{hex}`) only where a real integration is the content ("works with GitHub"), never as social proof. | none |
-| Small photos of people | Rung 2: a generated portrait — anonymous head-and-shoulders, plain background, one lighting setup across the set, 1:1 — saved into the project. Rung 3: a hotlinked avatar from **one** host below, a different id per person. | `avatars` |
-| Large portraits, interiors, food, product shots, a painted or textured backdrop | Rung 2: generated for this design at the slot's ratio (see Generating images, below). Rung 3: choose a direction that needs no photograph — type, colour, drawn detail. Not a stock photo. | `generated` |
+| Small photos of people (templates and mockups only) | Rung 2: a generated portrait — anonymous head-and-shoulders, plain background, one lighting setup across the set, 1:1 — saved into the project. Otherwise a hotlinked avatar from **one** host below, a different id per person. | `avatars` |
+| Large portraits, interiors, food, product shots, a painted or textured backdrop | Rung 2: generated for this design at the slot's ratio (see Generating images, below). Rung 3: a strong match from the catalog, never a near miss. Rung 4: a labelled slot, or a direction that needs no photograph — type, colour, drawn detail. For a real business's own rooms, dishes, products or people: its own photographs, or the slot. | `generated`, `catalog` |
 | A gradient or haze behind content | CSS first — token gradients, radial layers, an inline-SVG `feTurbulence` grain. Zero bytes, sharp, retunes. A generated raster only when the design needs a texture CSS cannot give. | `drawn` |
 | Names for stand-in people | Names that suit any face (list below) | — |
 | Headlines, body copy, numbers | Written as shipped product copy (see [Microcopy](../standards/microcopy.md)). No lorem, US dollars, US places. | — |
@@ -50,7 +51,7 @@ Only when rung 2 applies. Whatever the tool, the working rules that keep a set c
 
 ## Fallback catalog
 
-Only when rung 3 applies. Every URL is a stable, direct-image endpoint; avoid the retired `source.unsplash.com` random endpoint and anything that needs an API key.
+For avatars, marks and mockups when no generator is available; photographs that ship come from the catalog above. Every URL is a stable, direct-image endpoint; avoid the retired `source.unsplash.com` random endpoint and anything that needs an API key.
 
 ### Avatars
 

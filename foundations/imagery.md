@@ -1,6 +1,6 @@
 # Imagery
 
-How a picture is framed once it is on the page: its shape, its edge, its corners, and how a product visual holds up from desktop to phone. Where a picture comes from — what to draw, when a raster is allowed — is the order below; where stand-ins come from is [stand-in-content.md](../reference/stand-in-content.md). The one thing to get right here: the frame is fixed by the layout, and any image that later replaces the one there now still looks placed.
+How a picture is framed once it is on the page: its shape, its edge, its corners, and how a product visual holds up from desktop to phone. What to draw and when a raster is allowed is the order below; how a picture is asked for and sourced — the shot list, the source ladder, the catalog — is [process/images.md](../process/images.md); stand-in faces and names are [stand-in-content.md](../reference/stand-in-content.md). The one thing to get right here: the frame is fixed by the layout, and any image that later replaces the one there now still looks placed.
 
 **Reach for this when:** putting a photograph, avatar, thumbnail or product window into a block, a light image is dissolving into a light background, a card grid goes ragged because its images differ in shape, corners look mismatched between an image and its card, a hero mock becomes unreadable on a phone.
 
@@ -22,14 +22,16 @@ The other constant is that every raster will be replaced. The photograph in the 
 
 A screenshot pasted in as a product visual is never the answer: it blurs when scaled, ignores the palette and cannot be edited. If the block needs to show the product, draw it.
 
-## When an image generator is available
+## Where the raster comes from
 
-Use it. If the session can generate images, every photograph-class need in the table above — people, places, food, objects, a painted or textured backdrop, a portrait larger than an avatar — is a raster generated for this page, in its palette relation and at the slot's ratio. A token gradient in place of a scene, a team block held to avatar scale, a direction chosen so that no photograph is needed: those are for sessions with no generator, not a way to save the effort when one is there.
+Every raster starts as a shot spec and is filled from the ladder in [process/images.md](../process/images.md): the owner's and project's own files, then a generator when one is available and allowed, then a strong match from the licensed catalog, then an honest labelled slot or a composition that does not need the picture.
 
-- Look before concluding it is missing: tools are often deferred, so search the session's tools before saying no generator is connected. If there is none, do not ask for one and do not stall — fall to the next rung of [stand-in-content.md](../reference/stand-in-content.md).
-- It does not reorder anything. Product UI is still drawn in markup, marks and icons are still inline SVG, logo strips are still text. The generator fills the raster rows, and only those.
-- Ask for bright natural daylight, true colour and crisp focus, and keep a set coherent with one consistent prompt tail (time of day, lens, treatment), not a filter. No video unless it is asked for by name.
-- Generate at the slot's ratio and for the surface it will sit on — a picture made for a dark band is not reused on a light one.
+- **With a generator available and allowed, use it** for illustrative and decorative slots that call for an original picture. A token gradient in place of a scene, a team block held to avatar scale, a direction chosen so that no photograph is needed: those are for builds with nothing to draw on, not a way to save the effort. Look before concluding it is missing: tools are often deferred, so search the session's tools.
+- **Without one, the build still finishes.** Do not ask for a provider and do not stall. Fall to the catalog, then to a slot or a recomposition.
+- **A real business's people, rooms, dishes and products come only from its own files.** Neither a generator nor the catalog stands in for them.
+- It does not reorder anything above. Product UI is still drawn in markup, marks and icons are still inline SVG, logo strips are still text. Generated and catalog pictures fill the raster rows, and only those.
+- Ask a generator for bright natural daylight, true colour and crisp focus, and keep a set coherent with one consistent prompt tail (time of day, lens, treatment), not a filter. No video unless it is asked for by name.
+- Generate at the slot's ratio and for the surface it will sit on — a picture made for a dark band is not reused on a light one. Choose a catalog picture whose quiet space is where the type will go.
 
 ## Shape
 
@@ -51,7 +53,7 @@ A light photograph on `bg-background` or `bg-card` loses its boundary wherever t
 - A border adds to the picture's box, which shifts alignment with neighbors, and draws a hard ring around dark images that never needed one. An outline pulled inward by its own width is painted over the image's outermost pixels: translucent `foreground` darkens a pale edge just enough and nearly vanishes against a dark one. It follows the radius and takes no space.
 - Strength is `outline-foreground/5` to `outline-foreground/10`. Because `foreground` is the token, the same class is correct on a dark design, where it becomes a faint light edge that lifts a dark image off a dark background. On a `bg-foreground` band use `outline-background/10`.
 - Avatars get the same treatment at `rounded-full`; a pale face against a pale card otherwise bleeds into it.
-- Drawn windows do not use this. They are page surfaces and take the real thing: `border border-border-strong` plus the page's shadow recipe.
+- Drawn windows do not use this. They are page surfaces and take the real thing: `border border-border-strong` plus the page's shadow recipe. Where the border token is an opaque colour and the window carries a shadow, [shape-and-depth](shape-and-depth.md) wins: use a translucent edge (`ring-1 ring-foreground/10`) so the edge and the shadow do not double up.
 
 ## Corners
 
@@ -72,7 +74,7 @@ A light photograph on `bg-background` or `bg-card` loses its boundary wherever t
 - `alt` describes the picture when it carries meaning. When visible text beside it already names the subject — a testimonial's name next to its avatar, a team card's caption — the image is `alt=""` so a screen reader does not hear the name twice. Decorative backdrops are always `alt=""`.
 - `loading="lazy"` below the fold, `fetchpriority="high"` on the hero image. Keep rasters to about 1600px wide as JPEG at quality 80, a handful per page, around 1.5MB in total. Avatar hosts, their URL forms and id ranges are in [stand-in-content.md](../reference/stand-in-content.md).
 - A gallery or team grid must hold its shape at one item more or fewer; the fixed ratio is what makes that true.
-- With an image generator available, photograph-class slots ship with a picture generated for the page (above). With none, choose a direction that needs no photographs. Either way, a gray placeholder in a nice frame is still a placeholder.
+- Every photograph-class slot ends in one of three honest states: a real local file with a record in the asset list, a labelled slot the hand-off names, or a block recomposed to need no picture. A gray box or a gradient passed off as finished is none of them.
 
 ## Check
 
@@ -82,4 +84,5 @@ A light photograph on `bg-background` or `bg-card` loses its boundary wherever t
 - The product visual is markup, sharp at 2x, in the page's tokens, with no truncated text, and it is legible at 390px.
 - Avatars beside a printed name have empty `alt`; no `<img>` lacks `width`, `height` and `alt`.
 - No photograph has been tinted or desaturated to match the palette.
-- Where the session had an image generator, every photograph-class slot holds a picture generated for this page — not a placeholder, a gradient standing in for a scene, or a block reshaped to avoid one.
+- Every photograph-class slot holds a picture from the source ladder with its record, or is a labelled slot named in the hand-off; none is an unlabelled placeholder or a gradient standing in for a scene.
+- No generated or catalog picture stands for a real business's own people, place or products.
