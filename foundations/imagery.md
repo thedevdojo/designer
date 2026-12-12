@@ -28,7 +28,7 @@ Use it. If the session can generate images, every photograph-class need in the t
 
 - Look before concluding it is missing: tools are often deferred, so search the session's tools before saying no generator is connected. If there is none, do not ask for one and do not stall — fall to the next rung of [stand-in-content.md](../reference/stand-in-content.md).
 - It does not reorder anything. Product UI is still drawn in markup, marks and icons are still inline SVG, logo strips are still text. The generator fills the raster rows, and only those.
-- Ask for bright natural daylight, true colour and crisp focus, and keep a set coherent with one consistent prompt tail (time of day, lens, treatment), not a filter. No video unless it is asked for by name.
+- Ask for bright natural daylight, true color and crisp focus, and keep a set coherent with one consistent prompt tail (time of day, lens, treatment), not a filter. No video unless it is asked for by name.
 - Generate at the slot's ratio and for the surface it will sit on — a picture made for a dark band is not reused on a light one.
 
 ## Shape

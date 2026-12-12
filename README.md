@@ -5,7 +5,7 @@
 It comes in three layers and a reference shelf:
 
 - **Principles**: how to think, in six short essays.
-- **Foundations**: type, colour, layout, surfaces, shape and depth, icons, imagery, interaction, motion and markup.
+- **Foundations**: type, color, layout, surfaces, shape and depth, icons, imagery, interaction, motion and markup.
 - **Standards**: one file per component or pattern (header, hero, buttons, forms, pricing, footer and more), each ending in a Check list.
 - **Reference**: typefaces, and what stands in when real content is missing.
 

@@ -48,7 +48,7 @@ A large band filled with the accent or a brand color is the wrong tool on a dark
 
 ## The flipped band on a light page
 
-One dark band on a light page follows everything above at small scale. Text uses `text-background` and `text-background/70`, hairlines use `border-background/15`, and cards inside the band lighten with a low-alpha fill of the band's text colour (`bg-background/5`) instead of borrowing `bg-card`. Whatever shadow recipe the light page uses is dropped inside the band. Its vertical padding matches the rhythm of the blocks around it, and two such bands is the ceiling.
+One dark band on a light page follows everything above at small scale. Text uses `text-background` and `text-background/70`, hairlines use `border-background/15`, and cards inside the band lighten with a low-alpha fill of the band's text color (`bg-background/5`) instead of borrowing `bg-card`. Whatever shadow recipe the light page uses is dropped inside the band. Its vertical padding matches the rhythm of the blocks around it, and two such bands is the ceiling.
 
 ## In the project
 

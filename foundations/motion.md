@@ -18,7 +18,7 @@ Every duration and curve on the page comes from this table. Two easing tokens ca
 
 | Moment | Duration | Easing | Notes |
 |---|---|---|---|
-| Hover colour / opacity | 150–200ms | `ease` or `--ease-out-quart` | `transition-colors duration-200` |
+| Hover color / opacity | 150–200ms | `ease` or `--ease-out-quart` | `transition-colors duration-200` |
 | Press (`:active`) on a button or button-like link | 100–150ms | `ease` or `--ease-out-quart` | `active:translate-y-px` or `active:scale-98`, never below 0.97; one recipe for every button on the page |
 | Hover transform (lift, arrow nudge) | 200–250ms | `--ease-out-quart` | ≤ 2px lift, ≤ 0.5rem arrow travel, scale ≤ 1.02 |
 | Dropdown / popover open | 220–250ms | `--ease-out-quart` | opacity + a few px of translate + scale 0.98 → 1; origin at the trigger |
