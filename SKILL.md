@@ -1,6 +1,6 @@
 ---
 name: designer
-description: Use when building, redesigning or reviewing a website or a part of one (a page, a header, a hero, a pricing table, a form, a footer) and you need to know how it should look and how to check it. A design system for AI agents in three layers: principles (how to think), foundations (type, color, layout, surfaces, shape, icons, imagery, interaction, motion, markup) and standards (one file per component or pattern, each with a Check list). Written for HTML and Tailwind CSS with semantic design tokens.
+description: "Use when building, redesigning or reviewing a website or a part of one (a page, a header, a hero, a pricing table, a form, a footer) and you need to know how it should look and how to check it. A design system for AI agents in three layers: principles (how to think), foundations (type, color, layout, surfaces, shape, icons, imagery, interaction, motion, markup) and standards (one file per component or pattern, each with a Check list). Written for HTML and Tailwind CSS with semantic design tokens."
 ---
 
 # Designer
@@ -49,6 +49,7 @@ Three layers, from why to what, and a reference shelf:
 | [imagery](foundations/imagery.md) | How images are framed: ratios, edges, radius, product visuals |
 | [interaction](foundations/interaction.md) | What earns a hover, honesty about what is clickable, transitions |
 | [motion](foundations/motion.md) | Timings and easing, frequency sets the budget, transitions for states and keyframes for sequences, pressed states, one thing at a time, cheap to run, layers |
+| [accessibility](foundations/accessibility.md) | Contrast on every surface, never by color alone, headings and landmarks, keyboard and focus, reflow at 390, 320 and 200% zoom, motion and time |
 | [markup-and-utilities](foundations/markup-and-utilities.md) | Writing the HTML and the Tailwind cleanly; flex shrinking; the file a developer reads before editing |
 
 ## Standards

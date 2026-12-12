@@ -12,6 +12,17 @@ Work down the list and stop at the first rung that applies. Say which rung you u
 
 Whatever the rung: a stand-in is a stand-in. Names suit any face, a generated person is never presented as a real one, and a stand-in never reads as a factual claim — an award, a press quote, a real company's endorsement.
 
+## Specific, not generic
+
+A screen filled with "Acme", round numbers and "Lorem ipsum"-shaped sentences reads as a UI kit before anyone reads a word. Stand-in content is written as if this product already had a year of real use:
+
+- **Data from the product's own world.** Real-looking names, units, amounts, dates and IDs: an invoice `INV-2291` for $1,284.50 due 14 Jan, a roast "Ethiopia Guji, roasted Mon 14 Dec", a ticket waiting on "Priya, 2 days". Not "Item 1", "$100", "John Doe".
+- **Status language from the domain.** "2 days late", "Back on the 18th", "Proofing", not "Status: Active".
+- **A small artifact where a section allows one:** a receipt line, a log entry, a short code snippet, a tasting note, set in the page's own type.
+- **Uneven on purpose.** Names of different lengths, one long title, one missing avatar, an odd number of items, so the design is tested by what it shows ([designed for data](../principles/designed-for-data.md)).
+
+All of it is example data, never a claim. It does not invent reviews, customers, metrics or features the brief never mentioned, and wherever it could be read as a real business's staff or results, it is clearly a stand-in. Before calling a page done, name five details on it that could not appear on another product's page; if there are fewer, the content is still generic.
+
 ## Hotlink or copy?
 
 | Work | Rule |

@@ -73,6 +73,16 @@ The backdrop decision matters more here than anywhere, because the page is nearl
 
 Sign-up adds fields, not decoration: the terms sentence sits in `text-muted-foreground` beneath the button with its links in `text-foreground`, and passwords use `autocomplete="new-password"` there, `current-password` on sign-in.
 
+## Honest forms
+
+A form is where a site asks for something, so it is where trust is won or lost.
+
+- Ask only for what the next step needs: a newsletter is an email address; a demo request does not need a phone number unless someone will call.
+- Nothing that costs money or consent is pre-checked. Marketing opt-ins start unchecked.
+- The decline option is plain ("No thanks"), never a line written to shame the visitor out of saying no.
+- Cancelling or unsubscribing is as easy as signing up, and the button that starts it says so.
+- On a payment step, the total, including tax and delivery, is visible before the button, and the button states it ("Pay $48.00").
+
 ## In practice
 
 - Design for copy you cannot see: labels, placeholders, button text, help text and fine print may all be longer or shorter than the ones you drew, and a select may have three options or thirty.
@@ -88,4 +98,5 @@ Sign-up adds fields, not decoration: the terms sentence sits in `text-muted-fore
 - At 390px no field text is under 16px, checkboxes and switches are the larger size, and a side-by-side pair has stacked with a full-width button.
 - Doubling the button label's length does not clip the input or push the pair off its row.
 - No script toggles a class to show a checked, invalid or disabled state; the markup uses state variants only.
+- No consent or paid option is pre-checked, no decline option is written to shame, and a payment button states the total it will charge.
 - The sign-in page is a bare form on `bg-background` or `bg-foreground`, or a `bg-card` card on a tone — not bare fields on `bg-muted`.

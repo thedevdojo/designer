@@ -40,6 +40,17 @@ Type the real character; straight-from-the-keyboard substitutes are one of the q
 
 Headings and buttons are sentence case. The mechanical corollary: type text in its natural case and let CSS do any transformation. An eyebrow that displays in capitals is stored as "How it works" and styled `uppercase`, so whoever edits it sees ordinary words and the design can change its mind later. Product and company names keep their own capitalization inside sentence-case headings.
 
+## Words on controls and messages
+
+Most of what a page says is decided elsewhere, but a few kinds of text are close enough to the interface to have rules of their own.
+
+- **A button names its outcome**, as a verb and a noun: "Start free trial", "Book a repair", "Download the guide". "Submit", "OK", "Click here" and a page of "Get started" and "Learn more" all say nothing about what happens next, and a screen reader user who jumps from button to button hears only that.
+- **A link names its destination.** "See all plans", not "Read more". Ten identical link texts are ten links nobody can tell apart.
+- **One thing, one name.** If the header says "Sign up", the hero does not say "Register" and the footer "Create account". Pick the word once, the same way the button recipe is picked once.
+- **An error says what happened and how to fix it**, in plain words, without blame and without a joke: "That card was declined. Try another card or check the details." The button under it names the fix ("Update payment details"), not "OK".
+- **Concrete beats hype.** "Supercharge", "seamless", "revolutionary", "next-level" and "unlock" are filler that every generated page uses. Cut the modifier and say the specific thing: what it does, for whom, how fast, how much.
+- **Urgency is true or absent.** A countdown, a "3 left" or a "price goes up Friday" appears only when it is a fact.
+
 ## Copy that will be edited
 
 Design for text you cannot see: every string may be rewritten, so punctuation lives in the text itself and nowhere else. Markup never completes a line — no period appended after an inserted tagline, no quote marks wrapped around an inserted quote unless they are a drawn decorative glyph, no arrow typed after a button label (the arrow is an SVG sibling). Separators between items of a list are produced by markup or CSS (`divide-x`, a generated dot), not stored in each item's text.
@@ -53,3 +64,5 @@ Write `—` and `’` as characters, not `&mdash;` and `&rsquo;`, and the same f
 - No button, eyebrow, badge or nav item ends in punctuation; no exclamation mark appears anywhere.
 - Searching the copy finds no straight quotes or apostrophes in prose, no hyphen used as a range or a dash, no three-dot ellipsis, no HTML entities, no emoji.
 - Text shown in capitals is stored in normal case, and the markup adds no punctuation around inserted text.
+- Every button names an outcome (verb and noun) and every link a destination; no "Submit", "Click here" or stand-alone "Learn more".
+- Each action has one name across the page and the site; every error message says what happened and what to do.

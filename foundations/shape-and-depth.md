@@ -24,6 +24,7 @@ Choose a family in the brief and let element size pick the step inside it.
 - `rounded-full` is for things that are circles or capsules by nature: avatars, status dots, toggles, small badges. Pill buttons, pill cards and pill inputs all at once is a red flag.
 - Large images and product windows scale their radius with the viewport: `rounded-[min(1vw,12px)]` reaches its intended 12px at desktop width and eases off as the screen narrows. A fixed desktop radius on an image that is 340px wide on a phone looks inflated.
 - Where the project defines radius tokens in `@theme` (`--radius-card`, `--radius-panel`, `--radius-stage`, for example), blocks use those and do not introduce a fourth value.
+- A thick accent edge (a 3–4px colored bar on one side) does not wrap a rounded corner: the bar bends around the curve and looks like a mistake. Square off that side (`rounded-l-none`), drop the radius, or use a tinted fill instead.
 
 ## Nesting
 
@@ -67,3 +68,4 @@ A page is either flat, with hairlines only, or it uses a hairline plus one soft 
 - No shadowed element has an opaque gray border, and none is darker than the surface beneath it.
 - At 390px, large images and windows have visibly tighter corners than at 1440.
 - A dropdown, a card and the hero window look like products of one light source.
+- No thick accent bar curves around a rounded corner.

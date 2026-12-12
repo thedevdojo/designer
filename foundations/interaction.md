@@ -50,6 +50,10 @@ Timing, easing and travel limits are set in the timing table in [motion.md](moti
 - A transition sits only on elements that have a state to move between. A `transition-*` class on static content is residue from a copied block; remove it.
 - Everything resolves to still and instant under `prefers-reduced-motion`; a stylesheet that declares transitions carries that guard.
 
+## Nothing pretends
+
+A control that looks live is live. In a mockup or prototype, every visible button, filter, tab and toggle does what it says (remove removes, the filter filters, the tab switches), or it is visibly marked as not part of this build. A dead button is worse than a missing one: the visitor learns the page cannot be trusted.
+
 ## In practice
 
 - Whether a card is a link is decided by whether it has a destination: a card with one renders as an anchor and gets the hover; a card without one renders as a plain element and gets none. Put the hover classes on the anchor, not on a shared wrapper, so a card whose link is removed does not become a hovering dead card.
@@ -65,3 +69,4 @@ Timing, easing and travel limits are set in the timing table in [motion.md](moti
 - Tabbing through the block shows a visible ring at every stop, one stop per card, in reading order.
 - `grep -n "transition-all" <block>` prints nothing, and each `transition-*` class is on an element with a hover, open or active state.
 - At 390px every target is at least 44px and nothing is reachable only through hover.
+- Every control that looks interactive does something, or is visibly marked as out of scope.
