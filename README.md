@@ -1,8 +1,8 @@
 # Designer
 
-**Designer, by DevDojo** ([designer.dev](https://designer.dev)) is a design skill for AI coding agents. It teaches an agent what a senior designer brings to each part of a website, and gives it a Check list to hold its own work to.
+**Designer.dev by DevDojo** ([designer.dev](https://designer.dev)) is the design handbook for AI agents. It teaches an agent what a senior designer brings to each part of a website, and gives it a Check list to hold its own work to.
 
-It comes in three layers and a reference shelf:
+Three playbooks say how to use it: **Create** something new, **Edit** what's there and leave the rest alone, or **Review** it without touching anything. They live in `playbooks.md`. The handbook itself comes in three layers and a reference shelf:
 
 - **Principles**: how to think, in six short essays.
 - **Foundations**: type, colour, layout, surfaces, shape and depth, icons, imagery, interaction, motion and markup.
