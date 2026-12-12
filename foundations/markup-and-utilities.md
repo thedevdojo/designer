@@ -4,6 +4,17 @@ The working habits for writing a block's HTML and its Tailwind v4 classes so the
 
 **Reach for this when:** about to edit any block's markup, a class list has grown past the point of being readable, a row overflows or an icon gets squashed, text refuses to truncate, a value seems to need an inline `style`, adding a reusable class to the stylesheet.
 
+## The vocabulary these files use
+
+The handbook's examples are written in HTML with Tailwind CSS (v4) and a small set of semantic design tokens as CSS variables, named the shadcn way. That's the vocabulary, not a requirement: a project with its own stack or token names maps them, and the rules stay the same.
+
+- **Colors:** `background`, `foreground`, `card`, `card-foreground`, `primary`, `primary-foreground`, `secondary`, `muted`, `muted-foreground`, `accent`, `border`, `input`, `ring`. Used as `bg-background`, `text-muted-foreground`, `border-border`, `bg-primary`, `bg-muted` (the alternate band) and `bg-foreground` (the flipped band).
+- **Shape:** `--radius`.
+- **Faces:** `font-sans`, `font-display` and `font-mono`.
+- **Sometimes:** `border-border-strong`, and status colors (`destructive`, plus `success`, `warning`, `info` where the project defines them).
+
+The tokens carry the design; they never limit it. With no tokens given, decide the look first and write its exact values into them. With a project's own tokens, keep them. Either way, add variables of the design's own for whatever the set lacks.
+
 ## The thinking
 
 A class list is a description of a design decision. When it contains duplicates, defaults restated, or two classes fighting over one property, the decision is no longer legible, and every later edit becomes guesswork about which class is the live one. Clean markup is not tidiness for its own sake; it is what makes a page safe to polish, because a change does what it appears to do.

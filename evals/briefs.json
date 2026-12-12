@@ -1,0 +1,32 @@
+[
+  {
+    "id": "dental",
+    "pair": "A",
+    "brief": "Brightwater Dental is a family dental practice at 14 Mill Lane. Dr Priya Nair (principal dentist) and two hygienists. New-patient check-up: 40 minutes, $65, includes X-rays. Open Mon–Fri 8–6, Sat 9–1. Phone 555 0142. Main action: book a first visit. No photographs were supplied. No reviews were supplied.",
+    "build": "The hero and one supporting section of the home page."
+  },
+  {
+    "id": "onboarding",
+    "pair": "A",
+    "brief": "Tally is invoicing software for freelancers. Design the first screen a new user sees after signing up: a four-step setup (business details, first client, first invoice, connect bank). They are on step 2, adding their first client (name, email, payment terms). They can finish later.",
+    "build": "The onboarding screen, and the empty invoices list it leads to."
+  },
+  {
+    "id": "cafe",
+    "pair": "B",
+    "brief": "Larch Coffee is a neighbourhood café at 12 Larch Street. Open daily 7–4. Espresso $3.50, flat white $4.50, filter (Kenya AA) $4, cardamom bun $4. The owner sent no photographs yet but will. Main action: get directions.",
+    "build": "The hero and the menu section of the home page."
+  },
+  {
+    "id": "prjmng",
+    "pair": "B",
+    "brief": "PRJ MNG is a project-management tool for small agencies. Its one idea: every blocked task shows who it is waiting on, and nudges them. $12 per seat per month, 14-day trial, no card needed. Integrates with Slack and GitHub. No customer names or testimonials were supplied. Main action: start a free trial.",
+    "build": "The hero and one supporting section of the landing page."
+  },
+  {
+    "id": "unseen-ceramics",
+    "pair": "verify",
+    "brief": "Held back for the verification round. Kiln & Co. sells one hand-thrown stoneware mug, $48, in three glazes; free delivery over $60. The maker supplied one product photograph (use a labelled slot). Main action: add to basket.",
+    "build": "The hero and one supporting section of the product page."
+  }
+]

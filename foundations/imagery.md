@@ -22,11 +22,15 @@ The other constant is that every raster will be replaced. The photograph in the 
 
 A screenshot pasted in as a product visual is never the answer: it blurs when scaled, ignores the palette and cannot be edited. If the block needs to show the product, draw it.
 
-## When an image generator is available
+## Whose pictures
 
-Use it. If the session can generate images, every photograph-class need in the table above — people, places, food, objects, a painted or textured backdrop, a portrait larger than an avatar — is a raster generated for this page, in its palette relation and at the slot's ratio. A token gradient in place of a scene, a team block held to avatar scale, a direction chosen so that no photograph is needed: those are for sessions with no generator, not a way to save the effort when one is there.
+The project's own suitable pictures come first: the owner's photographs, files already in the project. A real business's own people, rooms, dishes and products are shown only in pictures it supplied. A stock or generated picture standing in for them is invented evidence, however good it looks. Without them, choose a composition that works without the picture (type, the real facts, drawn product UI) rather than shipping an empty frame.
 
-- Look before concluding it is missing: tools are often deferred, so search the session's tools before saying no generator is connected. If there is none, do not ask for one and do not stall — fall to the next rung of [stand-in-content.md](../reference/stand-in-content.md).
+## When an image generator is available and allowed
+
+A generator is never required, and it is used only when the user or the project has said to (some hosts pay per image). When it is, use it for photograph-class slots that aren't the business's own people, place or products. With one allowed, every other photograph-class need in the table above — people, places, food, objects, a painted or textured backdrop, a portrait larger than an avatar — is a raster generated for this page, in its palette relation and at the slot's ratio. A token gradient in place of a scene, a team block held to avatar scale, a direction chosen so that no photograph is needed: those are for sessions without one, not a way to save the effort when one is there.
+
+- If the user or project said to use one, look before concluding it is missing: tools are often deferred, so search the session's tools. If there is none, or nobody said to use one, do not stall — fall to the next rung of [stand-in-content.md](../reference/stand-in-content.md).
 - It does not reorder anything. Product UI is still drawn in markup, marks and icons are still inline SVG, logo strips are still text. The generator fills the raster rows, and only those.
 - Ask for bright natural daylight, true colour and crisp focus, and keep a set coherent with one consistent prompt tail (time of day, lens, treatment), not a filter. No video unless it is asked for by name.
 - Generate at the slot's ratio and for the surface it will sit on — a picture made for a dark band is not reused on a light one.
@@ -72,7 +76,7 @@ A light photograph on `bg-background` or `bg-card` loses its boundary wherever t
 - `alt` describes the picture when it carries meaning. When visible text beside it already names the subject — a testimonial's name next to its avatar, a team card's caption — the image is `alt=""` so a screen reader does not hear the name twice. Decorative backdrops are always `alt=""`.
 - `loading="lazy"` below the fold, `fetchpriority="high"` on the hero image. Keep rasters to about 1600px wide as JPEG at quality 80, a handful per page, around 1.5MB in total. Avatar hosts, their URL forms and id ranges are in [stand-in-content.md](../reference/stand-in-content.md).
 - A gallery or team grid must hold its shape at one item more or fewer; the fixed ratio is what makes that true.
-- With an image generator available, photograph-class slots ship with a picture generated for the page (above). With none, choose a direction that needs no photographs. Either way, a gray placeholder in a nice frame is still a placeholder.
+- With an image generator allowed, photograph-class slots ship with a picture generated for the page (above). With none, choose a direction that needs no photographs. Either way, a gray placeholder in a nice frame is still a placeholder, and so is an empty labelled frame waiting for a photograph: compose without it until the photograph arrives.
 
 ## Check
 
@@ -82,4 +86,6 @@ A light photograph on `bg-background` or `bg-card` loses its boundary wherever t
 - The product visual is markup, sharp at 2x, in the page's tokens, with no truncated text, and it is legible at 390px.
 - Avatars beside a printed name have empty `alt`; no `<img>` lacks `width`, `height` and `alt`.
 - No photograph has been tinted or desaturated to match the palette.
-- Where the session had an image generator, every photograph-class slot holds a picture generated for this page — not a placeholder, a gradient standing in for a scene, or a block reshaped to avoid one.
+- No stock or generated picture stands for a real business's own people, place or products.
+- No first screen opens on an empty or placeholder frame.
+- Where an image generator was allowed, every other photograph-class slot holds a picture generated for this page — not a placeholder, a gradient standing in for a scene, or a block reshaped to avoid one.

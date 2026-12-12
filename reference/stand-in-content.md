@@ -7,17 +7,17 @@ What fills the gap when real content has not been supplied — faces, names, bac
 Work down the list and stop at the first rung that applies. Say which rung you used in your status line or hand-off.
 
 1. **Real assets first.** Anything the owner or the project already has — their logo, their photos, team portraits, files already under `public/` — beats any stand-in. Look before you generate or hotlink.
-2. **An image generator, when you have one.** If your session offers an image-generation tool (some load on demand, so search your tool list before concluding there is none), generate the asset instead of hotlinking: portraits, hero and block photographs, backdrops and textures all come out on-brand, in the palette relation and at the slot's ratio. If you have none, do not ask for one and do not stall — go to rung 3.
+2. **An image generator, when one is available and the user or project has said to use it.** A generator is never required. If one is allowed (some load on demand, so search your tool list before concluding there is none), generate the asset instead of hotlinking: portraits, hero and block photographs, backdrops and textures all come out on-brand, in the palette relation and at the slot's ratio. If none is available or allowed, do not stall — go to rung 3.
 3. **Public fallbacks, or draw it.** The catalog below, or an asset authored in markup, SVG and CSS.
 
-Whatever the rung: a stand-in is a stand-in. Names suit any face, a generated person is never presented as a real one, and a stand-in never reads as a factual claim — an award, a press quote, a real company's endorsement.
+Whatever the rung: a stand-in is a stand-in. Names suit any face, a generated person is never presented as a real one, a real business's staff, premises and products appear only in pictures it supplied, and a stand-in never reads as a factual claim — an award, a press quote, a real company's endorsement.
 
 ## Hotlink or copy?
 
 | Work | Rule |
 |---|---|
 | A reusable theme, template or starter that an owner will fill | Avatars may be **hotlinked** from one host in the catalog below (a stable, direct-image endpoint; the owner replaces them anyway). Every other raster is **copied in** to the project's own images folder. |
-| A real business's or person's live site | **Never hotlinks.** Invent no stand-in people (no made-up team, reviews or quotes), so no avatar host appears at all; a real person without a portrait gets an initials mark. Photographs are the owner's or generated, resized into the project's own images folder. No `<img>` points at a remote host. |
+| A real business's or person's live site | **Never hotlinks.** Invent no stand-in people (no made-up team, reviews or quotes), so no avatar host appears at all; a real person without a portrait gets an initials mark. Photographs of its own people, place and products are the owner's; a generated picture fills only a decorative or illustrative slot. Both are resized into the project's own images folder. No `<img>` points at a remote host. |
 | A mockup or exploration nobody ships | Hotlink freely. |
 
 ## What stands in for what

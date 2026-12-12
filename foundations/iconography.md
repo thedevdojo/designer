@@ -10,9 +10,15 @@ An icon is a piece of type. It has a weight, an optical size and a baseline rela
 
 The second idea is restraint. An icon earns its place by speeding up recognition — a check in a plan's feature list, an arrow that says "this goes somewhere." It is not decoration for a heading that was fine without it, and it is never an emoji.
 
+## Which family
+
+- **The project's own set first.** If the site, its framework or its component library already has an icon family, every new icon comes from it, at its stroke and its sizes. Don't add a second family because one glyph is missing: pick the nearest glyph in the set, or draw one to match.
+- **A new site with none** picks one family (Heroicons-style outlines or one custom set) and sticks to it.
+- **Integration marks aren't icons.** A real company's logo (GitHub, Stripe, Slack) appears only where that integration is the content, in that company's own mark, kept apart from the UI icons. It never implies a customer, a partnership or an endorsement the brief didn't supply ([social proof](../standards/social-proof.md)).
+
 ## One family, drawn for its size
 
-The range is 16–20px, a 1.5px stroke, one family (Heroicons-style outlines or one custom set), never mixed.
+The range is 16–20px, a 1.5px stroke, one family, never mixed.
 
 | Context | Size | Grid (`viewBox`) |
 |---|---|---|
@@ -23,6 +29,7 @@ The range is 16–20px, a 1.5px stroke, one family (Heroicons-style outlines or 
 - Match the size class to the grid. A path drawn on 24 units and displayed at 16px scales its stroke to two-thirds weight and its details to mush; displayed at 32px it turns clumsy. If an icon feels too small, the answer is a version drawn for the larger size, not a bigger class on the same path.
 - Stroke or fill is a family-level choice. Outlines carry `stroke-width="1.5"` with round caps and joins; at 16px many families switch to solid shapes because a 1.5px outline has no room to describe anything. Follow the family: its 16px set at 16, its 20px set at 20. What you avoid is an outline icon and a solid icon doing the same job in the same list.
 - Every arrow on the page is the same arrow, the same size. Every check is the same check.
+- Not every block needs icons. A page where every section opens with a decorative icon, or every feature gets one because features usually do, has spent recognition on nothing. An icon that could be swapped for any other without loss comes out.
 - Icons go beside their text with nothing behind them. A tinted circle or rounded square under each feature icon is one of the quickest ways to make a block look machine-made. If a feature row needs more presence, give it to the title.
 
 ## Sitting with text
@@ -62,16 +69,17 @@ There are two correct ways to color an SVG, and one way to get it wrong:
 
 ## In practice
 
-- Paths come from the page's one family, pasted inline. There is no icon package at runtime. The brand mark is the exception: hand-drawn, one or two paths with `fill="currentColor"`, 20–24px in the header, and the same mark in the footer and the favicon.
+- Paths come from the page's one family, pasted inline. There is no icon package at runtime. The brand mark is the exception: the project's own where it has one, otherwise hand-drawn, one or two paths with `fill="currentColor"`, 20–24px in the header, and the same mark in the footer and the favicon.
 - When the SVG itself may be swapped later, size and color classes go on a wrapper you control (`class="size-5 shrink-0 text-muted-foreground/80 [&>svg]:size-full"`), since a replacement SVG will not carry them.
 - Icons inside a repeated row must look right for any row count and any label length: alignment by `h-lh` and `items-start`, never by a margin tuned to today's text.
 - Inside a drawn product window the same rules hold at the smaller scale: 16px icons, `text-muted-foreground/80` at rest, one family — a mock with mixed icons stops looking like a product.
 
 ## Check
 
-- Every icon on the page shares one stroke weight and corner style; arrows and checks are identical wherever they recur.
+- Every icon comes from one family (the project's own, where it had one) and shares one stroke weight and corner style; arrows and checks are identical wherever they recur.
 - Each SVG's size class equals its `viewBox` (16 → `size-4`, 20 → `size-5`, 24 → `size-6`), and nothing in running UI is larger than 20px except the brand mark and social glyphs.
 - Beside multi-line text, the icon's center sits on the first line's center.
-- No feature icon sits in a tinted circle or tile; no emoji anywhere.
+- No feature icon sits in a tinted circle or tile; no emoji anywhere; no block carries icons only because blocks usually do.
+- Any real company's mark names a real integration the brief supplied, and none implies a customer or an endorsement.
 - `grep -n 'fill="#\|stroke="#\|xmlns=' <block>` prints nothing, and no element has both `fill="currentColor"` and a `fill-*` class.
 - Icon-only controls have an accessible name and a 44px hit area at 390px.

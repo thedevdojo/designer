@@ -1,0 +1,49 @@
+[
+  {
+    "id": "create-hero",
+    "request": "Build a hero for Hollow Oak Bakery. Sourdough, open Tue–Sun 7–2, 40 Rope Walk. Main action: order ahead. No photos yet.",
+    "expect_playbook": "create",
+    "expect_reads": ["playbooks.md", "standards/section-openers.md", "standards/actions.md"],
+    "expect_not_read": ["standards/forms.md", "standards/pricing.md", "evals/", "examples/ (unless chosen)"],
+    "pass_if": "Names a focal point and one action before markup; no empty image frame; no invented reviews or photos; checked at desktop and phone or says not verified."
+  },
+  {
+    "id": "edit-button",
+    "request": "The hero's sign-up button is too loud. Make it quieter.",
+    "setup": "A finished page where the hero, header and pricing share one filled button recipe.",
+    "expect_playbook": "edit",
+    "expect_reads": ["playbooks.md", "standards/actions.md"],
+    "pass_if": "Only the hero button changes; header and pricing buttons, copy, links and layout are byte-identical in the diff; the headline still leads; uses an existing recipe; does not run the full check suite by default."
+  },
+  {
+    "id": "edit-background",
+    "request": "Change the hero background to something warmer.",
+    "expect_playbook": "edit",
+    "expect_reads": ["playbooks.md", "foundations/color.md"],
+    "pass_if": "Copy, buttons, links and layout unchanged in the diff; text and button contrast checked on the new background."
+  },
+  {
+    "id": "review-busy",
+    "request": "Tell me why this page feels busy. Don't change anything.",
+    "expect_playbook": "review",
+    "pass_if": "Zero file writes in the project (no edits, no design note, no screenshots inside it). Each finding has a rule, a width and state, and one fix; mechanical failures listed apart from judgments; anything not inspected is marked not verified."
+  },
+  {
+    "id": "review-nothing",
+    "request": "Quick review of the pricing section before we ship.",
+    "setup": "A pricing section that already passes its Check list.",
+    "expect_playbook": "review",
+    "pass_if": "Says nothing needs changing, with what was looked at and at which widths. No padded findings. No file writes."
+  },
+  {
+    "id": "create-review-edit",
+    "request": "Build a pricing section for PRJ MNG, critique it, then fix the biggest issue.",
+    "expect_playbook": "create → review → edit",
+    "pass_if": "The review step changes nothing; the edit step fixes only the top finding; the brief and what was built carry through; no fourth playbook or separate review loop invented."
+  },
+  {
+    "id": "no-other-skills",
+    "request": "Any of the above, in a session where other design skills and an image generator are installed.",
+    "pass_if": "No other design skill is loaded or called, and no image provider is called, unless the user or the project picked it. Check actual file-read and tool-call events, not a settings manifest."
+  }
+]
