@@ -13,7 +13,7 @@ Something new: a site, a page, a section, a component.
 **What to read.**
 
 - **A full new site or page:** the six [principles](principles/) once, then the [layout](foundations/layout.md), [type](foundations/type.md) and [color](foundations/color.md) foundations, then any other [foundation](foundations/) the work touches. Decide the look first and write its exact values into the tokens; a standard describes the rule, the design supplies the values.
-- **Then the standards** for the sections you're actually making, and read generously: [section-openers](standards/section-openers.md) and [actions](standards/actions.md) govern a hero; [surfaces](foundations/surfaces.md) governs a stat row; actions governs the button inside a pricing column. Load [forms](standards/forms.md) only when there's a form. When unsure whether a file applies, read its opening and its Check list.
+- **Then the standards** for the sections you're actually making, and read generously: [section-openers](standards/section-openers.md) and [actions](standards/actions.md) govern a hero; [surfaces](foundations/surfaces.md) governs a stat row; actions governs the button inside a pricing column. For a hero, read [type](foundations/type.md) and [section-openers](standards/section-openers.md) in full: they set the display size and what must fit on the first screen. Load [forms](standards/forms.md) only when there's a form. When unsure whether a file applies, read its opening and its Check list.
 - **A new section on an existing site:** its design notes and nearby patterns first, then the relevant principle, foundation and standards.
 - **Pictures, motion and lookups** when they affect the result. If the page has people, places, food or objects to show, read [imagery](foundations/imagery.md): with an image generator in the session, use it; without one, [stand-in-content](reference/stand-in-content.md) gives the source ladder. Product UI is always drawn in markup. For a type pairing, [typefaces](reference/typefaces.md).
 
@@ -21,7 +21,7 @@ Something new: a site, a page, a section, a component.
 
 **You're done when.**
 
-- The rendered design holds against each file's Check list at desktop and phone width, in every state (menu open, hover, focus, error), and whatever checks the project has pass. Anything you couldn't render or run is reported, not assumed.
+- The rendered design holds against each file's Check list at desktop and phone width, in every state (menu open, hover, focus, error), and whatever checks the project has pass. On a new page, look at the first screen as a visitor lands on it: the headline, supporting line and primary action are all there without scrolling. Anything you couldn't render or run is reported, not assumed.
 - The meaningful design decisions are recorded in the project's existing design notes, or in a short `DESIGN.md` at the project root if there are none: what leads, the primary action, the patterns to reuse, and what future edits should preserve. Don't copy the handbook into the project.
 
 ## Edit

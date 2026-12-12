@@ -41,6 +41,7 @@ These are starting points, not constants: a condensed display face holds more ch
 - Display sizes are usually `clamp()`ed; choose the measure for the largest size the clamp reaches and confirm at 390px that the headline is not forced into one- and two-word lines; if it is, relax the measure below `sm`.
 - `text-balance` on the headline evens the lines and removes most orphans; `text-pretty` on the lede handles the last line. Neither replaces a sensible measure.
 - Targets: a headline of eight words or fewer should land on one to three lines, and a lede on three lines or fewer at 1440px.
+- **The hero fits its first screen.** At a common laptop viewport (1440 × 900, and 1280 × 800) the eyebrow, headline, supporting line and primary action are all visible without scrolling, with room to spare; at 390 × 844 at least the headline and primary action are. The headline's size serves the opener, not the other way round: if the action falls below the fold, the clamp's top end comes down first (the hero display range in [type](../foundations/type.md) tops out near 4.5rem), then the line count, never the action. A headline set so large that it is the whole first screen is a poster, not a hero.
 
 ## Centered or left
 
@@ -78,3 +79,4 @@ Test each opener with a headline half as long and twice as long as the default. 
 - Any centered lede is short (about 120 characters or fewer); longer ones are set left or split.
 - Left-aligned openers start exactly on the page's content edge.
 - Doubling the headline's length leaves the block intact at 1440px and 390px.
+- At 1440 × 900 and 1280 × 800 the hero's headline, supporting line and primary action are all on the first screen; at 390 × 844 the headline and primary action are.
