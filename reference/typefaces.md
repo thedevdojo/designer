@@ -6,6 +6,32 @@ The rules: a display face with an opinion, a text face that disappears, at most 
 
 The token names describe roles, not classifications. A serif chosen for body copy still goes in `--font-sans`; there is no `--font-serif` in the token set.
 
+## Choosing a face
+
+No face has a fixed meaning; what it says depends on its history, what it was drawn for, and the audience reading it. Its skeleton sets the basic feel: humanist shapes (built from the pen) read warm and friendly, grotesque and neo-grotesque shapes read neutral to cool, geometric shapes read simple but deliberate. Choose for the brief's tone; at normal screen sizes serif versus sans is a tone decision, not a legibility one.
+
+Filters before a face goes on the shortlist:
+
+- **A text face** (`--font-sans`) has a regular, a bold and a real italic, a generous x-height, open counters and normal width. Condensed faces and short-x-height faces are out for body copy.
+- **A display face** (`--font-display`) needs range if the brand leans on it: several weights, or a variable axis. A face with one or two styles (Instrument Serif) works only because its role is narrow.
+- **Both** cover the languages the site will carry, ship the OpenType features the design uses (tabular figures, real small caps, oldstyle figures for long reading), and come from a reputable foundry or an open license with a complete character set. A free face with poor spacing and missing glyphs costs more than it saves.
+- **Fragile faces stay large.** High-contrast serifs with hairline strokes, scripts and decorative display faces fall apart at text sizes; they belong in `--font-display` only.
+- **Mono is for code and for numbers being compared**, plus the eyebrows and labels of a technical brand. It never sets a paragraph.
+- **The squint test.** Set a real paragraph at 16px and at 14px and blur your eyes. A good text face reads as an even gray texture, with no dark clots and no light holes.
+
+## Pairing logic
+
+A pair needs either clear harmony or clear contrast. The middle ground, two faces that are almost alike, reads as a mistake: two similar grotesques, two similar serifs, medium next to semibold.
+
+- **Harmony:** a serif and a sans from one superfamily, or faces by the same designer, or two faces that match on four things — skeleton (compare the lowercase `n`; its shoulder repeats through `h m r u`), darkness of the texture, stroke contrast, and width. A wide text face beside a narrow one never settles.
+- **Contrast:** a display face that differs strongly in weight, width, era or style from a sturdy text face. An extreme display face (very condensed, very high-contrast) pairs with almost any solid text face, as long as it stays in headings.
+- **The same-class exception:** a plain, screen-sturdy text face with a more characterful heading face on the same skeleton works well, and is often the calmest choice.
+- **One role each.** Display, text and mono each have one job; a third proportional family needs a role neither of the others can fill, and almost never has one.
+- **Match by x-height, not size.** When two faces share a line (a serif heading with an inline sans label, mono inside a sentence), size them so their lowercase letters stand the same height. On separate lines, push the size contrast instead: large and light against small and dark.
+- **The logo keeps its own face.** The type system complements the logotype rather than copying it.
+
+The tables below are pairs that already pass these tests. Swapping one face for another with the same skeleton usually keeps the pair working.
+
 ## Pairings by temperament
 
 | Temperament | `--font-display` | `--font-sans` | `--font-mono` | Notes |
@@ -100,3 +126,10 @@ A face from Fontshare, rsms.me or self-hosting costs a second stylesheet request
 ```
 
 Every token ends in a system fallback of the same classification, so the swap from fallback to web font moves the layout as little as possible. After changing a pairing, recheck display tracking and leading against [Type](../foundations/type.md): a serif usually wants less negative tracking than a grotesque, and an optically small face wants a larger size for the same presence.
+
+## Check
+
+- The text face has a real regular, bold and italic in the weights loaded, a generous x-height, and normal width; it reads as an even gray in a blurred paragraph.
+- The pair is clearly harmonious or clearly contrasting, never two near-identical faces or two neighboring weights.
+- Fragile display faces appear only at heading sizes, and mono appears only in code, compared numbers and a technical brand's labels.
+- Where two faces share a line, their x-heights match.

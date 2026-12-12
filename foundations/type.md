@@ -46,6 +46,64 @@ A site carries two families, plus a mono if the brand uses one. They live in thr
 - Color tier does the ranking inside a block: `text-foreground` heading, `text-foreground/78` body, `text-muted-foreground` support, `text-muted-foreground/80` metadata at 14px or larger.
 - Figures in stats, prices and tables take `tabular-nums`. The currency sign and the period (`/mo`) are visibly smaller than the number and share its baseline.
 
+## The scale
+
+- Every size comes from one short scale, Tailwind's `text-*` steps plus the display `clamp()`. A page whose components use 13, 15, 17 and 19px alongside the scale looks unplanned even when no one can say why.
+- The scale is not linear: small steps at the bottom, where the difference between 14 and 16px matters, and big jumps at the top. A ratio helps choose the upper steps: around 1.2 between levels for a dense, information-heavy page, 1.25–1.333 for an ordinary marketing page, more for a page with very little text. Snap each result to the nearest `text-*` step; the smallest sizes stay fixed whatever the ratio.
+- Size contrast is decisive or absent. Two headings at 46 and 48px look like a mistake; adjacent levels should differ at a glance, and a hero headline dominates everything near it.
+- One component uses four sizes at most. Each level of hierarchy is marked by one to three cues (size, weight, color tier, space, case), applied the same way everywhere; stacking a fourth cue adds noise, not rank.
+- The primary element in a card can be smaller but bolder than its supporting text. Size alone makes the primary line too big and the secondary too small; size, weight and color tier together keep both readable.
+- Headings are styled for their role, not their tag. A small group title that behaves like a label is set like one, even if it is an `h3`.
+- Font sizes are in `rem` (which the `text-*` steps are). `em` sizes compound inside nested components and drift off the scale; `em` is right for tracking and `ch` for measure.
+- On a phone the upper steps compress (the low end of the `clamp()`), so a headline wraps to three lines or fewer instead of a tower. Body text stays at 16px or above, and the smallest steps do not shrink at all.
+
+## Leading, measure and size together
+
+Size, leading and line length are one decision: change one and the other two move.
+
+| Text | Leading | Measure |
+|---|---|---|
+| Display and hero | 1.02–1.12 | about 18ch |
+| Block heading | 1.1–1.2 | 30–34ch |
+| Card heading, 1.25rem and under | 1.3–1.4 | follows its card |
+| Body, lede | 1.6–1.7 | 45–65ch, 65ch at most |
+| Small text, `text-sm` and `text-xs` | 1.5–1.6, a little more than feels necessary | short; these are never paragraphs |
+
+- Leading rises as the line gets longer, as the text gets smaller, and with a large x-height or a heavy face. A wide column at 1.5 is hard to track back to the next line.
+- Leading falls as size rises. The body multiplier on a 48px heading leaves gaps between its lines wider than the gap above the next block.
+- Lines set in capitals can sit tighter than mixed case, having no descenders.
+- Bold body text under a bold heading darkens the whole block; open its leading a little so the block does not dominate.
+- In Tailwind the pair is set together, `text-base/7`, `text-sm/6`, so the size and its leading cannot drift apart.
+- A column narrower than about 40 characters on desktop reads choppy. On a phone 35–55ch is normal and fine; do not shrink the body to reach a longer line. Wider screens get more columns, not longer lines.
+- Judge leading by the band of space between lines, not the number. It should be clearly wider than it is anywhere inside the words, and never call attention to itself.
+
+## Weight, tracking and true styles
+
+- Nothing under 400 at text sizes. Thin and light weights are a display-size tool; small text is de-emphasized with a color tier or a smaller size, never a thinner weight.
+- Body tracking is 0. Letterspacing lowercase text, or tightening it, damages the spacing the face was drawn with. Only display sizes tighten, and only capitals and small caps open up.
+- A text face set large needs tightening; a face drawn for display sizes usually needs less. A display face set small and tracked open to compensate stays hard to read; use the text face instead.
+- Very large display lines can take a slightly tighter word space (`word-spacing: -0.02em` or so) along with the tracking, so the words do not drift apart.
+- Real cuts only. Load the bold and italic files the page uses and set `font-synthesis: none` on `html`, so a missing weight fails visibly instead of being faked. Never stretch type with `scale-x-*`; use a real condensed or wide cut, or a width axis.
+- Variable faces with an optical-size axis adjust themselves when `font-optical-sizing: auto` is in effect (the default); request the `opsz` axis in the font URL so it has something to work with.
+- Never swap to a narrower cut or a heavier weight to make one line fit. Rewrite the line.
+
+## Emphasis
+
+- Inside running prose, emphasis is italic. In interface text and anything scanned (a feature list, a spec row), it is weight, at the page's one bold weight.
+- One cue per phrase. Bold plus italic plus underline plus capitals on the same words is shouting. Underline means link and is never used for emphasis; neither is switching to another typeface.
+- A heading that is not a link is never colored like one or underlined.
+
+## Alignment, rag and fine detail
+
+- Running text is flush left with a ragged right edge. Centered text is for a headline and a short lede, three lines or so; [section openers](../standards/section-openers.md) has the limit. Justified text stays off marketing pages; long-form reading may justify only with `hyphens-auto`, a `lang` on `<html>`, and a measure near 65ch, and never on a phone.
+- `hyphens-auto` stays off headings and ragged ledes; a broken word in a headline reads as a bug.
+- A ragged edge is worked, not left to chance: `text-pretty` on paragraphs avoids a stranded last word and evens the worst steps.
+- Bullets and opening quotation marks hang outside the text edge so the left edge stays one clean line (`hanging-punctuation: first` where supported, or a negative indent on the mark).
+- Mixed sizes in one row share a baseline, not a center: `items-baseline` on the flex row that holds a price and its period, a stat and its unit, a heading and a link beside it.
+- Numerals: `tabular-nums` wherever figures are compared or update (tables, stats, prices, timers); proportional figures in prose, and `oldstyle-nums` in long reading if the text face has them. A dashboard that bolds or animates values wants a face whose figures keep their width across weights. No `slashed-zero` in running text.
+- Small caps only where the face has them (`font-variant-caps: all-small-caps`, or Tailwind's `[font-variant-caps:all-small-caps]`) for acronyms or a byline; capitals scaled down by hand come out too thin.
+- Which characters to type (quotes, dashes, ellipses, ×) is [microcopy](../standards/microcopy.md)'s job; this file only sets them.
+
 ## Eyebrows and labels
 
 An eyebrow has one recipe for the whole page: same size, case, tracking, color and gap to the heading in every block. The odd one out is what a reviewer spots first.
@@ -68,3 +126,9 @@ Uppercase suits a monospaced eyebrow, because even letter widths keep caps order
 - No paragraph runs wider than 65ch, and nothing meant to be read is under 16px at 390.
 - No heading ends on a lone word, including after its text is swapped for a longer string.
 - Every eyebrow on the page is the same size, case, tracking and distance from its heading.
+- Every font size on the page is a `text-*` step or the shared display clamp, no component uses more than four sizes, and adjacent heading levels differ at a glance.
+- Leading falls as size rises and rises as lines lengthen; no heading uses the body's leading.
+- Body text has no letterspacing, no weight under 400 appears below display size, and `font-synthesis: none` is set.
+- Running text is flush left, nothing longer than a short lede is centered, and nothing is justified outside long-form reading.
+- Mixed sizes in a row share a baseline, figures that are compared are tabular, and opening quotation marks hang outside the text edge.
+- Emphasis in a phrase uses one cue, and nothing that is not a link is underlined.

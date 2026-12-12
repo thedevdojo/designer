@@ -2,7 +2,7 @@
 
 How things move on a page: which direction of change gets which easing, how long an answer may take, how much a surface may deform, how many things may move at once. The durations, easings and the reduced-motion rule are the timing table below; take every value from it. The rest of this file is the judgment that picks among those values. The one thing to get right: motion answers the visitor or introduces the page, and in both cases it is over before they have to wait for it.
 
-**Reach for this when:** adding a reveal, a cascade, a dropdown, a sheet, a toggle, a tab indicator or a hover that moves; a page feels slow although it loads fast; a page feels busy or "animated"; a press gives no feedback on a phone; two blocks animate differently for no reason; something slides under the header or over a dropdown.
+**Reach for this when:** adding a reveal, a cascade, a dropdown, a sheet, a toggle, a tab indicator or a hover that moves; a page feels slow although it loads fast; a page feels busy or "animated"; a press gives no feedback on a phone; two blocks animate differently for no reason; something slides under the header or over a dropdown; a form submits and the page goes quiet; a region loads or a toast confirms something.
 
 ## The thinking
 
@@ -37,12 +37,29 @@ Hover intent for menus: open after 50ms, close after 180ms, so diagonal travel i
 
 ## Answers are fast, introductions may breathe
 
+- **An answer starts within about 100ms.** That is the window in which a response still reads as caused by the action; past it the visitor wonders whether the tap landed and taps again. The pressed state is what lands in that window, even when the result itself takes longer: acknowledge now, deliver next (see *Waiting*, below).
 - **An answer to a click, tap, key or hover finishes within about 300ms.** Hovers, presses, dropdowns, toggles, tab changes and the page swap all sit well inside that in the timing table. Only a surface that travels a long way — the mobile sheet, an accordion's height — runs to the top of its range, and never past it. If an answer feels weak, make the change clearer, not longer.
 - **The slow figures belong to introductions only**: the scroll reveal, the hero's arrival, a count-up on the one signature stat. Never borrow a reveal's duration for something the visitor triggered. A dropdown that opens over 700ms is a dropdown that feels broken.
 - **How often it happens sets how much it may move.** What a visitor triggers many times in a visit — crossing the nav, switching tabs, flipping the pricing toggle — gets a color or opacity change at the short end of the table's hover range and no travel. Richness is for what happens once: the hero's arrival, the signature beat, a form's confirmation. A flourish that charms on the first hover is a tax by the tenth.
 - **Motion is never the only signal.** Whatever a transition says is still true, and visible in a still frame, once it has finished: the selected plan stays marked, the copied button says so, the open row keeps its turned caret. A state that can only be read while it moves cannot be read under reduced motion at all.
 - **A large change that snaps is the opposite failure.** Where content is replaced in view — a tab's panel, the prices under a toggle, a form giving way to its confirmation — a short cross-fade (opacity only, in the hover range) tells the eye that something changed and where. A jump cut of a whole region reads as a glitch.
-- **Nothing the visitor needs waits on an animation.** A button is clickable while it is still arriving; text is readable before its cascade ends; the next page's content is not held back for an exit. When in doubt, shorten the travel before the duration: 18px of rise reads as arrival, 60px reads as a slide show.
+- **Nothing the visitor needs waits on an animation.** A button is clickable while it is still arriving; text is readable before its cascade ends; the next page's content is not held back for an exit. Input is never blocked by a transition: a second click during one acts at once and turns the motion round, it never queues behind the first. When in doubt, shorten the travel before the duration: 18px of rise reads as arrival, 60px reads as a slide show.
+
+## Waiting is a different job
+
+Some answers cannot be finished in 300ms: a form posts to a server, a region fetches its content. The motion rules above still govern the press; what the visitor sees while they wait depends on how long the wait is. [Feedback and states](../standards/feedback-and-states.md) owns the content of each state; this is its timing.
+
+| The wait | What shows | Why |
+|---|---|---|
+| Under about 1s | Nothing beyond the pressed state, then the result | An indicator that flashes for a fraction of a second reads as a glitch. If one is wired, start it after a short delay so a fast reply never shows it |
+| About 1–10s | For an action: the button keeps its width, its label changes ("Sending…") and a small spinner sits inside it, and repeat presses are ignored. For a region: a skeleton in the shape of what is coming | The visitor knows it heard them and roughly what will arrive; their attention stays on the task |
+| Past about 10s | Determinate progress — a bar with a percentage or "Step 2 of 3" — and permission to leave, with a word on how they will hear it is done | Attention is gone by then; an endless spinner looks like a hang |
+
+- **A loading region holds its final size.** The skeleton is drawn at the dimensions of the content it stands for, in `bg-muted` blocks at the page radius, so the content swapping in moves nothing. Its pulse counts as the progress indicator that *Once*, below, allows to loop; keep it slow, about a two-second cycle, so it reads as waiting rather than alarm.
+- **The result arrives with the cross-fade above,** not a jump: a form gives way to its confirmation, a skeleton to its content.
+- **A toast's clock is the visitor's, not the animation's**: it stays about five seconds, longer with an action such as Undo, and pauses while hovered or focused. What belongs in a toast and what does not is in [feedback and states](../standards/feedback-and-states.md).
+- **Failure is plain.** An error is one state change — edge, icon, message — and never a shake loop or a bounce. Celebration, if the page has any, belongs to a success, never to an error, money taken or something deleted.
+- Under reduced motion the skeleton holds still and the spinner gives way to the label alone ("Sending…"), which already says everything the spin did.
 
 ## Easing follows the direction of the change
 
@@ -74,7 +91,18 @@ Hover intent for menus: open after 50ms, close after 180ms, so diagonal travel i
 - **A cascade is felt as its total, not its step.** The table's 70ms step and its limit of six keep the whole run under half a second. With more items than that, stagger rows or groups, not items — a twelve-card grid that ripples in one card at a time makes the visitor wait for the last card. Below the fold, a grid's cards usually arrive together or by row.
 - **Order follows reading order**: eyebrow, headline, supporting line, actions, then the visual. A cascade that lands the button before the headline has introduced the page backwards.
 - **Once.** A reveal does not replay when scrolled back to; the signature beat resolves and holds. The only loops are the table's marquee and a progress indicator while something is pending.
+- **Parts of one change move as one.** A dropdown and its turning caret, a dialog and its backdrop, a toggle's thumb and its track color share one duration and one curve and start on the same frame. Two parts of a single change on two clocks read as two changes.
 - **When a layer opens over the page, the page steps back.** The mobile sheet covers it; a `<dialog>` dims it through `::backdrop` in a dark token at partial opacity, fading with the dialog's own timing. A panel floating over a fully lit, fully interactive page has no staging.
+
+## Temperament sets the volume
+
+The timing table is the ceiling, not the target, and the brand decides how close to it the page runs ([brand identity](../reference/brand-identity.md)).
+
+- **A serious or regulated brand** — finance, legal, health — answers with color and opacity only: no hover lift, no count-up, a reveal at the short end of its travel or none.
+- **Most sites** run the table as written.
+- **A playful brand** spends its extra motion in the signature moment — the one place an object may overshoot — and nowhere else. The answers to clicks stay as short as everyone else's.
+
+In every temperament, motion stays out of errors, payments and anything destructive.
 
 ## Same kind, same motion
 
@@ -101,11 +129,15 @@ Things that move pass over and under other things, so the order has to be decide
 - Motion cannot depend on count or position in a list. A stagger computed from an item's index breaks the moment a seventh row is added or the rows are reordered; use the `reveal-N` classes on the fixed parts of a block (eyebrow, headline, lede, actions) and let a repeated list arrive as one unit or by CSS `nth-child` within a capped range.
 - Reveals are set up on load and again whenever new content enters the page without a full load. An observer bound once leaves the second page's content invisible.
 - Never make content depend on an animation having played: the resting state in the markup is the finished state. A reveal that fails to resolve hides content from everyone, including an editor and a crawler.
+- Content is visible without JavaScript. A reveal's hidden starting state lives under a class the script itself puts on `<html>` — and only after it has checked that `IntersectionObserver` exists and that `prefers-reduced-motion` is `no-preference`. With scripts off, slow or failing, nothing was ever hidden.
+- An entrance from `display: none` (a popover, a `<dialog>`) needs `@starting-style` and `transition-behavior: allow-discrete`. A browser without them opens the surface instantly, which is the right fallback; do not add a script to imitate it.
+- A script that removes an element after its exit waits on `el.getAnimations()` finishing, not on `transitionend`, which never fires when the duration is zero under reduced motion.
+- Scrolling stays native: no scroll-jacking, no library that takes over the wheel or changes scroll speed. Parallax, if any, is a small offset on a decorative layer, and it stops under reduced motion.
 - Under `prefers-reduced-motion` every rule above collapses to: visible, still, instant. Pressed and hover color changes remain; movement does not.
 
 ## Check
 
-- Click, tap and hover every control: each answers on the same frame and is finished within about 300ms; nothing the visitor triggered runs on a reveal's duration.
+- Click, tap and hover every control: each answers on the same frame and is finished within about 300ms; nothing the visitor triggered runs on a reveal's duration. Clicking again mid-transition acts at once.
 - Every button and button-like link visibly presses, all the same way; on a phone a tap shows feedback before the page changes.
 - No scale on the page leaves the 0.97–1.03 range; nothing bounces except, at most, one object in the signature moment.
 - Run the pointer in and out of each dropdown quickly, and tap the mobile toggle twice fast: the motion turns round from where it was, never jumps or restarts. Nothing scales in from 0; panels grow from their trigger and travel away from it — a dropdown settles downward, never rises.
@@ -116,4 +148,9 @@ Things that move pass over and under other things, so the order has to be decide
 - `grep -rhoE "duration-\[?[0-9a-z.]+\]?" <src> | sort | uniq -c` shows a handful of values, each matching a row of the timing table; all buttons share one, all cards share one.
 - Open every dropdown over every block while scrolled: it is never clipped or covered. A block using `z-10`/`z-20` carries `isolate`; no `z-[…]` above 50 exists.
 - A dialog, if there is one, dims the page behind it; the mobile sheet covers it and locks scroll.
+- Throttle the network and submit each form: under a second nothing flashes; past it the button keeps its width, says what it is doing and ignores a second press; a loading region holds its final size and nothing shifts when content lands.
+- A toast stays about five seconds and pauses on hover; no error shakes or bounces.
+- The parts of one change — panel and caret, dialog and backdrop — share one duration and start together.
+- The motion matches the brand's temperament: a serious site has no lift, bounce or count-up.
+- With JavaScript disabled, every page shows all of its content; the wheel and trackpad scroll at the browser's own speed.
 - With reduced motion on, every page is fully visible and nothing moves.

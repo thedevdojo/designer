@@ -2,13 +2,27 @@
 
 Customer quotes and the strip of company names that says "others already trust this". Both are borrowed credibility, so the one thing to get right is that they look quietly true: clean text edges, a real-sounding person under each quote, and names set with restraint instead of shouting.
 
-**Reach for this when:** setting a testimonial card or a wall of them, a single large pull quote, the attribution line under a quote, a "used by" strip under a hero, a partner or customer row anywhere on the page
+**Reach for this when:** setting a testimonial card or a wall of them, a single large pull quote, the attribution line under a quote, a "used by" strip under a hero, a partner or customer row anywhere on the page, deciding which kind of proof to use and where it goes, a rating or a usage number
 
 ## The thinking
 
 Proof works when it reads as evidence and fails when it reads as decoration. A quote is a piece of typography first: the words are the content, the person is the footnote, and the quotation marks are punctuation that should not disturb the left edge the rest of the block lines up on. A row of names is quieter still — it sits at the metadata end of the text tiers, because the moment it competes with the headline it looks like bragging.
 
 Both are lists an owner will edit. Quotes arrive at twelve words and at sixty; a strip has five names today and seven next month. The layout has to absorb that without a ragged row of attributions or a lonely name stranded on its own line.
+
+## Which proof, and where
+
+Not all proof weighs the same. From strongest to weakest:
+
+1. A specific result from a named customer: "Closing the books went from nine days to three." with name, role and company.
+2. A named quote with photo, role and company, its result sentence lifted to the front.
+3. A real usage number, rounded down and sourced: "12,400 teams", "4.8 from 2,310 reviews".
+4. A strip of real customer names.
+5. A star average with no count or source — weak enough to leave out.
+
+- **Proof goes where the doubt is.** One figure or the name strip under the hero; a single quote beside the feature it backs; value and refund terms beside pricing; one line beside a sign-up form; security and the guarantee beside a pay button. A wall of every testimonial in one block, far from any ask, persuades less than one well-placed quote ([conversion.md](conversion.md)).
+- **Two or three quotes in view at once,** each about forty words or fewer, in the customer's own voice. An auto-rotating carousel hides all but one and moves while someone reads; a static row, a masonry wall or a snap row the visitor swipes is better.
+- **Real or plainly stand-in.** Proof is the one place where invented content does harm, so the rules in [stand-in content](../reference/stand-in-content.md) apply without exception: no made-up reviews, figures or customers presented as a real business's.
 
 ## The quote
 
@@ -56,3 +70,5 @@ Testimonials and names are lists, each written once in the markup. A marquee tha
 - A strip of stand-in names is text, in the metadata tier at rest, darkening on hover — no image files, no recognizable companies.
 - Add or remove one name and the strip's lines stay within one item of each other.
 - Under a hero, the strip's left edge (or center line) matches the headline's.
+- Each piece of proof sits next to the doubt it answers, the strongest kind available is used, and no more than three quotes are in view at once, none rotating on a timer.
+- Every number carries its count or source, and nothing presented as a real business's proof was invented.

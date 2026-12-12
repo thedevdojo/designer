@@ -2,7 +2,7 @@
 
 Tables, comparison tables, term-and-detail lists, and rows of stats. The one thing to get right: in every pair of label and value, decide which half the reader is scanning for, make that half dark, and make the other half quiet.
 
-**Reach for this when:** a plan comparison table, a spec or changelog table, a pricing breakdown, a row of metrics under a hero, a KPI band, metadata beside an article or a case study, a drawn dashboard inside a product window, any `<table>` or `<dl>`
+**Reach for this when:** a plan comparison table, a spec or changelog table, a pricing breakdown, a row of metrics under a hero, a KPI band, metadata beside an article or a case study, a drawn dashboard inside a product window, any `<table>` or `<dl>`, formatting money, percentages and deltas, a sortable or selectable table
 
 ## The thinking
 
@@ -10,12 +10,19 @@ Data is read by scanning, not line by line. A visitor runs down a column looking
 
 Which half is loud flips with the pattern. In a spec list the reader hunts for the term ("Storage", "Support hours") and then reads across, so the term is dark. In a stat row they hunt for the figure, so the figure is the display-size element and its label is small and muted beneath it.
 
+Charts, KPI tiles inside a dashboard, and how a dashboard is laid out are in [charts.md](charts.md).
+
 ## Numbers
 
 - Figures that stack or sit in a row use `tabular-nums`, so digits share a width and columns of numbers line up. Numeric columns align right, text columns left, and a column's heading aligns the same way as its cells.
 - The unit is visibly smaller than the figure: a currency sign, `%`, `ms`, `/mo` or "per seat" at roughly 40–50% of the figure's size, in `text-muted-foreground`, sharing the figure's baseline (`flex items-baseline gap-1`, not centered).
 - Big numbers are `font-display` in `text-foreground` with the display tracking; table cells stay `font-sans` (or `font-mono` on a technical brand) at body size.
 - Dollars, commas for thousands, and odd, specific values (38 days, $4.2M) rather than round ones. Counting a stat up on scroll is on motion.md's does-not-earn-it list.
+- **One precision per column.** Every value in a column has the same number of decimals: money to the cent in a table, rounded in a headline figure; percentages to one decimal at most. A column that mixes 12, 12.5 and 12.50 cannot be compared by eye.
+- **Abbreviate where it is read at a glance, not where it is looked up.** A stat or an axis says $84K and 1.2M; a table cell and a tooltip give the full 84,210.
+- **Signs are real characters.** A negative is the minus sign (−), not a hyphen; a change carries its sign either way (+4.2%, −1.8%), and a comparison names what it is against ("vs last month").
+- **The unit is said once.** Put it in the column head ("Revenue, $") or on the first value, not in every cell. Text and figures do not share a cell: "12 items · $340" is two columns.
+- **Format from the locale.** Where script renders numbers, `Intl.NumberFormat` does the separators, currency and signs; stand-in figures follow the one locale chosen in [microcopy](microcopy.md).
 
 ## Tables
 
@@ -26,7 +33,18 @@ A table sits straight on its block's background. Wrapping it in a bordered, shad
 - **Heads can go silent.** In a two- or three-column table whose cells explain themselves (a name, a date, a link) the head row is `sr-only`: present for screen readers, absent for the eye.
 - **Rows.** `py-3` to `py-4`; the identifying cell `text-foreground` (medium weight at most), other cells `text-foreground/78`, secondary detail `text-muted-foreground`. The table is `w-full` with `text-left`. The number of rows will change, so nothing may depend on how many there are.
 
+- **Empty is not zero.** A missing value is a dash in `text-muted-foreground/80` with an `sr-only` "No data"; a real zero is printed as 0. Showing 0 for "unknown" is a false statement in a table.
+
 **Comparison tables** add three things. The feature name column is the row header (`<th scope="row">`, left aligned, `text-foreground`). Included and not-included are a drawn check in `text-foreground` and a dash in `text-muted-foreground/80`, each with an `sr-only` word, while real values ("5 seats", "Unlimited") stay as text. The recommended plan is marked by a `bg-primary/10` or `bg-muted` tint down its column and its filled button — one signal, not tint plus border plus badge. Row groups get a full-width subheading row in the design's label style, not a second table.
+
+## Tables people work in
+
+Product tables, and drawn ones inside a product mock, carry a little more machinery. All of it follows the same quiet rules above.
+
+- **Sortable columns say so.** The whole head cell is a `<button>` that carries the label and a small chevron: `text-muted-foreground/80` and visible on hover and focus when the column is sortable, `text-foreground` and always visible when it is the active sort, pointing the way it sorts. The `<th>` carries `aria-sort`.
+- **Heads stay put.** A long table's head row is `sticky top-0` on `bg-background` (the same surface as the table, so it reads as the same object); a table that scrolls sideways keeps its first column sticky too.
+- **Row actions live at the end of the row,** as compact ghost buttons or one overflow menu, and they are visible on touch and on focus, not only on hover. Selecting rows reveals a bar of bulk actions above the table naming the count ("3 selected").
+- **Read it row by row.** Real `<table>` markup with `<th scope="col">` and a row header, so a screen reader announcing one row at a time makes sense, and so the phone patterns below have something to work with.
 
 ## Tables on a phone
 
@@ -77,3 +95,6 @@ Use `<dl>` for metadata: client, year, role; plan limits; an order summary; "Pub
 - Column heads sit on one line in sentence case and are quieter than the cells under them.
 - At 390px the table either fits or scrolls edge to edge inside its own region; the page does not scroll sideways and nothing is shrunk below 14px.
 - Adding or removing a row, a stat or a term pair leaves rules, tints and alignment intact, and no live ellipsis appears.
+- Each numeric column has one precision, negatives use a real minus sign, deltas carry a sign and a comparison, and units appear once.
+- A missing value shows a dash, never a 0.
+- In a working table, the active sort is visible without hovering, the head row stays in view while scrolling, and row actions can be reached on touch.

@@ -40,6 +40,44 @@ The same goes for a grid or list that is meant to fill the block. If it is the b
 
 A centered block directly beneath a left-aligned one makes the margin jump. Put something between them that resets the eye — a background change, a hairline, a full-width element closing the block above — or left-align the second one. Across a page, centered heading groups should be the minority; a run of them in a row is one of the marks of a generated page.
 
+## Space shows relationships
+
+Before any border, color or size change, distance tells the reader what belongs together. A page is rectangles inside rectangles — page, block, group, item, text — and the gaps should grow as you move outward.
+
+- More space around a group than inside it, always. A label equidistant from its own input and the one above floats between them; a heading with equal space above and below belongs to neither section. Headings in running text take clearly more space above than below.
+- List items get a gap larger than their own line spacing, or the lines of one item run into the next.
+- Every value comes from the Tailwind spacing scale. Gaps of 26, 24, 22 and 15px in one card look subtly wrong even when nobody can say why. If a gap looks off, move a whole step on the scale, not a pixel.
+- The steps are uneven on purpose: a 4px change matters at 12px and vanishes at 120px. Small gaps move in small steps (`gap-1`, `gap-2`, `gap-3`), large ones in large steps (`py-16`, `py-24`, `py-32`).
+- Inside a block, a typical ladder is `gap-2` between a title and its text, `p-6` inside a card, `gap-6` to `gap-8` between cards, and the block padding from [rhythm-and-variety](../principles/rhythm-and-variety.md) between bands. Write the roles once and reuse them.
+- Start with too much space and take it away. Adding space until something stops looking cramped stops at the minimum; removing it from a generous start stops at right. An element that looks a little airy alone usually looks correct once the page is around it.
+- Density is a decision. A comparison table, a dense spec list or a drawn dashboard can be tight on purpose; a marketing block lands there only by accident. Generous space reads as confidence and focus; fullness reads as abundance and bargain.
+- Empty space is a shape in the composition, not leftover. Treat each large empty area as something chosen.
+- When unsure between two steps, take the larger.
+
+## Widths
+
+- Don't fill the screen because it is there. Give each element the width it needs; edge space never hurts. A block's content does not go full container width just because the header does.
+- Elements with an ideal width — a sign-in card, a form, a newsletter box, an article column — take `max-w-*` and stay that wide, shrinking only when the viewport does. Expressing them as column spans makes them wider on a tablet than on a desktop.
+- Elements with a fixed job — a docs rail, a filter column, an avatar — take a fixed width (`w-64`, `grid-cols-[16rem_minmax(0,1fr)]`); the main area flexes. A sidebar sized as a fraction of the screen bloats on wide displays and crushes on narrow ones.
+- Narrow content on a wide screen is split into columns rather than stretched. A settings or contact form can put its section title and a sentence of explanation in a left third and the fields in the right two-thirds.
+- Paragraphs hold to the measures in [type.md](type.md); a field is sized to what it will hold, not full width by default (see [forms](../standards/forms.md)).
+
+## Alignment within a block
+
+- Every element aligns with at least one other: an edge, a centerline, the container edge. Something aligned with nothing looks dropped.
+- One alignment per component. A card with a centered title, left-aligned avatars and a right-aligned photo makes the eye zig-zag.
+- Center only short text — a headline, a lede, an empty state. Anything longer than a few lines reads flush left; the exact limit for openers is in [section-openers](../standards/section-openers.md).
+- Mixed sizes on one line share a baseline, not a vertical center (`items-baseline`): a price and its "/mo", a name and its role.
+- Logos, icons and irregular shapes are aligned by visual mass, not by their boxes; a triangle play icon centered by its box looks off-center.
+- Bullets, list numbers and opening quote marks can hang outside the text edge, so the text itself keeps a clean left line.
+- Group by shared edges before reaching for a box. A title, photo, name and date on one left line, with counts and actions on one right line, read as a single unit with no border around them; [surfaces.md](surfaces.md) has the rest of that ladder.
+- Symmetry is calm and formal, asymmetry is active. Pick one per block on purpose; a symmetric block needs strong contrast of size and space to stay interesting, an asymmetric one needs a strong shared edge to stay ordered.
+- Unequal margins can carry a plain layout: a deep top margin, text set low, a heading pushed to one side of an otherwise empty band.
+
+## Grids inside the container
+
+The container sets the page's two outer edges; a block's grid divides the space between them. Which grid to use — manuscript, column, modular or hierarchic — how to span it, and how to break it once on purpose are in [grids.md](grids.md).
+
 ## From phone to desktop
 
 Write the phone layout as the unprefixed classes and add to it upward: `sm:` for large phones and small tablets, `md:`/`lg:` where a second column genuinely fits, `xl:` for air. What changes at a breakpoint is usually column count, gap, block padding and what is visible — not the design.
@@ -49,6 +87,9 @@ Write the phone layout as the unprefixed classes and add to it upward: `sm:` for
 - Controls get more generous as the screen gets smaller, not less: a button that is `py-2` on desktop wants `py-3` on a phone to reach a 44px target. Write the phone size first and tighten with `sm:`.
 - Decide the stacking order. A split that reads text-then-visual on desktop should not bury the button two screens under a tall mock on a phone.
 - Wide things that cannot reflow — a comparison table, a code sample — scroll inside their own box with a visible edge. The page itself never scrolls sideways.
+- Source order is the phone order. Don't rearrange meaning with `order-*` at a breakpoint; the screen and a screen reader should agree.
+
+Content priority, type and component sizes per width, navigation, input and images across widths are covered in [responsive.md](responsive.md).
 
 ## Container queries
 
@@ -72,3 +113,7 @@ Use viewport breakpoints for page structure (columns per block, block padding, n
 - A centered block never follows a left-aligned one without a visible reset between them.
 - At 390px: one column, no sideways scroll, body copy at 16px or larger, tap targets at 44px, and the call to action arrives before the tall visual or immediately after the lede.
 - `@container` sits on a component's near wrapper, not on the block's `max-w-*` element.
+- Squinting at a block, its groups are still distinct: more space around each group than inside it, and every heading closer to what follows than to what precedes it.
+- Every gap is a Tailwind scale step; no arbitrary pixel values in spacing.
+- Forms, sign-in cards and article columns are held by `max-w-*`, rails by a fixed width; none is a fraction of the screen.
+- Each component uses one alignment, and mixed sizes on one line share a baseline.

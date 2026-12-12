@@ -15,7 +15,7 @@ Three layers, from why to what, and a reference shelf:
 
 | Layer | What it holds | Read it |
 |---|---|---|
-| [principles/](principles) | How to think: six short essays that apply everywhere | Once, before designing anything |
+| [principles/](principles) | How to think: nine short essays that apply everywhere | Once, before designing anything |
 | [foundations/](foundations) | The primitives every component is made of | The ones your work touches, before the standards |
 | [standards/](standards) | One file per component or pattern: what right looks like, and how to check it | Every one that applies to what you are building or judging |
 | [reference/](reference) | Lookup tables: typefaces, and stand-in content with its source ladder | Only when you need the lookup |
@@ -33,6 +33,9 @@ Three layers, from why to what, and a reference shelf:
 | [restraint](principles/restraint.md) | The lightest treatment that works: space, then a hairline, then a well, then a card; and the few places character is spent |
 | [designed-for-data](principles/designed-for-data.md) | Design for content you cannot see yet: every string may be longer, shorter or missing |
 | [rhythm-and-variety](principles/rhythm-and-variety.md) | Hold the system constant, vary the composition, pace the space |
+| [perception](principles/perception.md) | How the eye groups, scans and chooses: proximity before boxes, Fitts and Hick, the one thing that differs, the squint test |
+| [point-of-view](principles/point-of-view.md) | One concept sentence and one or two deliberate moves, so the page is particular, not just correct |
+| [personality](principles/personality.md) | Personality from the real brand, loudest in marketing, quiet in the task, absent from errors; delight that costs nothing |
 | [when-a-request-disagrees](principles/when-a-request-disagrees.md) | Who wins when a standard, a design and a request pull apart |
 
 ## Foundations
@@ -43,6 +46,8 @@ Three layers, from why to what, and a reference shelf:
 | [color](foundations/color.md) | The token roles, text tiers, the accent and how little of it to use |
 | [dark-templates](foundations/dark-templates.md) | Designing a dark site, and the one flipped `bg-foreground` band on a light one |
 | [layout](foundations/layout.md) | Aligned left or centered, content width, one container edge, phone to desktop, container queries |
+| [grids](foundations/grids.md) | Choosing a grid from the content, columns and gaps by breakpoint, whole-column placement, breaking the grid once |
+| [responsive](foundations/responsive.md) | Content priority, where breakpoints go, how type, space, nav and images change from phone to desktop, touch |
 | [surfaces](foundations/surfaces.md) | Space, dividers, wells and cards, and how dividers behave across breakpoints |
 | [shape-and-depth](foundations/shape-and-depth.md) | One radius language, concentric corners, one depth recipe |
 | [iconography](foundations/iconography.md) | One family, sizing and optical alignment, stroke and fill, clean SVG |
@@ -69,6 +74,9 @@ Three layers, from why to what, and a reference shelf:
 | [pricing](standards/pricing.md) | Plans, the emphasized plan, aligned columns, price typography |
 | [social-proof](standards/social-proof.md) | Testimonials, attribution, logo strips |
 | [people](standards/people.md) | Team grids, member cards, avatars |
+| [conversion](standards/conversion.md) | Pages that ask for something: what the first screen answers, one ask per view, proof beside the doubt, sign-up, checkout, honest pressure |
+| [feedback-and-states](standards/feedback-and-states.md) | Empty, loading, success and error states, error pages, toasts, undo versus confirm, dialogs |
+| [charts](standards/charts.md) | Chart type by question, direct labels, one highlighted series, chart tokens, KPI tiles, dashboards |
 | [feature-sections](standards/feature-sections.md) | Feature grids and benefit lists, and not repeating the same three-up |
 
 ## Reference
@@ -77,13 +85,18 @@ Three layers, from why to what, and a reference shelf:
 |---|---|
 | [typefaces](reference/typefaces.md) | Faces by the job they do and the temperament they carry, with pairings |
 | [stand-in-content](reference/stand-in-content.md) | What stands in when real content is missing, and where it may come from |
+| [color-perception](reference/color-perception.md) | How neighboring colors change each other, building a ramp and mapping it onto the tokens, color meaning, the greyscale test |
+| [design-systems](reference/design-systems.md) | Atoms to pages as a site inventory, tokens as decisions, one recipe per decision, testing parts with real content |
+| [brand-identity](reference/brand-identity.md) | When a site has no brand: a short brief, a persona, mark types, small-size legibility, identity systems |
+| [generic-tells](reference/generic-tells.md) | What makes a page look generated, each with its fix and the file that owns it |
+| [pre-ship](reference/pre-ship.md) | One final yes/no pass, blocking and polish, plus how to review someone else's page |
 
 ## Working with it
 
 1. Read the design's intent: the brief, and what the page already decided.
 2. Read the principles once; then the foundations and standards that apply.
 3. Build in the design's tokens and shapes. A standard describes the rule; the design supplies the values.
-4. Verify against each file's **Check** list, at desktop and phone width, in every state, then run whatever checks your project has.
+4. Verify against each file's **Check** list, at desktop and phone width, in every state, then run whatever checks your project has. Before calling it done, go through [reference/pre-ship.md](reference/pre-ship.md) and [reference/generic-tells.md](reference/generic-tells.md). Contrast is calculated: `python3 scripts/contrast.py --css <stylesheet>` checks every token pair ([scripts/README.md](scripts/README.md)).
 
 ## Reviewing with it
 

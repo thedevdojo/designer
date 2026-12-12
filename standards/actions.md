@@ -2,7 +2,7 @@
 
 Buttons and button-like links: the primary call to action, its quieter companions, icon-only controls, small actions inside forms, and the rare destructive one. The thing to get right is rank — in any one view a visitor should be able to point to the single most important thing to press.
 
-**Reach for this when:** a hero or closing call to action, a button pair, a header button, a pricing card's button, an arrow link, an icon-only control, a form's submit and its side actions, a delete or cancel-plan control, tap targets on a phone
+**Reach for this when:** a hero or closing call to action, a button pair, a header button, a pricing card's button, an arrow link, an icon-only control, a form's submit and its side actions, a delete or cancel-plan control, tap targets on a phone, a button that is waiting on a request, an action that is not available yet, a row of repeated actions in a list or table
 
 ## The thinking
 
@@ -24,6 +24,10 @@ A site also has one button recipe — radius, height steps, how the label sits, 
 - A secondary is never the higher-contrast of a pair. A `border-foreground` outline with bold text beside a soft accent fill can outrank the primary by accident; squint at the pair and see which survives.
 - If a primary has a border or ring at all, it is the same solid color as its fill (`border-primary` on `bg-primary`). A translucent hairline around a saturated fill turns muddy at the edge. Secondary buttons that carry a soft shadow take `border-border` — already low-alpha ink — rather than an opaque gray stroke, which looks dirty where shadow and border meet. Either way the button follows the page's single depth recipe.
 
+- Rank survives without color. Turn the screenshot grayscale: filled, outlined and ghost still sort themselves in that order. Two treatments that differ only in hue are one rank.
+- Equal choices get equal rank. "Accept all" and "Reject all", "Keep my plan" and "Switch plan" are both secondaries, or one is pushing.
+- Repeated actions are quiet. A "Remove" or "Follow" on every row of a list is a ghost or compact secondary; filled on every row, it outshouts the one action the view is for.
+
 ## Size and padding
 
 Two sizes per page is enough, and they should differ by at least 6–8px in height so the difference reads as a decision.
@@ -40,6 +44,8 @@ Two sizes per page is enough, and they should differ by at least 6–8px in heig
 
 Inside a form, only the submit is a standard-size primary. Everything else that happens to be a button — upload a file, resend the code, add another row — is compact and secondary, and visibly shorter than the submit so the form still has one obvious ending.
 
+A form ends where its fields end: the submit sits under the last field, aligned to the fields' left edge, and goes full width on a phone. A row of several buttons keeps one order across the site — the primary first, reading left to right, is the usual web choice — and never changes it from page to page.
+
 ## Icon-only and touch
 
 An icon-only control is a square box around a 16–20px glyph: `size-9` to `size-10` on desktop, `size-11` wherever a finger will use it, with `aria-label` and a `hover:bg-muted` fill so the hit area is visible when touched or hovered.
@@ -50,7 +56,11 @@ On a phone every action measures at least 44px on its own box — height for tex
 
 Every action has four answers: hover (a fill or color step, 150–200ms), active (`active:translate-y-px`, `active:scale-98` or a darker step — one recipe for every button on the page; see `foundations/motion.md`), a visible focus outline, and disabled (`opacity-50 cursor-not-allowed`, no hover). Focus is defined once in the global stylesheet — a 2px outline in the accent, or foreground on a monochrome brand, offset 2px — so it shows cleanly outside solid fills; do not add per-button `ring-*` utilities. Timing, easing and arrow nudges follow `motion.md`.
 
-Destructive actions are rare on a marketing site (cancel a plan, delete an account, remove a row). They start life as a secondary — outline or soft, with the label or icon in a danger color — so that a dangerous control is never the most inviting thing on a settings page. It becomes a filled primary only in the view whose whole purpose is that action, such as the confirmation dialog, where "Delete account" is the one next step and "Cancel" is the secondary. The danger color is a role token added to the project's tokens (`--color-danger`), not a palette utility.
+**Waiting.** A button that starts a request answers the press at once: it keeps its width, swaps its icon (or adds one at the start) for a small spinner, changes its label to the present tense ("Saving…", "Opening checkout…"), and sets `aria-busy="true"` while ignoring a second press. A spinner that replaces the label shrinks the button and loses the words. Neighboring buttons stay usable unless the request makes them meaningless.
+
+**Not available.** Decide why before choosing the look. If the visitor has simply not finished the form, the submit stays enabled and pressing it shows what is missing ([forms.md](forms.md)); a grayed-out submit with no reason is a dead end. If the action is locked (a higher plan, a permission they lack), show it with a small lock icon and one line saying what unlocks it. If it cannot apply in this context at all, remove it. When disabled really is right, the reason sits visibly beside the control.
+
+Destructive actions are rare on a marketing site (cancel a plan, delete an account, remove a row). They start life as a secondary — outline or soft, with the label or icon in a danger color — so that a dangerous control is never the most inviting thing on a settings page. It becomes a filled primary only in the view whose whole purpose is that action, such as the confirmation dialog, where "Delete account" is the one next step and "Cancel" is the secondary. The danger color is a role token added to the project's tokens (`--color-danger`), not a palette utility. Whether such an action gets an undo or a confirmation, and how that dialog is worded, is in [feedback-and-states.md](feedback-and-states.md).
 
 ## Built for labels that change
 
@@ -66,3 +76,6 @@ Use `text-background` on a `bg-foreground` fill and `text-primary-foreground` on
 - At 390px every button, arrow link and icon control measures ≥ 44px on its own box, and button pairs stack without clipping.
 - Tabbing through the page shows the same focus outline on every action, clear of the fill.
 - Any destructive control outside a confirmation view is a secondary; markup contains no palette utilities and no fixed button widths.
+- In grayscale, filled, outlined and ghost still read in that order; equal choices share one rank, and repeated row actions are quiet.
+- A pressed button that waits keeps its width and says what it is doing; a disabled control, if any, shows its reason beside it, and no submit is disabled just because the form is incomplete.
+- Every form's submit sits under its last field, on the fields' left edge.

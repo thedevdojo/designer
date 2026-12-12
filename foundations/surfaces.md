@@ -24,6 +24,23 @@ Separation should be as light as the content allows. Items that already contrast
 - A well is recessed, so it never takes an outer shadow. A card is raised, so it is never darker than what it rests on. `shape-and-depth.md` explains why.
 - Cards inside cards is a rung that does not exist. Inside a card, go back down: space, then a hairline, then a well.
 - Hairlines are `border-border` or `divide-border`, low-alpha ink that keeps its weight over any surface. Inside a flipped band they are `border-background/15`.
+- Anything that does get a fill or a border — a card, a well, a callout, a panel — keeps its content at least `p-3` from every edge, and usually `p-4` to `p-6`. Text crowding the edge of its own box is the quickest way to make a surface look cheap.
+
+## Before the first rung
+
+Space is the lowest rung, but space is not the only free tool. Before a divider, check whether these already do the grouping:
+
+- **Shared edges.** Items that start on one left line and end on one right line read as a unit. A post preview whose title, image, author and date share a left edge, with its counts on a right edge, needs nothing around it.
+- **Similarity.** Items that look alike — same size, same weight, same spacing — are read as a set. Breaking the similarity on purpose singles one out: one tinted row inside a plain list says "this one is different" without a box.
+- **Proximity beats everything else.** If two things are closer to each other than to anything around them, they belong together, whatever their color says. Fix ambiguous grouping by moving things before styling them.
+
+## Surfaces in use
+
+- A sidebar or rail separates from main content by stepping back, not by being boxed: no card, no fill, quieter type. The main content should win.
+- A fixed layout that is being misread — a crowded legend, a dense settings row, a form whose spacing can't change — can take a well around each related group as a quick fix. When the spacing can be redesigned, redesign it instead.
+- Overlap gives depth without a second shadow: a product window pulled up across the boundary between a tinted band and the next (`-mb-24` on the window, matching padding below), or a card taller than the band it sits in. The overlapping element still wears the page's card recipe from [shape-and-depth](shape-and-depth.md).
+- In a tile grid whose gaps show color, light gaps open the grid up and dark gaps make it dense and heavy. Choose on purpose; see [feature-sections](../standards/feature-sections.md) for when a `gap-px` grid breaks.
+- Text set directly in a well or card follows the same alignment inside as outside: if the block is flush left, so is the card's content.
 
 ## Divider padding
 
@@ -83,3 +100,6 @@ A stat row that stacks on a phone and runs three across on desktop:
 - At every breakpoint no divider sits on the outside edge of a row, and stacked items have horizontal rules and no vertical ones.
 - Adding or removing one row of content leaves the dividers and padding correct.
 - Every hairline is `border-border` or `divide-border` (`border-background/15` on a flipped band), and no card sits inside another card.
+- No text sits closer than `p-3` to the edge of the box it is in.
+- Every box on the page survives the question "would shared edges or proximity already group this?"
+- Sidebars and rails sit on the page, quieter than the main content, not boxed above it.
