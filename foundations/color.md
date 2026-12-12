@@ -1,6 +1,6 @@
 # Color
 
-A site's tokens give it a dozen color roles and one brand colour. The thing to get right is restraint: tinted neutrals do nearly all of the work, and the brand colour shows up on at most three elements in any viewport.
+A site's tokens give it a dozen color roles and one brand color. The thing to get right is restraint: tinted neutrals do nearly all of the work, and the brand color shows up on at most three elements in any viewport.
 
 **Reach for this when:** choosing a palette for a new site, picking a text color for anything, deciding whether something deserves the accent, adding a dark or tinted band, a page looks gray and lifeless, a page looks like a highlighter got loose
 
@@ -38,15 +38,15 @@ A block picks its tiers by importance, not by position: one foreground element, 
 
 Contrast is calculated, not judged by eye, and on the backdrop the text really sits on. `text-muted-foreground` that passes on the background can fail on `bg-muted`.
 
-## The brand colour
+## The brand color
 
-`primary` is the brand colour, the one a visitor remembers. (A design whose signature colour differs from its filled button, black buttons with a lime highlight, adds its own token for it in the stylesheet.) The budget is three elements per viewport, and there is a usual order of claim: the primary call to action, one focal moment in the hero or the signature visual, and link or hover feedback. Everything else that wants it is demoted to foreground, muted-foreground or `bg-primary/10`.
+`primary` is the brand color, the one a visitor remembers. (A design whose signature color differs from its filled button, black buttons with a lime highlight, adds its own token for it in the stylesheet.) The budget is three elements per viewport, and there is a usual order of claim: the primary call to action, one focal moment in the hero or the signature visual, and link or hover feedback. Everything else that wants it is demoted to foreground, muted-foreground or `bg-primary/10`.
 
-- Text and icons sitting on it use `text-primary-foreground`. A brand colour can be lime, cream or the foreground itself, so a fixed light color on top of it is a guess that fails on the next palette.
+- Text and icons sitting on it use `text-primary-foreground`. A brand color can be lime, cream or the foreground itself, so a fixed light color on top of it is a guess that fails on the next palette.
 - `bg-primary/10` is the quiet way to tint a well or a selected row. It counts toward the budget far less than a solid fill, but a viewport full of tinted chips still reads as noise.
-- Status colors are tokens of their own, `destructive` and, where the project defines them, `success`, `warning` and `info` (each with a `-foreground`), not the brand colour reused and not a palette utility.
+- Status colors are tokens of their own, `destructive` and, where the project defines them, `success`, `warning` and `info` (each with a `-foreground`), not the brand color reused and not a palette utility.
 - Indigo and violet are the default of nearly every generated interface, and gradient buttons in those hues are among the surest generic tells. Choose them only when the brief argues for them. Gradients of any hue stay out unless the brief names one.
-- A monochrome brand may make the brand colour equal to foreground. Emphasis then comes from the filled-versus-outlined contrast, and the budget applies to filled elements.
+- A monochrome brand may make the brand color equal to foreground. Emphasis then comes from the filled-versus-outlined contrast, and the budget applies to filled elements.
 
 ## The flipped band
 
