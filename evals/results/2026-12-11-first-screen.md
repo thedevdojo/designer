@@ -1,5 +1,7 @@
 # 2026-12-11 — first cheap screen (café, PRJ MNG)
 
+> **History.** This is the first comparison, run on the 0.2.0 draft in PR #1 (installed then as `designer-dev`). That draft is not what shipped: it had a long entry file, an image pack and picker, drawn marks and lenses, all left out of this release. Several files and paths it names (`process/images.md`, `reference/marks.md`, `process/host-interface.md`) no longer exist. It's kept as a record of what was learned, not as a claim about the current skill.
+
 The skill did not win this screen. It is recorded here as run.
 
 ```text

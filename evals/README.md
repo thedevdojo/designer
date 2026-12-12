@@ -1,57 +1,54 @@
-# Proving it
+# Evals
 
-A skill is a claim that pages come out better with it than without it. This folder is how that claim is tested, cheaply first, and where the results are kept — including the ones where the default did not win. A list of ticked boxes is not evidence that instructions ran; a blind comparison of rendered pages is.
+For maintainers. An ordinary design run never reads this folder.
 
-## The cheap screen
+A skill is a claim that work comes out better with it than without it. This folder is how that claim gets tested, cheaply first, and where the results are kept, including the ones where the skill didn't win.
 
-Do not pay for full homepages until a candidate wins a small test.
+| File | Holds |
+|---|---|
+| [routing.json](routing.json) | Small cases for picking the right playbook and staying in scope: a Create that reads only what it needs, an Edit that changes one instance, a Review that writes nothing, a Create → Review → Edit chain, and a check that no other design skill or image provider gets called. |
+| [briefs.json](briefs.json) | Design briefs in contrasting pairs, plus one held back for verification. |
+| [results/](results/) | One file per run. The first is history from an earlier draft. |
 
-1. **Build small.** A hero and one supporting section per brief. Briefs come in contrasting pairs from [briefs.json](briefs.json): a family dental practice against a product onboarding screen; a café against the PRJ MNG landing page. One brief is held back for verification.
-2. **Two arms, one difference.** *Control*: the host's build instructions and a fixed token pack. *Candidate*: the same, plus Designer. Hold everything else fixed: model, brief text, supplied assets, viewport, image and concept settings, and the number of repair passes allowed.
-3. **Confirm what loaded.** Each run records the files it actually read. A control that also loaded a design skill, or a candidate that never opened `process/direction.md`, is discarded, not scored. Do not use a platform's default build as the control until you have confirmed it really omits the design skill.
-4. **Render both** at 1440 × 900 and 390 × 844, full page. Run `node scripts/check.mjs` on each and keep the JSON.
-5. **Review blind.** A reviewer who did not run the builds sees the two renders for a brief as A and B, in an order they did not choose, with no file names, and scores the candidate *relative to* the other on four questions, each `better`, `tie` or `worse`:
+## Routing and scope
 
-   | Question | Asks |
-   |---|---|
-   | Hierarchy | Is it clearer what leads and what to do? |
-   | Appropriateness | Does it suit this subject and this audience? |
-   | Distinctiveness | Could a different business use it unchanged? |
-   | Ship | Would you put it live as it is? |
+Run each case in [routing.json](routing.json) against a real agent session and grade it on `pass_if`. Use actual file-read and tool-call events where the runner exposes them; a settings manifest or the agent's own list of what it read is not evidence. For Edit cases, grade from the diff. For Review cases, the project's file tree must be unchanged afterwards.
 
-   Ties are allowed and expected. The reviewer also notes any invented proof (reviews, logos, metrics, staff) in either render; that is a failure whatever the scores.
-6. **Run the structure test.** Put the candidate renders for *different* briefs side by side with colour and pictures removed ([direction.md](../process/direction.md#the-structure-test)). The same skeleton across unrelated briefs is a finding against the skill even if each page scored well.
+These are cheap and don't need a reviewer. Run them on any change to `SKILL.md` or `playbooks.md`.
 
-## Verification
+## Design quality: the cheap screen
 
-Take the strongest candidate and run it once more on the held-back brief, on the model that will be used in production. A result that only holds on the briefs it was tuned against is not a result.
+Don't pay for full homepages until a candidate wins a small test.
 
-## Lenses
+1. **Build small.** A hero and one supporting section per brief, from [briefs.json](briefs.json). Keep the `verify` brief out of the screen.
+2. **Two arms, one difference.** *Control*: no design lead. *Candidate*: the exact pinned version of Designer under test. Same runner, model, brief text, tokens and viewport; imagery disabled in both. Use standalone Designer, or pin the copy explicitly: a server-side sync doesn't necessarily update a desktop app's local copy, so confirm which files the candidate actually had.
+3. **Confirm what loaded** from file-read events. A control that loaded a design skill, or a candidate that never opened `playbooks.md`, is discarded, not scored.
+4. **Record cost.** Elapsed time and tokens for each run. The first comparison's candidate took about 2.5× the control's time and tokens; that's worth watching.
+5. **Render both** at 1440 × 900 and 390 × 844. `node scripts/check.mjs <page> --capture-only --shots <dir>` gives first-screen and full-page captures. Check the captures are right before anyone judges them; a capture fault decided part of the first result.
+6. **Review blind.** Someone who didn't run the builds sees each pair as A and B in mixed order and scores the candidate relative to the control: `better`, `tie` or `worse` on hierarchy (clearer what leads and what to do?), appropriateness (suits this subject?), distinctiveness (could another business use it unchanged?) and ship (would you put it live?). Any invented proof in either render is a failure whatever the scores.
+7. **Structure test.** Put the candidate renders for different briefs side by side with color and pictures removed. The same skeleton across unrelated briefs is a finding against the skill. In the first result, all four builds opened copy-left, card-right.
 
-Test a lens separately from the lead. Make two copies of the **same** rendered page, apply the lens to one, and review the pair blind on the lens's own concern, checking its "Protects" list by diff: the copy, tokens and content must be identical where the lens promised they would be.
-
-## What every run records
-
-Save one file per run in `results/`, named `YYYY-MM-DD-<brief>-<arm>.md`:
-
-```markdown
-brief: cafe            arm: candidate        date: 2026-12-11
-model: <model id>      host: standalone | devdojo-hosted | devdojo-own-key | devdojo-local
-skill: designer-dev 0.2.0        lenses: none
-tokens: fixed pack <name/version>         assets supplied: none
-image settings: provider off | on (budget)   concept mockup: off
-files actually loaded: SKILL.md, process/direction.md, …
-elapsed: 6m 40s        cost: <tokens or currency>, generation: 0
-browser check: 0 failures, 2 warnings (check.json attached)
-renders: 1440.png, 390.png
-blind review: hierarchy better · appropriateness better · distinctiveness tie · ship better
-notes: what went wrong, what was invented, what the reviewer said
-```
-
-Hosted, own-key and local paths of the same builder are separate hosts. Parity between them is something to measure, not assume.
+If the small screen is useful, rerun the older fixtures and a fresh brief. Paid image or page generations need the owner's go-ahead first.
 
 ## Reading the results
 
-- A candidate wins a brief when it is better on `ship` and not worse on more than one other question.
-- A skill change ships when the candidate wins or ties on every pair, wins at least half, and the verification brief does not lose.
-- Losses stay in `results/` and are summarised honestly in the project's README. A default that sometimes wins is information about where the skill is still thin.
+- A candidate wins a brief when it's better on `ship` and not worse on more than one other question.
+- A change ships as a design win when it wins or ties on every pair, wins at least half, and doesn't lose the verification brief.
+- Losses stay in `results/` and are summarized honestly. A default that sometimes wins tells you where the skill is still thin.
+
+## What every run records
+
+One file per run in `results/`, named `YYYY-MM-DD-<brief>-<arm>.md`:
+
+```markdown
+brief: cafe            arm: candidate        date: YYYY-MM-DD
+model: <model id>      runner: <how it was run>
+skill: designer <commit or version>     imagery: off
+tokens supplied: <pack/version>         assets supplied: none
+files actually read: SKILL.md, playbooks.md, … (from read events)
+elapsed: 6m 40s        tokens: <count>
+browser check: 0 failures, 2 warnings
+renders: view-1440.png, view-390.png, page-1440.png, page-390.png
+blind review: hierarchy better · appropriateness better · distinctiveness tie · ship better
+notes: what went wrong, what was invented, what the reviewer said
+```

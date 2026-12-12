@@ -4,6 +4,9 @@
  *
  *   node scripts/check.mjs <url-or-html-file> [--out check.json] [--widths 1440,390] [--shots dir]
  *   node scripts/check.mjs <url-or-html-file> --capture-only --shots dir     captures only, no report
+ *   node scripts/check.mjs <url-or-html-file> --only layout,focus             run some checks, not all
+ *
+ * Checks: layout (overflow, clipped text, images, script errors) · focus (keyboard focus) · motion (reduced motion)
  *
  * Loads the page at each width, runs scripts/browser-check.js inside it, walks the page
  * with the Tab key, and reloads it with reduced motion requested.
@@ -26,7 +29,7 @@ const flag = (name, fallback) => {
 };
 const target = args.find((a, i) => !a.startsWith('--') && !(args[i - 1] || '').startsWith('--'));
 if (!target) {
-  console.error('usage: node scripts/check.mjs <url-or-html-file> [--out check.json] [--widths 1440,390] [--shots dir]');
+  console.error('usage: node scripts/check.mjs <url-or-html-file> [--out check.json] [--widths 1440,390] [--shots dir] [--only layout,focus,motion] [--capture-only]');
   process.exit(2);
 }
 const widths = String(flag('widths', '1440,390')).split(',').map(Number).filter(Boolean);
@@ -34,6 +37,14 @@ const heights = { 390: 844 };
 const url = /^[a-z]+:\/\//i.test(target) ? target : pathToFileURL(path.resolve(target)).href;
 const captureOnly = args.includes('--capture-only');
 const shots = flag('shots', captureOnly ? '.designer/shots' : null);
+const CHECKS = ['layout', 'focus', 'motion'];
+const only = String(flag('only', CHECKS.join(','))).split(',').map((s) => s.trim()).filter(Boolean);
+const unknown = only.filter((c) => !CHECKS.includes(c));
+if (unknown.length) {
+  console.error(`Unknown check: ${unknown.join(', ')}. Choose from ${CHECKS.join(', ')}.`);
+  process.exit(2);
+}
+const runs = (name) => only.includes(name);
 
 async function loadPlaywright() {
   for (const base of [process.cwd() + '/', here + '/']) {
@@ -51,7 +62,7 @@ if (!pw) {
 }
 
 const inPage = readFileSync(path.join(here, 'browser-check.js'), 'utf8');
-const result = { url, checkedAt: new Date().toISOString(), widths, failures: [], warnings: [] };
+const result = { url, checkedAt: new Date().toISOString(), widths, checks: only, failures: [], warnings: [] };
 const add = (kind, width, items) => { for (const it of items) result[kind].push({ width, ...it }); };
 
 let browser;
@@ -103,42 +114,26 @@ try {
     }
     if (captureOnly) { await context.close(); continue; }
 
-    const basic = await page.evaluate(() => window.__designerCheck.run());
-    add('failures', width, basic.failures);
-    add('warnings', width, basic.warnings);
-    add('failures', width, [...new Set(errors)].map((m) => ({ rule: 'page-error', message: 'Uncaught script error: ' + m })));
-    add('warnings', width, [...new Set(failed)].map((m) => ({ rule: 'request-failed', message: 'A resource failed to load: ' + m })));
+    if (runs('layout')) {
+      const basic = await page.evaluate(() => window.__designerCheck.run());
+      add('failures', width, basic.failures);
+      add('warnings', width, basic.warnings);
+      add('failures', width, [...new Set(errors)].map((m) => ({ rule: 'page-error', message: 'Uncaught script error: ' + m })));
+      add('warnings', width, [...new Set(failed)].map((m) => ({ rule: 'request-failed', message: 'A resource failed to load: ' + m })));
+    }
 
-    // keyboard focus: real Tab presses, with transitions off so the focused look is settled
-    await page.addStyleTag({ content: '*,*::before,*::after{transition:none!important;animation:none!important}' });
-    const total = await page.evaluate(() => window.__designerCheck.prepareFocus());
-    const seen = new Set();
-    const unchanged = [];
-    const offscreen = [];
-    const limit = Math.min(total + 5, 150);
-    for (let i = 0; i < limit; i++) {
-      await page.keyboard.press('Tab');
-      const p = await page.evaluate(() => window.__designerCheck.probeFocus());
-      if (p.none) { if (seen.size) break; continue; }
-      if (seen.has(p.key)) break;
-      seen.add(p.key);
-      if (!p.changed) unchanged.push(p.element);
-      if (p.offscreen) offscreen.push(p.element);
-    }
-    add('failures', width, unchanged.slice(0, 12).map((el) => ({ rule: 'focus-invisible', message: 'A control looks exactly the same when focused from the keyboard.', element: el })));
-    add('warnings', width, offscreen.slice(0, 12).map((el) => ({ rule: 'focus-offscreen', message: 'Keyboard focus lands on something off screen or with no size.', element: el })));
-    if (total > 0 && seen.size < Math.min(total, limit) * 0.6) {
-      add('warnings', width, [{ rule: 'focus-reach', message: `Tab reached ${seen.size} of ${total} visible controls.` }]);
-    }
+    if (runs('focus')) await focusCheck(page, width);
     await context.close();
 
     // reduced motion: a fresh load with the preference set
-    const rm = await open(width, true);
-    await rm.page.waitForTimeout(600);
-    const motion = await rm.page.evaluate(() => window.__designerCheck.motion());
-    add('failures', width, motion.failures);
-    add('warnings', width, motion.warnings);
-    await rm.context.close();
+    if (runs('motion')) {
+      const rm = await open(width, true);
+      await rm.page.waitForTimeout(600);
+      const motion = await rm.page.evaluate(() => window.__designerCheck.motion());
+      add('failures', width, motion.failures);
+      add('warnings', width, motion.warnings);
+      await rm.context.close();
+    }
   }
 } catch (e) {
   console.error('Browser check not run: ' + String(e.message).split('\n')[0]);
@@ -146,6 +141,30 @@ try {
   process.exit(2);
 }
 await browser.close();
+
+async function focusCheck(page, width) {
+  // keyboard focus: real Tab presses, with transitions off so the focused look is settled
+  await page.addStyleTag({ content: '*,*::before,*::after{transition:none!important;animation:none!important}' });
+  const total = await page.evaluate(() => window.__designerCheck.prepareFocus());
+  const seen = new Set();
+  const unchanged = [];
+  const offscreen = [];
+  const limit = Math.min(total + 5, 150);
+  for (let i = 0; i < limit; i++) {
+    await page.keyboard.press('Tab');
+    const p = await page.evaluate(() => window.__designerCheck.probeFocus());
+    if (p.none) { if (seen.size) break; continue; }
+    if (seen.has(p.key)) break;
+    seen.add(p.key);
+    if (!p.changed) unchanged.push(p.element);
+    if (p.offscreen) offscreen.push(p.element);
+  }
+  add('failures', width, unchanged.slice(0, 12).map((el) => ({ rule: 'focus-invisible', message: 'A control looks exactly the same when focused from the keyboard.', element: el })));
+  add('warnings', width, offscreen.slice(0, 12).map((el) => ({ rule: 'focus-offscreen', message: 'Keyboard focus lands on something off screen or with no size.', element: el })));
+  if (total > 0 && seen.size < Math.min(total, limit) * 0.6) {
+    add('warnings', width, [{ rule: 'focus-reach', message: `Tab reached ${seen.size} of ${total} visible controls.` }]);
+  }
+}
 
 if (captureOnly) {
   console.log(`Captured ${widths.map((w) => `${path.join(shots, `view-${w}.png`)} (first screen), ${path.join(shots, `page-${w}.png`)} (full page)`).join(', ')}`);
@@ -159,7 +178,7 @@ if (out) {
 }
 
 const line = (f) => `  [${f.width}px] ${f.rule}: ${f.message}${f.element ? '\n      ' + f.element : ''}${f.elements && f.elements.length ? '\n      ' + f.elements.join('\n      ') : ''}`;
-console.log(`Designer browser check — ${url}`);
+console.log(`Designer browser check — ${url}\nChecks: ${only.join(', ')} at ${widths.join(', ')}px`);
 console.log(`\nHard failures: ${result.failures.length}`);
 for (const f of result.failures) console.log(line(f));
 console.log(`\nWarnings: ${result.warnings.length}`);

@@ -70,7 +70,7 @@ The hero is the demonstration. One task is followed down the page, so the story 
 
 ## Fails when
 
-- The product has no visual state to show (an API, a compliance service). Lead with a request and its response, or use [the statement](04-the-statement.md).
+- The product has no visual state to show (an API, a compliance service). Lead with a request and its response, or with one plain sentence about what it does and a list of real work.
 - The drawn UI would show features that do not exist. Draw only what ships.
 - The change takes a paragraph to explain; then the object is wrong, pick a simpler one.
 
