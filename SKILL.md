@@ -1,6 +1,6 @@
 ---
 name: designer
-description: Use when building, redesigning or reviewing a website or a part of one (a page, a header, a hero, a pricing table, a form, a footer) and you need to know how it should look and how to check it. A design system for AI agents in three layers: principles (how to think), foundations (type, color, layout, surfaces, shape, icons, imagery, interaction, motion, markup) and standards (one file per component or pattern, each with a Check list). Written for HTML and Tailwind CSS with semantic design tokens.
+description: "Use when building, redesigning or reviewing a website or a part of one (a page, a header, a hero, a pricing table, a form, a footer) and you need to know how it should look and how to check it. A design system for AI agents in three layers: principles (how to think), foundations (type, color, layout, surfaces, shape, icons, imagery, interaction, motion, markup) and standards (one file per component or pattern, each with a Check list). Written for HTML and Tailwind CSS with semantic design tokens."
 ---
 
 # Designer
