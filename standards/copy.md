@@ -18,6 +18,7 @@ Write as the owner would say it across a counter: the brief's own nouns, a real 
 - **The supporting line** says what it is, for whom, and the one difference, in a sentence or two. It carries one fact the headline did not.
 - **Block headings state the point**, not the category: "Three loaves a morning", not "Our process"; "Every invoice reconciled by Friday", not "Features".
 - **Headings-only test.** Read only the hero and the headings, top to bottom. If they tell this business's story, the rest is the right length.
+- **A ceiling.** No heading runs past 12 words or 72 characters. One that does is a sentence of body copy set large: cut it, or move the rest into the supporting line.
 
 ## Buttons and links
 
@@ -33,6 +34,7 @@ Write as the owner would say it across a counter: the brief's own nouns, a real 
 
 - Features are written as outcomes: not "Unlimited projects" but "Run every client site from one account". Then the detail or the proof.
 - A figure carries what it measures and over what period. Round, unsourced numbers read as invented.
+- **A number or a superlative needs a source the owner supplied.** Without one, these do not ship: a percentage or a multiple ("40% faster", "3x"), a count of customers, users, teams, years, projects or reviews, and the claims "fastest", "most trusted", "#1", "the only", "trusted by", "award-winning", "studies show", "clinically proven". Say the thing that is true instead ("Open since March", "Two bakers, one oven"), or leave the line out.
 - A plan description is who it is for and what it unlocks, in two short lines.
 - FAQ answers lead with the answer: "Yes, both providers work out of the box."
 
@@ -49,8 +51,8 @@ Write as the owner would say it across a counter: the brief's own nouns, a real 
 Tells, unless the voice really is this:
 
 - **Stock words**: seamless, effortless, robust, powerful, supercharge, unlock, unleash, elevate, empower, streamline, revolutionize, reimagine, cutting-edge, next-generation, world-class, best-in-class, game-changing, journey.
-- **Stock lines**: "Built for the modern team", "In today's fast-paced world", "Whether you're X or Y", "Say goodbye to", "Everything you need to", "Take your X to the next level".
-- **Stock cadences**: the manufactured contrast ("It's not just X. It's Y."), two clipped fragments as a headline ("Not a feature. A platform."), adjective triads ("fast, simple, powerful"), a run of negations, a colon title ("Focus: the app for…").
+- **Stock lines**: "Built for the modern team", "In today's fast-paced world", "The future of X", "Where X meets Y", "Whether you're X or Y", "Say goodbye to", "Everything you need to", "Take your X to the next level", "Transform the way you", "Unlock the power of", "The all-in-one".
+- **Stock cadences**: the manufactured contrast ("It's not just X. It's Y."), two clipped fragments as a headline ("Not a feature. A platform."), adjective triads ("fast, simple, powerful"), a run of negations ("No X. No Y. Just Z."), a colon title ("Focus: the app for…").
 - **Invented precision**: suspiciously tidy figures, exactly three glowing testimonials, a wry house voice applied evenly to every block.
 - **Dashes as rhythm.** Frequent em dashes in marketing copy read as generated; a comma, a colon or a full stop usually does it.
 
@@ -70,7 +72,7 @@ The voice is loudest in the hero and the close, and plain everywhere a visitor i
 
 ## Never
 
-Pre-checked consent, countdowns that reset, fees that appear at the last step, a decline link styled to be missed, or proof the business does not have. See [stand-in-content](../reference/stand-in-content.md) for what may stand in and where.
+Pre-checked consent, countdowns that reset, invented urgency ("today only", "limited spots", "ends soon", "act now") with no real deadline behind it, fees that appear at the last step, a decline link styled to be missed, or proof the business does not have. And nothing unfinished: no lorem ipsum, "TODO" or "your text here". See [stand-in-content](../reference/stand-in-content.md) for what may stand in and where.
 
 ## Check
 
@@ -79,4 +81,6 @@ Pre-checked consent, countdowns that reset, fees that appear at the last step, a
 - Every button says what happens when pressed, and one action has one wording across header, hero and close.
 - No fact is stated in more than one block, and no eyebrow restates its heading.
 - No stock word or line from the lists above appears, and no rhetorical device repeats three times.
+- No heading is longer than 12 words or 72 characters.
+- Every percentage, multiple, count and superlative on the page traces to something the owner supplied. A quick sweep of the built page's text: `grep -noiE "[0-9]+ ?(%|x\b|×)|[0-9][0-9,.]*\+? (customers|users|teams|years|projects|reviews)|fastest|most trusted|#1|the only|trusted by|award-winning|studies show|clinically proven|today only|limited spots|ends soon|act now|lorem ipsum|TODO|your text here" <page>` lists the lines to justify or cut.
 - Errors, empty states and confirmations name the thing and the next step in plain words.

@@ -49,6 +49,17 @@ Headline, line and action come before the tall visual, or the visual is cropped 
 
 The image is the stage, not a wallpaper behind a normal centered layout. Text sits on the calmest area, clear of the subject, the horizon and the brightest patch, and anchors low or to one edge so the picture keeps its space. A scrim comes from the text's side only. Supporting panels over a picture are neutral, low-fill and thin-edged. Below the width where a panel would cover the subject, it leaves the picture and joins the flow.
 
+## Type behind the subject
+
+One device a poster hero may choose as its signature: a very large word (usually the name) set across the photograph, with the subject standing in front of its lower part. The depth is most of why it reads as made, and it only works built honestly.
+
+- **Four layers, bottom to top**: the scene; the word; the subject alone, as a second picture with its background removed, placed exactly over itself; a scrim at the bottom edge for the text and actions that sit there.
+- **A real cut-out.** The front layer comes from a background-removal tool or a hand-made mask, as a transparent PNG or WebP at the scene's size. Never a blend mode, and never a circle or polygon clipped around the subject.
+- **The scene is shot for it**: open sky or a plain wall where the word goes, the subject in the lower half.
+- **The word stays readable.** The subject covers no more than about the lower third of the letters, and never a whole letter. It is the brand's name once, and the page's `<h1>` is still a real sentence nearby; the giant word is not repeated as a heading or a pattern further down.
+- **On a phone** the word shrinks with the viewport (`clamp()` on a `vw` size) and the overlap is checked again at 390: if a letter disappears, the word moves above the subject and the cut-out layer is dropped.
+- Both pictures reserve one box and load together, so the subject never shows doubled or offset ([performance](../foundations/performance.md)).
+
 ## Arriving
 
 The hero is complete with scripts, media and motion off. Its arrival is one settle of 400–800ms including the stagger, from an already visible default: text first so the page can be read and used at once, the visual last. The picture itself is never hidden waiting to animate. An image-first design may reverse the order as its stated beat. Never a fade plus a sweep plus a scale on one element.
@@ -66,3 +77,4 @@ The headline may double in length, the visual may be replaced by one of a differ
 - The headline is three lines or fewer at 1440 and at 390.
 - After five seconds and a look away, a viewer can say what the product is and one thing specific to it.
 - With JavaScript off the hero is complete and readable.
+- A word set behind the subject is covered by a true cut-out layer, loses no whole letter at 1440 or at 390, and appears once on the page.

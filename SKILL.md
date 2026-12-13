@@ -18,7 +18,7 @@ Three layers, from why to what, and a reference shelf:
 | [principles/](principles) | How to think: eight short essays that apply everywhere | Once, before designing anything |
 | [foundations/](foundations) | The primitives every component is made of | The ones your work touches, before the standards |
 | [standards/](standards) | One file per component or pattern: what right looks like, and how to check it | Every one that applies to what you are building or judging |
-| [reference/](reference) | Lookup tables: directions, page plans, typefaces, stand-in content, generic tells, viewport checks, building from a comp | Only when you need the lookup |
+| [reference/](reference) | Lookup tables: directions, page plans, typefaces, stand-in content, generic tells, viewport checks, building from a comp, section references | Only when you need the lookup |
 
 **Read generously.** Standards apply indirectly: the section-opener standard governs a hero; the surfaces foundation governs a stat row; the actions standard governs the button inside a pricing column. When unsure whether a file applies, read its opening and its Check list.
 
@@ -98,12 +98,13 @@ Three layers, from why to what, and a reference shelf:
 | [generic-tells](reference/generic-tells.md) | The patterns that read as generated, by cluster, and the removal test |
 | [viewport-checks](reference/viewport-checks.md) | Widths and conditions to verify, what counts as broken, fixes that only hide |
 | [building-from-a-comp](reference/building-from-a-comp.md) | Working from a mockup or concept picture without drifting |
+| [section-references](reference/section-references.md) | Building each section against a picture of one real section: what to keep, what to change, one anchor site, judging by eye |
 
 ## Working with it
 
 1. Read the design's intent: the brief, and what the page already decided. A page that exists has a direction; read it off the page and hold it ([redesigning](principles/redesigning.md)).
 2. Read the principles once; then the foundations and standards that apply.
-3. From an open brief, choose the direction before any markup and write it down in about ten lines ([choosing-a-direction](principles/choosing-a-direction.md)); plan the page by what the visitor came to do ([page-plans](reference/page-plans.md)).
+3. From an open brief, choose the direction before any markup and write it down in about ten lines ([choosing-a-direction](principles/choosing-a-direction.md)); plan the page by what the visitor came to do, one line per section ([page-plans](reference/page-plans.md)). Where the project keeps a library of section pictures, each section gets one ([section-references](reference/section-references.md)).
 4. Build in the design's tokens and shapes. A standard describes the rule; the design supplies the values. Build the first screen first and look at it alone before anything below it exists: does the headline say something only this product could, is the signature on this screen, does anything read as a template?
 5. Verify against each file's **Check** list, in every state, at 320, 390, 768, 1024, 1440 and 1920 wide ([viewport-checks](reference/viewport-checks.md)), then with the keyboard alone, at 200% zoom, with reduced motion and with JavaScript off ([accessibility](foundations/accessibility.md)). Then run whatever checks your project has.
 
@@ -114,7 +115,7 @@ Three layers, from why to what, and a reference shelf:
 A review that raises weak issues does harm: each one invites a change, and a change made to satisfy a doubtful finding is how a good design gets worse. Report a finding only when all three hold:
 
 1. **A rule.** A line in a Check list or a standard that governs this property on this kind of element, or a plain contradiction inside the page itself (two button recipes, two radii, a label that says one thing and does another). "Generally", "could be stronger" and "most sites do" are not rules.
-2. **It shows.** You saw it in the rendered page, at a named width and state. Hierarchy, prominence, density and feel cannot be judged from source; where you could not look, write "not verified" rather than guess.
+2. **It shows.** You saw it in the rendered page, at a named width and state. Hierarchy, prominence, density and feel cannot be judged from source; where you could not look, write "not verified" rather than guess. A still screenshot proves nothing about motion or about whether a control works: say so, or go and operate it.
 3. **One correction**, stated in the design's own tokens and existing recipes. If two fixes are equally plausible, or the fix means inventing what the design intends, drop the finding.
 
 **Look before you read.** Open the rendered page before the brief or the source, at a named width, and note what the eye does: what it lands on first, whether each screen has a reason. The blur test (`filter: blur(8px) grayscale(1)` on `body`) shows the hierarchy without the words. Check that a capture is the real page (fonts loaded, images in) before judging from it. The thread that built a page is its weakest reviewer; fresh eyes on screenshots find more.

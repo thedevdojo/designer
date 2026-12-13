@@ -28,7 +28,8 @@ A careless screenshot pasted in as a product visual is not the answer: it blurs 
 - **Big or not at all.** A photograph spans at least half the container and stands about 440px tall or more, or runs full-bleed. At thumbnail size it reads as clip art. A true set of four or more may run smaller, each with its own fact.
 - **One subject per frame**, cropped tight, its weight and any gaze leaning into the page and toward the text, not off the edge.
 - **Vary ratio and size down the page**: 4:5 beside text, 16:9 or 21:9 across, 1:1 in a pair. Three equal frames only for a true set.
-- **One visual world.** Every photograph on a page shares its light, color and distance; no frame repeats. A product shot fills its frame.
+- **One visual world.** Every photograph on a page shares its light, color and distance; no frame repeats. A product shot fills its frame. The direction names the grade in a line ("warm late-afternoon light, soft shadows, natural saturation") and every picture is made or chosen to it.
+- **One crop per set.** Pictures that play the same role share a ratio, and different roles may differ: listings 4:3, places 4:5, people 3:4, articles 1:1. Decide it in the plan, before any picture exists.
 - **Not wall to wall.** Below the hero, photographs lead roughly a quarter to a third of the blocks (more on a photographic or portfolio page), and a picture-led block is followed by one carried by type, rules, color or the product.
 - **By subject.** Places, food, objects, craft and events are led by photographs. Software is led by the product, with at most a picture or two for the scene. Pages about words carry one at most.
 - **A photograph never stands in for a fact**, and a picture of a person never stands in for a customer or a teammate ([stand-in-content](../reference/stand-in-content.md)).
@@ -42,7 +43,9 @@ Use it. If the session can generate images, every photograph-class need in the t
 
 - Look before concluding it is missing: tools are often deferred, so search the session's tools before saying no generator is connected. If there is none, do not ask for one and do not stall — fall to the next rung of [stand-in-content.md](../reference/stand-in-content.md).
 - It does not reorder anything. Product UI is still drawn in markup, marks and icons are still inline SVG, logo strips are still text. The generator fills the raster rows, and only those.
-- Ask for bright natural daylight, true color and crisp focus, and keep a set coherent with one consistent prompt tail (time of day, lens, treatment), not a filter. No video unless it is asked for by name.
+- Ask for the grade the direction names; where it names none, bright natural daylight, true color and crisp focus. Keep a set coherent with one consistent prompt tail (time of day, lens, treatment), not a filter. No video unless it is asked for by name.
+- A subject that must stand in front of type or another layer is a second picture with its background removed by a real tool, never a shape clipped around it ([hero](../standards/hero.md)).
+- A generated picture never stands in for interface, an icon, a logo or a diagram of data. Those are drawn.
 - Generate at the slot's ratio and for the surface it will sit on — a picture made for a dark band is not reused on a light one.
 
 ## Shape
@@ -100,6 +103,7 @@ A light photograph on `bg-background` or `bg-card` loses its boundary wherever t
 ## Check
 
 - Every raster sits in a fixed-ratio box; images in the same grid are the same height.
+- Each picture file exists, is a real image, and its own proportions match its slot's ratio closely enough that nothing important is cropped; pictures in one set share one ratio and one grade.
 - A pale image on a pale surface has a visible but barely-there edge, and that edge is an inset outline in a token color, not a border.
 - Image corners match the page's radius at their level; nested corners are smaller inside than outside.
 - The product visual is markup (or, for a real product, a capture at twice its displayed size in the page's frame), sharp at 2x, with no truncated text, and it is legible at 390px.

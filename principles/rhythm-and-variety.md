@@ -39,6 +39,7 @@ More compositions, with working sizes at 1440, for when the six above are not en
 | Index | a dense list of the page's own items with their facts in columns, the lead row larger |
 | Schedule | time against place or day, the current or next slot marked. Only for times a visitor plans around |
 | Offer | the thing for sale with picture, options, price, action and one line of terms |
+| Margin label | a one-third column holding only the block's label, and two-thirds holding the heading, the copy and the picture; both outer edges on the page's own |
 
 Sharper numbers for the familiar ones: a split's visual is about 440px tall or more; a bento has four to six tiles in rows of 280–360px, at least two with a visual and one clearly the lead; an even grid's cells are 240px or taller, each carried by a picture, a large figure or a title big enough to hold the cell.
 

@@ -43,6 +43,8 @@ Shapes that work, as a vocabulary: a studio sweep (a broad vertical falloff, lig
 
 Evenly scattered blurred blobs, an aurora or mesh wash, and a radial spotlight centered behind the headline are the most recognized generated backdrops. They belong only where the brief names them.
 
+Effects follow the subject. Glows, shader fields and a dark stage belong to things made of light: software, games, audio, film. A cafe, a bakery, a salon or a local shop is a place in daylight, and gets photographs on flat grounds.
+
 ## Patterns and texture
 
 - A pattern is low in contrast and built from one element: a dot, a line, a cross, or the brand's own mark repeated. It sits behind nothing that is read: no body copy, forms, tables or product UI over a pattern.
