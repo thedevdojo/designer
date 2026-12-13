@@ -8,7 +8,7 @@ The last band on every page: a brand block, grouped links, social icons and a le
 
 Footers are where a site gets tired: the blocks above were art-directed, the footer got four columns of links and a copyright. Visitors who scroll that far are the engaged ones — looking for docs, careers, a status link — and what they find tells them whether the care was real.
 
-A good footer is quiet and exact. Nothing in it is large or bright, so hierarchy comes from three text tiers and from spacing, and quality comes from edges that line up with the blocks above. It reads as a directory, not as another pitch.
+A good footer is quiet and exact. Nothing in it is large or bright (unless an oversized wordmark or one closing sentence is the design's chosen finale), so hierarchy comes from three text tiers and from spacing, and quality comes from edges that line up with the blocks above. It reads as a directory, not as another pitch.
 
 ## Structure and alignment
 
@@ -16,6 +16,18 @@ A good footer is quiet and exact. Nothing in it is large or bright, so hierarchy
 - A common desktop split is a 12-column grid with the brand block on 4–5 columns and the link groups sharing the rest. Link groups sit in a sub-grid (`grid-cols-2 sm:grid-cols-3`, more at `lg` if the site expects more groups) so that a fourth or fifth group wraps cleanly instead of squeezing.
 - The bottom row is one line on desktop: legal text at one end, social icons at the other, centered on a shared axis (`sm:flex-row sm:items-center sm:justify-between`) above a `border-border` rule. On a phone it stacks, usually icons above legal.
 - Top padding is generous enough to separate the footer from the closing call to action — they are different voices — and the bottom padding is a chosen value on the page's scale, not whatever was left. `py-16` to `py-20` is typical, with 48–64px between the columns and the bottom row.
+
+## Other shapes
+
+Columns of links under a brand block suit a site with a real sitemap. The footer's shape follows what the site actually has:
+
+- **A mast**: the wordmark large over a short row of links. A legitimate signature when the design means it.
+- **A statement**: one closing sentence set large, links beneath.
+- **A colophon**: credits, address and contact as one short paragraph or a single line under a hairline. Right for a letter, a document, a small studio.
+- **A visit block**: for a place, the footer repeats hours, address, phone and booking.
+- **A sign-up first** footer only on a page whose job is subscribing.
+
+A footer is commonly 200–400px tall and holds only links that go somewhere real. The link groups echo the header's own names for things, the year is the current one, and "All rights reserved" is filler a legal line does not need.
 
 ## Type and emphasis
 
@@ -60,3 +72,4 @@ On a light site the footer is usually `bg-background` behind a `border-border` t
 - The brand line is specific, no wider than roughly 36–40 characters per line, and does not repeat the hero.
 - At 390px groups stack in a sensible order and each link, icon and button measures ≥ 44px on its own box.
 - Adding a fifth group or removing the social links leaves the layout intact.
+- Every footer link goes somewhere real, the year is current, and the footer's shape suits the number of destinations the site has.

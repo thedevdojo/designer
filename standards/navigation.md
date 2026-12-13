@@ -22,8 +22,21 @@ The header bar and its phone sheet have their own standard in `site-header.md`.
 | Table of contents | `text-muted-foreground/80` or `text-muted-foreground` | `text-foreground` | `text-foreground` |
 
 - Weight stays the same in all three columns. Going from regular to medium on the current row widens the word, and in a horizontal set that pushes every sibling sideways. Pick one weight for the component and let color carry the state.
-- The current item is told to assistive technology as well: `aria-current="page"` on a link, `aria-selected` on a tab. Styling off that attribute (`aria-[current]:text-foreground`) keeps the visual and the semantic state from drifting apart.
+- The current item is told to assistive technology as well: `aria-current="page"` on a link (which is what most "tabs" on a site are: links to pages or URLs), `aria-current="location"` on an in-page section link, and `aria-selected="true"` only on a real `role="tab"` inside a `role="tablist"`, which then owes arrow keys and a roving `tabindex`. Styling off that attribute (`aria-[current]:text-foreground`) keeps the visual and the semantic state from drifting apart.
 - A solid accent or foreground block behind the current item competes with the primary button and spends the accent budget on wayfinding.
+
+- In a pill switcher the track has 3–4px of inner padding, segments share one height and a radius concentric with the track, and selected is the strong change (a raised or reversed plate). Hover is visibly less than selected, so hovering the neighbor of the selected segment never looks equal to it.
+- An indicator that slides between tabs moves by `translate`, never by animating `width` or `left`.
+
+## Breadcrumbs, and state in the URL
+
+- Breadcrumbs earn their row at three levels or deeper. They are a `<nav aria-label="Breadcrumb">` holding an ordered list, separators drawn by CSS, the current page last, unlinked and `aria-current="page"`, all in the quiet tiers. On a phone they collapse to a single back link to the parent.
+- A view a visitor has shaped is in the URL: the selected tab, filters, sort, page number. Then it can be shared and bookmarked, Back works, and a reload keeps it. A tab panel can be linked to directly.
+- A table of contents marks the section against one steady reading line near the top of the viewport, so the marker changes at the same scroll position going up and down, not on whichever observer fired last.
+
+## Tabs that show a product
+
+Tabs over a feature showcase reserve the height of their tallest panel, so switching never moves the page. Two to five tabs, every one real; the first is visible without script, and with scripting off every panel shows in order. Panels stay in the DOM. An auto-advancing tour stops for good at the first click or focus, and has a visible pause.
 
 ## Side menus
 
@@ -60,4 +73,5 @@ Any transition on a tab indicator or panel swap follows `motion.md` (150–250ms
 - With three extra items added to a horizontal set, the page has no horizontal scroll at 390px and the row scrolls inside itself.
 - A docs or help page at 390px still offers its full menu through a control with ≥ 44px rows.
 - Under `sm`, pagination shows previous and next only, each ≥ 44px tall; page numbers are tabular and equal-width.
-- The current link or tab carries `aria-current` or `aria-selected`.
+- The current link carries `aria-current`; `aria-selected` appears only on real tabs inside a `tablist`, and those move with the arrow keys.
+- Switching a showcase tab does not change the page's height, and reloading keeps the selected tab, filter and page.

@@ -6,7 +6,7 @@ How things move on a page: which direction of change gets which easing, how long
 
 ## The thinking
 
-Motion on a marketing page has two jobs. It **answers** — the visitor did something, and the page confirms it, at once. And it **introduces** — content arrives in an order that tells the eye where to start. Everything else is decoration: parallax on every block, floating blobs, typewriter headlines, shimmer on buttons, count-ups on every stat, hover effects that move layout.
+Motion on a marketing page has two jobs. It **answers** — the visitor did something, and the page confirms it, at once. And it **introduces** — content arrives in an order that tells the eye where to start. Everything else is decoration: parallax on every block, floating blobs, typewriter headlines, shimmer on buttons, count-ups on every stat, hover effects that move layout, magnetic buttons, cards that tilt toward the pointer, a custom cursor, scroll hijacking, confetti. Most pages have too much motion, and the static answer is usually right: ask of every animation what would be lost if it were instant, and if nothing, cut it.
 
 The two jobs run on different clocks. An answer is measured against the visitor's patience: it starts on the same frame as the action and is finished before they would think to act again. An introduction is measured against reading: it may take most of a second, because nobody is waiting on it, but it happens once and then the page is still.
 
@@ -25,15 +25,17 @@ Every duration and curve on the page comes from this table. Two easing tokens ca
 | Dropdown close | 150–180ms | `ease-in` or same ease | exits are faster than entrances |
 | Mobile sheet | 280–320ms | `--ease-out-quart` | translate −8px + opacity; lock body scroll |
 | Accordion (`<details>`) | 300–350ms | `--ease-out-quart` | `interpolate-size: allow-keywords` + `::details-content` — the one sanctioned height animation |
-| Scroll reveal | 700–900ms | `--ease-spring` | opacity 0→1, translate 18px→0, an optional blur 6px→0 |
+| Scroll reveal | 700–900ms | `--ease-spring` | opacity 0→1, translate 18px→0, an optional blur 6px→0. One recipe for the page, on the blocks that earn it; many pages need none |
 | Arrival cascade (hero) | 70ms steps, ≤ 6 steps | `--ease-spring` | `.reveal-1 … .reveal-6` delays |
-| Marquee / ticker | 30–60s loop | `linear` | pause on hover; hide under reduced motion |
-| Number count-up | 900–1400ms | `--ease-out-quart` | only on a signature stat; final value in the markup |
+| Marquee / ticker | 30–60s loop | `linear` | a choice, not a default; a visible pause control when it runs past five seconds, stops on focus; a static wrapped row under reduced motion |
+| Number count-up | 900–1400ms | `--ease-out-quart` | only on a signature stat and a real figure, once; final value in the markup, and shown at once under reduced motion |
 | Page navigation | 220ms | `ease` | `@view-transition { navigation: auto }` |
 
 Hover intent for menus: open after 50ms, close after 180ms, so diagonal travel into the panel never slams it shut. Click toggles for touch; Escape and outside clicks dismiss; focus inside holds it open.
 
-`prefers-reduced-motion: reduce` short-circuits all of it: everything is visible, still and instant.
+`prefers-reduced-motion: reduce` removes travel, not meaning: everything is visible and nothing slides, scales, parallaxes or loops, while color and opacity changes that show a state (a hover, a pressed button, a panel fading in, a spinner on something pending) stay, shortened to about 150ms.
+
+Two more curves, for designs that want them named: a move between two on-screen places may use `cubic-bezier(0.65, 0, 0.35, 1)`, and an exit `cubic-bezier(0.55, 0, 1, 0.45)`. Duration also follows size: a tooltip about 150ms, a menu about 250, a dialog or a large panel 300–400. The larger the surface, the smaller its entrance scale and travel should be, and an exit is smaller as well as shorter, at about two-thirds of the entrance.
 
 ## Answers are fast, introductions may breathe
 
@@ -60,11 +62,13 @@ Hover intent for menus: open after 50ms, close after 180ms, so diagonal travel i
 - **Anything a visitor can reverse midway is a CSS transition, not a keyframe animation.** A transition interrupted halfway turns round from where it is; a keyframe animation starts again from its first frame — the dropdown that jumps when the pointer leaves and comes back. Hovers, presses, dropdowns, the sheet, toggles, accordions: two states styled from an attribute, with a transition between them. `@keyframes` are for what plays once and is never interrupted — a signature beat, a chart drawing itself — and for the table's loops. (The arrival cascade and the reveals are transitions with delays, which is why they never restart.)
 - **Nothing enters from nothing.** A panel scaled up from 0 looks inflated. An entering surface starts near its final size (the table's 0.98), mostly fades, and grows from whatever opened it: `origin-top` under a nav trigger, the corner nearest its button for a popover. A centered dialog is the one thing that grows from its center.
 - **A surface travels the way it opens.** A dropdown hangs below its trigger, so it starts a few pixels *above* its resting place and settles down into it: `translate: 0 -3px` closed, `0 0` open. Starting it below (`0 6px` to `0 0`) makes the panel rise toward the bar while it appears, and a menu that drops out of a nav item but moves upward reads as backwards. The same holds in every direction: a popover above its button starts slightly below and rises, a flyout to the right starts slightly left, the mobile sheet comes down from under the header. Keep the distance small — 3 to 8px; the fade does most of the work — and let the exit retrace the same path.
-- **An icon that changes meaning cross-fades.** Menu to close, copy to copied: both glyphs sit stacked in the DOM, and the state attribute fades one out as the other fades in, with a little scale, inside the hover duration. (A glyph swapping is not a surface deforming, so the 3% limit below does not apply to it.) Toggling `hidden` between them is a jump cut, often the last one left on an otherwise eased page. Plus to minus needs no swap: rotate one bar.
+- **Focus rings never animate.** `outline` appears in no transition; the ring is there on the frame focus lands.
+- **An icon that changes meaning cross-fades.** Menu to close, copy to copied: both glyphs sit stacked in the DOM, and the state attribute fades one out as the other fades in, with a little scale, inside the hover duration. (A glyph swapping is not a surface deforming, so the 3% limit below does not apply to it.) Toggling `hidden` between them is a jump cut, often the last one left on an otherwise eased page. Plus to minus needs no swap: rotate one bar. A working recipe: both glyphs in one grid cell (`grid` on the parent, `col-start-1 row-start-1` on each), the hidden one at `scale-[0.25] opacity-0 blur-[4px]`.
 
 ## Pressed, and how far a surface may deform
 
-- **Every button and button-like link has a pressed state**, and it is physical: `active:translate-y-px`, or a scale a step below rest (`active:scale-98`). On a phone it is the only feedback before the page changes, so a button with hover and no active is unfinished. One recipe per page — all buttons press the same way.
+- **Every button and button-like link has a pressed state**, and it is physical: `active:translate-y-px`, or a scale a step below rest (`active:scale-98`). On a phone it is the only feedback before the page changes, so a button with hover and no active is unfinished. One recipe per page — all buttons press the same way. A disabled button never presses: write it `enabled:active:scale-98`, or `not-disabled:` on a link styled as one. The press goes in faster than it comes out (about 100ms down, 150–200 back).
+- **Hover moves a child, never the hit area.** A link that jumps 4px on hover moves out from under a pointer resting on its edge and flickers. Translate the arrow or the inner surface; the element that receives the hover stays put.
 - **Deformation stays within about 3% either way.** Pressed no smaller than 0.97; hovered no larger than the table's 1.02; an opening panel starting from 0.98. Past that the surface stops reading as a solid object and starts reading as a toy. Text inside a scaled element blurs while it moves, which is one more reason to keep it small and short.
 - **Overshoot is rare, and it is for objects, never for paint.** A thumb seating in its track, a toast landing, a drawn cursor reaching its target may settle past their mark and back. Opacity, color and blur never overshoot. The table's `--ease-spring` decelerates without passing its target; when a real settle is wanted, use a spring from a motion library (Motion, GSAP) rather than stretching an ease, and spend it once on the page — usually inside the signature moment.
 
@@ -73,7 +77,10 @@ Hover intent for menus: open after 50ms, close after 180ms, so diagonal travel i
 - **One element leads at any moment.** The hero's arrival cascade runs, then the signature beat plays, then the page is still. Two entrances competing in the same viewport cancel each other; so does a reveal landing beside a marquee, or a count-up beside a drawing chart.
 - **A cascade is felt as its total, not its step.** The table's 70ms step and its limit of six keep the whole run under half a second. With more items than that, stagger rows or groups, not items — a twelve-card grid that ripples in one card at a time makes the visitor wait for the last card. Below the fold, a grid's cards usually arrive together or by row.
 - **Order follows reading order**: eyebrow, headline, supporting line, actions, then the visual. A cascade that lands the button before the headline has introduced the page backwards.
-- **Once.** A reveal does not replay when scrolled back to; the signature beat resolves and holds. The only loops are the table's marquee and a progress indicator while something is pending.
+- **Once.** A reveal does not replay when scrolled back to; the signature beat resolves and holds. The only loops are the table's marquee, a progress indicator while something is pending, and at most one short loop inside a product visual (2.5–4s, starting and ending on a finished frame) or one slow ambient loop the design names.
+- **Loops stop when nobody is looking.** Anything that runs continuously pauses off-screen, in a hidden tab and under reduced motion, and anything that moves for more than five seconds has a visible pause control ([accessibility.md](accessibility.md)). Pausing on hover alone does not count.
+- **Not every block reveals.** The same fade-up on every section is one of the most recognized generated patterns. Keep one reveal recipe and spend it on the few blocks whose arrival means something; the rest are simply there.
+- **A budget helps.** A page rarely needs more than three kinds of motion: one reveal, one hover answer, one functional or signature moment.
 - **When a layer opens over the page, the page steps back.** The mobile sheet covers it; a `<dialog>` dims it through `::backdrop` in a dark token at partial opacity, fading with the dialog's own timing. A panel floating over a fully lit, fully interactive page has no staging.
 
 ## Same kind, same motion
@@ -82,9 +89,44 @@ Every button shares one transition; every card-link one; every dropdown one; eve
 
 ## Cheap to run
 
-- Animate `opacity`, `translate`, `scale`, `rotate` and, sparingly, `filter`. Those are composited. `width`, `height`, `top`, `left`, `margin` and `padding` lay the page out again on every frame and stutter on a phone; the table's `<details>` recipe is the one sanctioned height animation.
+- Animate `opacity`, `translate`, `scale`, `rotate` and, sparingly, `filter`. Those are composited. `width`, `height`, `top`, `left`, `margin` and `padding` lay the page out again on every frame and stutter on a phone; the table's `<details>` recipe is the one sanctioned height animation. `interpolate-size` is not supported everywhere yet: where it is missing the row simply opens without animating, which is fine. For a height animation that works across browsers, wrap the content in a grid and transition `grid-template-rows` from `0fr` to `1fr` with `overflow-hidden` and `min-h-0` on the child.
+- A tab indicator or a sliding thumb moves by `translate` and `scale`, never by `width` or `left`.
+- Newer features sit behind their own guard so the base page is complete without them: scroll-driven animation inside `@supports (animation-timeline: view())`, cross-document view transitions as an enhancement, `@starting-style` entries degrading to an instant open.
 - Blur is the expensive one. Keep it to small elements and short runs, as the reveal does; never blur a full-width band while it moves.
-- `will-change` is a fix for a stutter you have watched happen, on the element that stutters, for `transform` or `opacity`. It is not a default and never goes on a whole block or a grid of cards: each one holds a layer in memory.
+- `will-change` is a fix for a stutter you have watched happen, on the element that stutters, for `transform` or `opacity`. It is not a default and never goes on a whole block or a grid of cards: each one holds a layer in memory, and it creates a stacking context and a containing block for fixed children as a side effect.
+- No shadows or filters on items inside a moving marquee. Its track holds the sequence twice and moves from 0 to −50% with fixed item widths, so the seam never jumps; its ends fade with a mask ([decoration.md](decoration.md)); nothing a visitor must read carefully goes in one.
+
+## Reveals that cannot hide content
+
+The resting state in the markup is the finished state. A reveal may hide content only in a way that fails open:
+
+- The hidden-before-reveal style is scoped under a class the script itself adds to the root, and under the motion preference: `document.documentElement.classList.add('js')` inline in the head, then `@media (prefers-reduced-motion: no-preference) { .js [data-reveal] { opacity: 0; translate: 0 18px; } }`. With no script, or reduced motion, the content is simply there.
+- One `IntersectionObserver`, not a scroll listener, with `rootMargin: '0px 0px -10% 0px'`, and `unobserve` after the first hit so nothing replays.
+- Elements already in view when the script starts are marked visible at once. Reloading halfway down a page must not leave a blank screen.
+- A CSS-only fail-safe is cheap: give the hidden state an animation that makes it visible after a few seconds regardless.
+- The hero's main picture is never hidden waiting to animate; it is the largest thing the first screen paints.
+- Text is never split into letters. A word-by-word headline reveal is an option for the one signature headline: each word rises 20px over about 800ms on `--ease-spring`, 60–80ms apart, the parent carries the full sentence as its accessible name with the word spans `aria-hidden`, and it never applies to text containing links.
+
+## Richer introductions, when the direction wants one
+
+A design that names motion as part of its idea may spend one of these, once:
+
+- A masked line reveal: each line of the headline rises from behind a clip. Give the mask a little bottom padding so descenders are not cut.
+- A slow settle on a picture inside its fixed frame, scale 1.05 to 1 over about a second. The frame does not move, so this is a picture settling, not a surface deforming.
+- A scroll-linked moment on something structural: a pinned visual whose steps change as short panels pass, a reading-progress line, one mid-page statement. One per page, never on body text, short, released before the next block, and fully static where unsupported or under reduced motion.
+- Parallax, if it is the idea, is under 5% of travel, on backgrounds only, and off under reduced motion.
+
+Motion has a character that matches the design's shapes: a sharp, dense system moves briskly and stops dead; a soft, rounded one may settle gently. Scale the table's durations by one factor for the whole site (about 0.75 for severe, 1.25 for calm), not block by block.
+
+## Looking at it slowly
+
+Seams show at low speed. Slow everything down and watch each transition once:
+
+```js
+document.getAnimations().forEach(a => a.playbackRate = 0.1)
+```
+
+What to look for: an entrance that replays when its parent re-renders, a cross-fade that dips to empty in the middle, an element that lingers after its container has gone, a color or shadow that snaps at the last frame, text that jumps as a font weight changes.
 
 ## Layers
 
@@ -101,7 +143,7 @@ Things that move pass over and under other things, so the order has to be decide
 - Motion cannot depend on count or position in a list. A stagger computed from an item's index breaks the moment a seventh row is added or the rows are reordered; use the `reveal-N` classes on the fixed parts of a block (eyebrow, headline, lede, actions) and let a repeated list arrive as one unit or by CSS `nth-child` within a capped range.
 - Reveals are set up on load and again whenever new content enters the page without a full load. An observer bound once leaves the second page's content invisible.
 - Never make content depend on an animation having played: the resting state in the markup is the finished state. A reveal that fails to resolve hides content from everyone, including an editor and a crawler.
-- Under `prefers-reduced-motion` every rule above collapses to: visible, still, instant. Pressed and hover color changes remain; movement does not.
+- Under `prefers-reduced-motion` every rule above collapses to: visible, no travel. Color and opacity changes that show a state remain, short; movement, scale, parallax and loops do not. Writing travel behind `motion-safe:` (opt in) is sturdier than undoing it with `motion-reduce:`.
 
 ## Check
 
@@ -116,4 +158,8 @@ Things that move pass over and under other things, so the order has to be decide
 - `grep -rhoE "duration-\[?[0-9a-z.]+\]?" <src> | sort | uniq -c` shows a handful of values, each matching a row of the timing table; all buttons share one, all cards share one.
 - Open every dropdown over every block while scrolled: it is never clipped or covered. A block using `z-10`/`z-20` carries `isolate`; no `z-[…]` above 50 exists.
 - A dialog, if there is one, dims the page behind it; the mobile sheet covers it and locks scroll.
-- With reduced motion on, every page is fully visible and nothing moves.
+- With reduced motion on, every page is fully visible and nothing travels, scales or loops, while hovers, presses and opened panels still show their state.
+- With JavaScript off, every heading and block is visible; reloading while scrolled halfway shows the content in view at once.
+- Every loop longer than five seconds has a visible pause control and stops off-screen; no fade-up is applied to every block by rote.
+- Hovering the edge of any link or card does not make it flicker, and no disabled button presses.
+- At one-tenth speed no transition dips to empty, replays or snaps at its last frame.

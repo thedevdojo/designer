@@ -22,7 +22,11 @@ Separation should be as light as the content allows. Items that already contrast
 - Try the rung below first. If a block works with the card classes deleted, the cards were decoration.
 - A card does not have to contrast with the page through its fill. A bordered `bg-card` card on the background is calm. A grid of bright cards on a visibly darker backdrop is the dashboard look, and it seldom suits a marketing page. Content placed directly on the background is the default state of a block.
 - A well is recessed, so it never takes an outer shadow. A card is raised, so it is never darker than what it rests on. `shape-and-depth.md` explains why.
-- Cards inside cards is a rung that does not exist. Inside a card, go back down: space, then a hairline, then a well.
+- Cards inside cards is a rung that does not exist. Inside a card, go back down: space, then a hairline, then a well. The same holds one level out: no giant bordered panel around a whole section with cards inside it, and no bordered box inside a well. A framed design may use one outer frame as its single framing move.
+- Two levels of containment are the limit on a marketing page: the page and one raised or recessed level.
+- Inside a card, everything shares one alignment, and the gap between its groups is at least twice the gap within them ([spacing.md](spacing.md)). Text sits at least 12px inside any drawn edge.
+- Where two bordered cells meet they share one line. A doubled seam reads as a mistake: overlap the borders by a pixel, or cut the seams from one surface with `grid gap-px bg-border` on a rounded `overflow-hidden` wrapper and `bg-card` on each cell (which needs a full last row, or a filler cell).
+- A card can be barely there. A surface one small step off the ground with no border and no shadow is often enough, and lets the content inside be the visible thing.
 - Hairlines are `border-border` or `divide-border`, low-alpha ink that keeps its weight over any surface. Inside a flipped band they are `border-background/15`.
 
 ## Divider padding
@@ -82,4 +86,5 @@ A stat row that stacks on a phone and runs three across on desktop:
 - In a divided row the first item's text shares a left edge with the block heading, and the last item's content reaches the right edge of the grid.
 - At every breakpoint no divider sits on the outside edge of a row, and stacked items have horizontal rules and no vertical ones.
 - Adding or removing one row of content leaves the dividers and padding correct.
-- Every hairline is `border-border` or `divide-border` (`border-background/15` on a flipped band), and no card sits inside another card.
+- Every hairline is `border-border` or `divide-border` (`border-background/15` on a flipped band), and no card sits inside another card or inside a bordered section panel.
+- Meeting cells share one line, with no doubled seam, and no text sits closer than 12px to a drawn edge.

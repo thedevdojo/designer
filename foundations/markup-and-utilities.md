@@ -36,6 +36,8 @@ Most layout bugs on a marketing page are one of two misunderstandings: spacing p
 - Line height: for fixed-size text use the paired form (`text-base/7`, `text-sm/6`). For fluid display type use a unitless ratio (`leading-[1.06]`) so it tracks the `clamp()`. A named step such as `leading-snug` hides the number a reviewer needs to check.
 - Figures that sit in columns or change — prices, stats, table cells, timers — take `tabular-nums` so digits hold their width.
 - A static one-off property is an arbitrary property in the class list (`[animation-delay:300ms]`), not a `style` attribute. The `style` attribute is reserved for a number that comes from data, handed over as a custom property and consumed by a class: `class="w-(--fill)" style="--fill: 72%"`. Design values — color, radius, spacing, type — never live there.
+- Class names are written whole. Tailwind generates only the classes it can see as complete strings, so `"bg-" + tone` silently produces nothing in a production build. Map data to finished class strings: `{ success: 'bg-success', danger: 'bg-destructive' }[tone]`.
+- A few utilities worth knowing: `wrap-break-word` on headings and user-supplied strings so one long word cannot widen the page, `text-balance` on headings and `text-pretty` on paragraphs, `overscroll-contain` on any inner scroller, `scroll-mt-*` on anchored headings (or one `scroll-padding-top` on `html`, not both), `pointer-events-none` on decorative overlays, `isolate` on a block that uses `z-*`, `motion-safe:` in front of anything that travels, `sr-only` for text only a screen reader needs.
 - No `!important`, in either spelling (`!` on a utility or in the stylesheet). If a class is losing, find what it is losing to and remove that.
 
 ## Flex rows that behave
@@ -53,6 +55,14 @@ A flex child will not shrink below the width of its content unless told it can, 
     <p class="min-w-0 text-base/7 text-foreground/78">Invite your whole team and set who can edit, review or only read.</p>
 </li>
 ```
+
+## The document around the blocks
+
+- `<html lang>` matches the language of the copy. The `<title>` leads with the page and ends with the site ("Pricing · Northwind"), and there is a one-sentence meta description in the page's own words.
+- `<meta name="viewport" content="width=device-width, initial-scale=1">`, with `viewport-fit=cover` when the design runs under a notch, and never `maximum-scale` or `user-scalable=no`.
+- Share tags are part of the design, since the link preview is the first thing many visitors see: `og:title`, `og:description`, `og:image` (1200×630, the page's own type and color, not a stretched logo) and `twitter:card`. `theme-color` matches the header's ground in each theme.
+- One `<main>`, landmarks around it, one `h1`, a skip link first ([accessibility.md](accessibility.md)).
+- A site that may be translated uses logical utilities for direction-sensitive spacing and alignment (`ms-*`, `pe-*`, `text-start`, `border-s`), leaves room for strings a third longer, and hard-codes no date or number format.
 
 ## Reusable styles in the stylesheet
 
@@ -73,3 +83,5 @@ When a recipe repeats enough to deserve a name, define it with `@utility name { 
 - Every marker-less list has `role="list"`.
 - `grep -n "style=\|!important\|\[#" <block>` shows only data-driven custom properties.
 - No data value is interpolated into an inline script attribute.
+- Searching the templates finds no utility assembled from a variable fragment.
+- The document has a `lang`, a title in the page's own words, a viewport meta without zoom restrictions, and share tags with an image.

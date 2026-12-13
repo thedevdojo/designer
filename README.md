@@ -4,10 +4,10 @@
 
 It comes in three layers and a reference shelf:
 
-- **Principles**: how to think, in six short essays.
-- **Foundations**: type, color, layout, surfaces, shape and depth, icons, imagery, interaction, motion and markup.
-- **Standards**: one file per component or pattern (header, hero, buttons, forms, pricing, footer and more), each ending in a Check list.
-- **Reference**: typefaces, and what stands in when real content is missing.
+- **Principles**: how to think, in eight short essays, including how to choose a direction and how to redesign without losing what worked.
+- **Foundations**: type, color, spacing, layout, composition, surfaces, shape and depth, backgrounds, decoration, icons, imagery, interaction, motion, accessibility, performance and markup.
+- **Standards**: one file per component or pattern (header, hero, buttons, copy, forms, states, overlays, pricing, charts, app screens, FAQ, footer and more), each ending in a Check list.
+- **Reference**: directions, page plans, typefaces, stand-in content, generic tells, viewport checks and building from a comp.
 
 It assumes HTML with Tailwind CSS and semantic design tokens named the shadcn way (`bg-background`, `text-muted-foreground`, `bg-primary`…). `SKILL.md` is the entry point.
 

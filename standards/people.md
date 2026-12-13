@@ -39,17 +39,18 @@ Every `<img>` carries `width` and `height`, `loading="lazy"` below the fold, and
 - Overlapping stacks (`flex -space-x-2`) need a 2px ring in the color of the surface they sit on, so each face appears cut out of the next: `ring-2 ring-background` on the page, `ring-card` inside a card, `ring-foreground` on the dark band. The common slip is moving a stack onto a different surface and leaving the old ring color, which shows up as a pale halo.
 - In a stack the ring replaces the inset edge; using both doubles the rim.
 - A trailing count ("+12") is a circle of the same size in `bg-muted text-muted-foreground text-xs`, with the same ring. Its number is written as content, not counted from the faces that happen to render.
-- Photographs stay in full color. Some hosts offer a grayscale flag; imagery.md's position is that bright, true-color pictures are the contrast that makes a page work.
+- Photographs stay in full color. Some hosts offer a grayscale flag; imagery.md's position is that bright, true-color pictures are the contrast that makes a page work, unless the design declares one treatment for every picture.
+- A row of blank or placeholder portrait frames for a team with no photographs is a tell. Set the team in type (names and roles as a list) until portraits exist.
 
 ## Stand-in people
 
-Names have to suit any face: Alex Rivera, Jordan Ellis, Sam Okafor, Riley Chen, Casey Morgan, Taylor Brooks, Jamie Patel, Quinn Alvarez, Robin Hayes, Avery Kim, Drew Nakamura, Rowan Castillo. Pair each with a specific role and a US city where a location is shown. Bios and quotes avoid "he" and "she" for the same reason.
+Names have to suit any face: Alex Rivera, Jordan Ellis, Sam Whitlock, Riley Chen, Casey Morgan, Taylor Brooks, Jamie Patel, Quinn Alvarez, Robin Hayes, Avery Kim, Drew Nakamura, Rowan Castillo. Pair each with a specific role and a US city where a location is shown. Bios and quotes avoid "he" and "she" for the same reason.
 
 Where the faces come from is the source ladder in [reference/stand-in-content.md](../reference/stand-in-content.md): the owner's real portraits, then an image generator when one is available (anonymous head-and-shoulders, one lighting setup, 1:1, saved with the site), then one hotlinked avatar host — the house default is `https://i.pravatar.cc/160?img=N`, N from 1 to 70. One style per page, a different id per person: a face that appears as a customer in the testimonials and again as an engineer on the team page breaks the fiction.
 
 ## In practice
 
-Each person carries a name, role, bio, photo and any links, and the list will grow and shrink. A stand-in photo is a generated portrait saved with the site or the hotlinked avatar `https://i.pravatar.cc/160?img=N` with N from 1 to 70. The owner's replacement will be any shape and size, which is why the aspect box and `object-cover` do the work rather than the file. Hosts and ids are in [reference/stand-in-content.md](../reference/stand-in-content.md). A real business's own site has no stand-in people at all — real names only, an initials mark until their portrait arrives.
+Each person carries a name, role, bio, photo and any links, and the list will grow and shrink. A stand-in photo is a generated portrait saved with the site or the hotlinked avatar `https://i.pravatar.cc/160?img=N` with N from 1 to 70. The owner's replacement will be any shape and size, which is why the aspect box and `object-cover` do the work rather than the file. Hosts and ids are in [reference/stand-in-content.md](../reference/stand-in-content.md). A real business's own site has no stand-in people at all — real names only, an initials mark until their portrait arrives. Stand-in names are worth varying between builds: the same dozen names on every page become their own tell.
 
 ## Check
 

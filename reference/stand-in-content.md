@@ -26,16 +26,37 @@ Whatever the rung: a stand-in is a stand-in. Names suit any face, a generated pe
 |---|---|---|
 | Product UI — dashboard, inbox, app window | Drawn in markup with token utilities and plausible data, inside a window frame (`bg-card`, `border-border-strong`, the page radius, its one shadow recipe). Sharp at any size, retunes with the tokens, easy to edit. | none — never a screenshot service, never a photo of a laptop |
 | The site's own logo | An inline SVG mark using `currentColor` (one or two `<path>`s, legible at 24px) beside the site name set as text; the same mark in header, footer and favicon. An image generator may draft a concept to trace; the raster never ships. | none — never an icon-library glyph, an emoji, or an image-model logo |
-| Customer or partner logos | Invented wordmarks set as text in two or three weights with a small geometric SVG mark, all `text-muted-foreground/80` ([Social proof](../standards/social-proof.md)). Names like Looply, Orbital, Relay, Axiom, Quirk, Pinelabs. Real brand marks (`https://cdn.simpleicons.org/{slug}/{hex}`) only where a real integration is the content ("works with GitHub"), never as social proof. | none |
+| Customer or partner logos | Invented wordmarks set as text in two or three weights with a small geometric SVG mark, all `text-muted-foreground/80` ([Social proof](../standards/social-proof.md)). Names like Looply, Relay, Quirk, Pinelabs, Tidewell, Marrow & Finch, invented fresh for each build: the same handful of names on every page (Acme, Nexus, Axiom, Orbital and their cousins) has become its own tell. Real brand marks (`https://cdn.simpleicons.org/{slug}/{hex}`) only where a real integration is the content ("works with GitHub"), never as social proof. | none |
 | Small photos of people | Rung 2: a generated portrait — anonymous head-and-shoulders, plain background, one lighting setup across the set, 1:1 — saved into the project. Rung 3: a hotlinked avatar from **one** host below, a different id per person. | `avatars` |
 | Large portraits, interiors, food, product shots, a painted or textured backdrop | Rung 2: generated for this design at the slot's ratio (see Generating images, below). Rung 3: choose a direction that needs no photograph — type, color, drawn detail. Not a stock photo. | `generated` |
 | A gradient or haze behind content | CSS first — token gradients, radial layers, an inline-SVG `feTurbulence` grain. Zero bytes, sharp, retunes. A generated raster only when the design needs a texture CSS cannot give. | `drawn` |
 | Names for stand-in people | Names that suit any face (list below) | — |
-| Headlines, body copy, numbers | Written as shipped product copy (see [Microcopy](../standards/microcopy.md)). No lorem, US dollars, US places. | — |
+| Headlines, body copy, numbers | Written as shipped product copy (see [Copy](../standards/copy.md) and [Microcopy](../standards/microcopy.md)). No lorem, US dollars, US places. | — |
+| Email addresses, URLs, phone numbers | `name@northwind.example`, `https://northwind.example`, a 555 number: the reserved `.example` domain, so nothing points at a real inbox or site | — |
 
 ### Names that suit any face
 
-Alex, Avery, Casey, Drew, Emery, Jamie, Jordan, Kai, Morgan, Parker, Quinn, Reese, Riley, Robin, Rowan, Sage, Sam, Skyler, Taylor — with varied American surnames (Rivera, Chen, Okafor, Patel, Brooks, Nakamura, Alvarez, Hayes, Kim, Ellis). Keep pronouns out of bios and quotes: an avatar id returns an arbitrary face.
+Alex, Avery, Casey, Drew, Emery, Jamie, Jordan, Kai, Morgan, Parker, Quinn, Reese, Riley, Robin, Rowan, Sage, Sam, Skyler, Taylor — with varied American surnames (Rivera, Chen, Whitlock, Patel, Brooks, Nakamura, Alvarez, Hayes, Kim, Ellis). Vary the set between builds. Keep pronouns out of bios and quotes: an avatar id returns an arbitrary face.
+
+## Stand-ins that hold together
+
+- **One world.** One fictional company, team and data set runs through a page: the customer in the testimonial is not the engineer on the team page, and the product mock shows the same account in every block.
+- **It adds up.** Totals sum, percentages match their figures, dates run in order ([designed-for-data](../principles/designed-for-data.md)).
+- **Odd values inside a drawn product** (38 days, $4,218.60) look real. Nothing in the page's own claims reads as a made-up fact about the company.
+- **No apologies on the page.** No "placeholder", "sample image", "your logo here" or ratio notes in anything that ships. What is missing is listed in the hand-off, not printed on the design.
+- **The hand-off lists every stand-in**: its slot, its size, what the owner's own picture or fact should be, and the one piece of real material that would most improve the page.
+
+## A real business with missing facts
+
+On a real business's site a stand-in can be mistaken for the truth, so the rules tighten.
+
+- Nothing is invented that a visitor could take as fact: no customers, quotes, reviews, ratings, awards, press, compliance badges, team members, prices, dates, counts or statistics. A block with no honest material is left out.
+- A missing fact is a visible blank, not a guess: a short inline span in the muted tier inside a dashed outline, reading "time to be announced" or "price to come", with `box-decoration-break: clone` so it wraps cleanly. It must not look like a link or selected text. Two a page at most, slotting the facts a visitor needs in order to act; a row that would hold only a blank is cut.
+- A section the owner named and gave nothing for is its heading, one line and one slot, or it merges into a neighbor.
+- A link whose destination is unknown points at the section of this page that does most of the job (`#menu`), never at an invented route.
+- A sample may show the shape of the real thing (an example issue, dishes typical of the cuisine) without stating a fact.
+- Never recall a real brand's colors or typefaces from memory: read them from its own site or files, or ask.
+- A photo id or image URL written from memory is usually wrong. Copy the URL from the source, and open it.
 
 ## Generating images
 
@@ -83,7 +104,7 @@ For a mockup or exploration only — anything that ships never hotlinks a photog
 
 ### Backgrounds and wallpapers
 
-Five wallpaper families come up again and again. Reproduce them with CSS and SVG first — zero bytes, sharp, and they retune with the palette — and reach for a generated raster only when the design needs a texture CSS cannot give.
+Five wallpaper families come up again and again. They are options for a design whose direction names one, not defaults: a soft glow or a multi-hue blend behind a hero is also the most recognized generated backdrop, so each one is chosen, static, and used once ([backgrounds](../foundations/backgrounds.md)). Reproduce them with CSS and SVG first — zero bytes, sharp, and they retune with the palette — and reach for a generated raster only when the design needs a texture CSS cannot give.
 
 | Family | What it looked like | Default |
 |---|---|---|
@@ -93,7 +114,7 @@ Five wallpaper families come up again and again. Reproduce them with CSS and SVG
 | `landscapes` | A muted, misty landscape — valley, coast, dunes, forest, meadow, moors — in sage, slate, taupe, dusty rose | Generated at 21:9 (rung 2); otherwise a direction with no scene |
 | `silk` | Draped fabric in one saturated hue | Generated (rung 2); otherwise a `conic-gradient` blend in that hue over an inline-SVG `feTurbulence` grain |
 
-Keep type legible on any of them: a `bg-foreground/60` scrim or a solid text panel when contrast falls under AA.
+Keep type legible on any of them: text on the calmest area, then a scrim on the text's side or a solid text panel when contrast at the worst spot falls under AA.
 
 ## Color values
 

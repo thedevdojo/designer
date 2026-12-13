@@ -6,7 +6,7 @@ The mechanics of short interface text: where a period goes, which characters to 
 
 ## The thinking
 
-What the words say — voice, specificity, invented names, and the locale for currency, dates, time zones and places — is decided before this file applies; [stand-in content](../reference/stand-in-content.md) covers copy written to stand in for the real thing. This file picks up after the words are chosen and covers how they are set down.
+What the words say — voice, specificity, what a headline or a button should claim — is in [copy](copy.md); invented names and the locale for currency, dates, time zones and places are in [stand-in content](../reference/stand-in-content.md). This file picks up after the words are chosen and covers how they are set down.
 
 Punctuation on a marketing page is a texture. A period turns a line into a statement and slows the eye; its absence makes a line feel like a label. What reads as careless is a pricing row where two plan descriptions end in a period and the third does not, or a feature list that alternates. So the rule of thumb is grammatical — sentences get finished, fragments in a list do not — and the enforcement is per page: decide once, then make every sibling match.
 
@@ -30,8 +30,8 @@ Punctuation on a marketing page is a texture. A period turns a line into a state
 Type the real character; straight-from-the-keyboard substitutes are one of the quickest tells of unfinished copy.
 
 - Quotes and apostrophes are curly (“ ” ’), including in testimonials and contractions. Straight marks belong only in code samples and terminal mocks.
-- Ranges take an en dash without spaces (Oct 14–17, 9:00–11:30 AM). A break in thought takes an em dash — spaced or closed up, one style per site. A hyphen does neither job.
-- An ellipsis is the single character (…), dimensions and multipliers use × rather than the letter x, and a separator between inline facts is a middle dot with spaces (Denver · 40 seats).
+- Ranges take an en dash without spaces (Oct 14–17, 9:00–11:30 AM). A break in thought takes an em dash — spaced or closed up, one style per site. A hyphen does neither job. Used sparingly: a dash in every other sentence of marketing copy reads as generated, and a comma, a colon or a full stop usually does it.
+- An ellipsis is the single character (…), dimensions and multipliers use × rather than the letter x, a negative number takes a true minus sign (−), feet and inches take primes (′ ″) rather than quote marks, and a separator between inline facts is a middle dot with spaces (Denver · 40 seats). The middle dot is for a short run of facts, once or twice in a view; as the universal separator on every line it becomes template punctuation.
 - Keep a number with its unit and a last short word with its neighbor by using a non-breaking space where a wrap would strand it (11 days, 140 ms); `text-pretty` handles most paragraph endings.
 - Digits for every quantity a reader might scan for — 3 seats, 11 days, 24 hours — and one locale's formats for money, dates and times, used the same way everywhere.
 - No emoji, anywhere: not as bullets, not in headings, buttons or labels, not as a friendly flourish in a testimonial. Icons are drawn SVG in the page's icon style; checkmarks in a list are an SVG beside the text, not a ✓ typed into it.
