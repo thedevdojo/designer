@@ -13,11 +13,35 @@ The second idea is that the browser already knows the state of every control —
 ## The field
 
 - **Height and corner come from the buttons.** A field beside a button is the same height (44–48px) and the same radius family: pill with pill, `rounded-lg` with `rounded-lg`. Horizontal padding grows with the radius — about `px-3.5` on a soft corner, `px-5` on a pill — so the text never crowds the curve.
-- **Surface one step off its backdrop.** `bg-card` on the background, `bg-background` inside a panel card. Text is `text-foreground`, the placeholder `placeholder:text-muted-foreground/80`. A placeholder is an example value that vanishes on the first keystroke, so nothing the visitor needs lives there.
-- **One edge, and it is translucent.** An opaque gray border under a drop shadow goes muddy, because the shadow darkens a line that was already a flat color. `border-border` and `border-border-strong` are low-alpha ink, so they sit cleanly over a shadow. Hairline only, or hairline plus the page's one soft shadow — the same on every control.
+- **Surface one step off its backdrop.** `bg-card` on the background, `bg-background` inside a panel card. Text is `text-foreground`, the placeholder `placeholder:text-muted-foreground/80`, which still has to reach 4.5:1 on the field's surface. A placeholder is an example value that vanishes on the first keystroke, so nothing the visitor needs lives there, and it never doubles as the label. A floating label that starts life as a placeholder is a tell.
+- **One edge, and it is translucent.** An opaque gray border under a drop shadow goes muddy, because the shadow darkens a line that was already a flat color. `border-border` and `border-border-strong` are low-alpha ink, so they sit cleanly over a shadow. Hairline only, or hairline plus the page's one soft shadow — the same on every control. The edge is what tells a visitor this is a field, so it reaches 3:1 against the surface around it, unless the field's fill already differs from that surface by as much: tune `input` or use `border-border-strong`.
 - **16px on a phone.** iOS zooms the page when a focused field's text is under 16px. Designs often set fields at 15px for desktop; write `text-base sm:text-[15px]` rather than a smaller size everywhere.
 - **Focus hugs the box.** The site-wide ring floats 2px off links and buttons, which is right for them. Around a text field, a select or a textarea that gap reads as a second box, so the field recipe in the global stylesheet pulls the outline in (`outline-offset: -1px`) until it lies over the border. One rule, not a `ring-*` on each input.
 - **Width follows the expected answer.** A sign-in column or a lone field is about 20rem (`max-w-xs`); by 24rem an email field looks stretched around its thirty characters. An email-plus-button row can run to about 28rem because two things share it.
+
+## The form as a whole
+
+- **One column.** Fields stack. Side by side is for pairs that are one answer (first and last name, city and postcode, expiry and security code), and they stack on a phone.
+- **Spacing shows the grouping.** A label sits 6–8px above its field; fields sit 24–32px apart; groups of fields sit further apart again under a small heading.
+- **Ask for less.** Every field removed raises the number of people who finish. An optional field is marked "(optional)" in its label; where nearly everything is required, that is the only marking needed.
+- **The submit is never disabled to signal an incomplete form.** It stays live, and a press is answered with what to fix.
+- **Never block paste**, in a password, a code or an email confirmation. No second "confirm password" field: offer a show and hide toggle instead.
+- **Long forms are split into steps** of related fields, with the step count shown, earlier answers kept through Back and after an error, and a review before anything final.
+
+## Choosing the control
+
+| The answer is | Use |
+|---|---|
+| one of two to five options, all worth seeing | radios, or a segmented control for two or three short ones |
+| one of six to about fifteen | a select |
+| one of many, or searchable | a combobox |
+| any number of several | checkboxes |
+| on or off, taking effect at once | a switch |
+| on or off, sent with the form | a checkbox |
+| a number in a small range | a stepper or a plain number field; a slider only when the exact value does not matter |
+| a date | three plain fields or one typed field for a known date (a birthday); a picker for a date being chosen |
+
+A switch describes its on state and never needs "Save". A segmented control's selected segment is the strong change (a raised or reversed plate); hover is visibly less than selected.
 
 ## Labels, help and errors
 
@@ -25,7 +49,15 @@ A visible label sits above its field at 14px, `font-medium text-foreground`, 6�
 
 An error takes the help text's position instead of adding a new line somewhere else, so the layout does not jump. It changes two things: the field's edge and the message color. Color alone is not the signal; the message says what to fix ("Enter a work email"). The red is a role token added to `@theme` (`--color-danger`), and it is driven by state — `aria-invalid:border-danger` or `user-invalid:border-danger` — so the owner's validation only has to set an attribute. Disabled controls drop to `bg-muted` with `text-muted-foreground/80` and lose their hover answer.
 
-Markup that every control carries: a `name`; a label association, or `aria-label`; the right `type`, `autocomplete` and `inputmode`; and an explicit `type` on every button, `submit` inside the form and `button` for anything else, because a bare button inside a form submits it.
+When a field may complain:
+
+- Not while the visitor is still typing it for the first time. Validate when they leave the field or submit; once a field is marked wrong, re-check as they type so the error clears the moment it is fixed.
+- On submit with errors, focus moves to the first invalid field. A long form also gets a short summary at the top that links to each one.
+- The field carries `aria-invalid="true"` and `aria-describedby` pointing at its message, so the message is read with the field.
+- An error never clears what was typed, and help that prevents the mistake ("At least 12 characters") is shown before it, not after.
+- Success is shown only after the thing really succeeded, and says what was received and what happens next ([states](states.md)). A form with nothing behind it says so plainly; it never prints a fake "Sent".
+
+Markup that every control carries: a `name`; a label association, or `aria-label`; the right `type`, `autocomplete` and `inputmode` (`autocomplete="email"`, `given-name`, `tel`, `street-address`, `postal-code`, `cc-number`, `one-time-code`; `inputmode="numeric"` for codes and card numbers, `decimal` for amounts), so the browser fills what it knows and a phone shows the right keyboard; and an explicit `type` on every button, `submit` inside the form and `button` for anything else, because a bare button inside a form submits it.
 
 ## Selects, checkboxes, radios and switches
 
@@ -88,4 +120,8 @@ Sign-up adds fields, not decoration: the terms sentence sits in `text-muted-fore
 - At 390px no field text is under 16px, checkboxes and switches are the larger size, and a side-by-side pair has stacked with a full-width button.
 - Doubling the button label's length does not clip the input or push the pair off its row.
 - No script toggles a class to show a checked, invalid or disabled state; the markup uses state variants only.
+- Fields are one column, each with a visible label above it; no placeholder stands in for a label outside the two allowed cases.
+- Every field's edge (or fill) reaches 3:1 against its surround, and placeholder text reaches 4.5:1.
+- Submitting an empty form moves focus to the first invalid field, each error says what to do, and nothing typed is lost.
+- The submit button is live before the form is complete, paste works in every field, and each field has the right `autocomplete` and keyboard.
 - The sign-in page is a bare form on `bg-background` or `bg-foreground`, or a `bg-card` card on a tone — not bare fields on `bg-muted`.

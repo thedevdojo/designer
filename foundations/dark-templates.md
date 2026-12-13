@@ -12,9 +12,10 @@ The second habit to drop is fidelity. A dark site does not owe a light design a 
 
 ## Contrast and text
 
-- Inverting values does not preserve contrast. Near-white text on near-black is harsher than its mirror image, and mid-grays that were comfortable on white turn to mud. Set each tier by its measured ratio against the dark background: foreground at 78% and muted-foreground at 4.5:1 or better, muted-foreground at 80% at 3:1 or better.
+- Inverting values does not preserve contrast. Near-white text on near-black is harsher than its mirror image, and mid-grays that were comfortable on white turn to mud. Set each tier by its measured ratio against the dark background: foreground at 78% and muted-foreground at 4.5:1 or better, and muted-foreground at 80% at 4.5:1 wherever it carries words (3:1 is enough only for icons and glyphs).
 - Foreground is an off-white and background is a deep tinted color, not pure black. Pure white on pure black halates on most screens, and the page loses any temperature.
 - The tiers sit closer in lightness than on a light page yet must remain distinct. If foreground at 78% and muted-foreground are hard to tell apart in a screenshot, move muted-foreground down, not the body tier up.
+- Light type on dark reads heavier and tighter than its mirror. Body copy takes slightly more leading and a trace of tracking (about 0.01–0.025em), or a lighter weight step on a variable face.
 - Every heading is the one foreground color. A second heading color, a dimmed gray or the accent, reads as a rendering fault on dark.
 - Saturated accents gain apparent brightness on dark. The three-per-viewport budget is unchanged, and the accent value is often a step lighter and a touch less saturated than its light-page equivalent would be. Check `text-primary-foreground` on it afresh.
 
@@ -29,7 +30,9 @@ The second habit to drop is fidelity. A dark site does not owe a light design a 
 
 The steps are small. A card much lighter than its background turns into a gray slab and drags the whole page toward mid-gray. Because the fill barely differs, the edge does the defining: `border-border` (white at around 10% alpha) or an inset top highlight at 5–6%, which mimics light catching the upper lip of the surface.
 
-A large band filled with the accent or a brand color is the wrong tool on a dark page. Keep the band on the background and mark the seam with a hairline, or use the one `bg-foreground` band the page is allowed.
+A large band filled with the accent or a brand color is the wrong tool on a dark page under a Restrained color strategy: it glares. Keep the band on the background and mark the seam with a hairline, or use the one `bg-foreground` band the page is allowed. A design that declared a Committed or Drenched strategy ([color.md](color.md)) may own a colored band; its value is then tuned for dark (deeper and less saturated than the light-page field) and everything on it follows the colored-field rules.
+
+A panel that holds drawn dark UI inside a dark card is clearly lighter or clearly darker than the card, never nearly the same: two near-identical darks read as a rendering fault. After choosing the action color, test it again on the raised surface, not only on the page.
 
 ## Shadows, edges and glow
 
@@ -45,6 +48,18 @@ A large band filled with the accent or a brand color is the wrong tool on a dark
 - Photographs remain bright and true-color; a light, colorful picture on a dark page is the contrast that makes both work. Dimming a raster with `brightness`, `opacity` or `invert` filters is not a finish. If an image carries a white background that glares, the fix is a different image, generated for a dark setting.
 - Logo strips are text wordmarks in `text-muted-foreground/80`, rising to `text-foreground` on hover, so they need no dark variant.
 - The favicon carries its own `prefers-color-scheme` rule, because browser chrome follows the visitor's system and not the site.
+
+## Light or dark, and a site with both
+
+Whether a site is light or dark comes from where and how it is used (a kitchen tablet at noon, an editing suite at night), not from its category. The swap test: if the design could be flipped with no loss, the theme was not chosen yet.
+
+Never ship both themes unprompted. When a brief asks for both:
+
+- Dark is derived token by token, never inverted. The hue of each token stays the same in both themes; elevation reverses (lighter as it rises); the accent usually loses a little chroma and gains a little lightness, and its foreground is checked again; hairlines are checked against the raised surface as well as the page.
+- The overrides live in one place: `[data-mode="dark"] { … }` holding only the tokens that change, plus `@media (prefers-color-scheme: dark) { :root:not([data-mode]) { … } }` with the same values, so an explicit choice beats the system setting. `color-scheme: light dark` on the root.
+- A toggle sets the attribute, stores the choice, and a tiny inline script in the head applies it before first paint, so the page never flashes the wrong theme.
+- A light photograph on the dark theme sits in a raised well so it reads as a plate, or a darker-toned picture is chosen.
+- Contrast is calculated in both themes.
 
 ## The flipped band on a light page
 
@@ -63,6 +78,7 @@ One dark band on a light page follows everything above at small scale. Text uses
 - The markup contains no `dark:` variant, and the stylesheet has one set of values with `color-scheme: dark`.
 - Cards are lighter than the background by a small step, and each has a visible edge from a hairline or an inset highlight.
 - No resting card carries a shadow, and nothing glows unless the brief asked for it.
-- Headings are a single off-white, and foreground at 78%, muted-foreground and muted-foreground at 80% pass their ratios against the dark background by calculation.
-- No band on the page is filled with the accent.
+- Headings are a single off-white, and every tier that carries words passes 4.5:1 against the dark surface it sits on, by calculation.
+- No band on the page is filled with the accent, unless the design declared a color strategy that owns one.
+- A site with two themes shows no flash of the wrong one on load, and each token keeps its hue in both.
 - Photographs look bright and unfiltered, and every mark or icon is inline SVG in `currentColor`.

@@ -34,11 +34,20 @@ Hover is a confirmation, not the discovery mechanism — on a phone it never fir
 
 ## States
 
-- **Hover** is a one-step move within the token set: `text-muted-foreground` to `text-foreground`, transparent to `bg-muted`, `border-border` to `border-border-strong`, `bg-primary` to `bg-primary/90`. The accent is budgeted; hover is rarely where to spend it beyond link color.
+- **Hover** is a one-step move within the token set: `text-muted-foreground` to `text-foreground`, transparent to `bg-muted`, `border-border` to `border-border-strong`, `bg-primary` to `bg-primary/90` or, better over mixed grounds, to a darker shade the design derives once ([color.md](color.md)). Hover raises contrast, never lowers it. One signal per element: a color step, or a small lift on a control that keeps its color, not a tint and a lift and a shadow and a zooming picture together. The accent is budgeted; hover is rarely where to spend it beyond link color.
 - **Active** is the pressed answer, usually a half step further than hover or a return toward rest. It matters most on touch, where it is the only feedback before navigation.
 - **Focus** comes from the stylesheet's single global `:focus-visible` rule; blocks neither remove it nor restate it with `ring-*`. Check it on `bg-foreground` and `bg-primary` too.
 - **Current and open** states (`aria-current="page"`, `aria-expanded`, `data-open`) are styled from the attribute, so script only flips the attribute and the look cannot drift from the semantics.
-- **Disabled** controls lose their hover answer along with their contrast.
+- **Disabled** controls lose their hover answer along with their contrast, and their reason is in visible text nearby ([states](../standards/states.md)).
+- **Loading, selected, invalid** are states too. A control is finished when every state it can be in has been looked at.
+
+## Pointer, touch and keyboard
+
+- **Hover exists only where hover exists.** Tailwind's `hover:` already applies only on devices that can hover; hand-written `:hover` rules go inside `@media (hover: hover)`, or they stick after a tap.
+- **Anything revealed on hover is visible at rest on touch**, and reachable by focus: row actions, a card's secondary link, a caption over a picture. Nothing essential is hover-only.
+- **The tap flash is themed or removed** (`-webkit-tap-highlight-color: transparent`) only when the control has its own pressed state.
+- **Custom touch controls survive real gestures.** A slider or a swipe row sets `touch-action` so the page does not scroll under it, handles `pointercancel`, and has a click or key alternative for everything a drag does.
+- **Every pointer path has a keyboard path**, and focus is always visible ([accessibility.md](accessibility.md)).
 
 ## Transitions
 
@@ -48,7 +57,7 @@ Timing, easing and travel limits are set in the timing table in [motion.md](moti
 - Name the properties that change: `transition-colors`, or `transition-[translate,fill]` for an arrow that moves and darkens. `transition-all` animates things you did not mean to, including layout on resize.
 - Movement on hover uses `translate` and stays within the timing table's small limits; it never changes layout, so neighbors do not shift.
 - A transition sits only on elements that have a state to move between. A `transition-*` class on static content is residue from a copied block; remove it.
-- Everything resolves to still and instant under `prefers-reduced-motion`; a stylesheet that declares transitions carries that guard.
+- Under `prefers-reduced-motion` travel stops and color and opacity changes stay, short; a stylesheet that declares transitions carries that guard.
 
 ## In practice
 
@@ -64,4 +73,5 @@ Timing, easing and travel limits are set in the timing table in [motion.md](moti
 - No stat tile, testimonial, static feature card or mock UI shows a hover effect or a pointer cursor.
 - Tabbing through the block shows a visible ring at every stop, one stop per card, in reading order.
 - `grep -n "transition-all" <block>` prints nothing, and each `transition-*` class is on an element with a hover, open or active state.
-- At 390px every target is at least 44px and nothing is reachable only through hover.
+- At 390px every target is at least 44px and nothing is reachable only through hover: actions revealed on hover on desktop are visible at rest on touch.
+- No element answers a hover with more than one signal, and no picture zooms or rotates inside its card on hover.

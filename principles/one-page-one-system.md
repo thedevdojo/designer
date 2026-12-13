@@ -20,12 +20,16 @@ The cure is cheap. Before adding anything, look at what the page already decided
 | Column gap | The first multi-column block | Grids and split layouts share it. Read the existing value before writing a new one. |
 | Left edge | The header | Content starts on the same line down the page unless a block is deliberately full-bleed or offset. |
 | Repeated ideas | Wherever they first appear | A price, a stat, a caption, a quote attribution: the same idea gets the same type treatment each time. |
+| Spacing scale | The first block | Every gap comes from one short scale ([spacing](../foundations/spacing.md)). |
+| Motion | The first thing that moves | One duration and curve per kind of thing: all buttons, all cards, all panels. |
+| Words | The first time a thing is named | One name per concept and one wording per action, site-wide ([copy](../standards/copy.md)). |
+| The direction | Before the first block | The idea, the signature move and the color strategy hold from header to footer ([choosing-a-direction](choosing-a-direction.md)). |
 
 ## Alignment down the page
 
 Centered and left-aligned blocks can share a page, but their order matters. A centered block directly beneath a left-aligned one makes the eye jump sideways for no reason, unless something separates them: a change of background, a visible rule, or a full-width element closing the block above.
 
-Centering suits symmetrical content: the hero, a closing call to action, a row of pricing columns, a logo strip. Feature grids, split layouts and anything text-heavy read better from a left edge. Across a whole page, left-aligned openers should outnumber centered ones.
+Centering suits symmetrical content: the hero, a closing call to action, a row of pricing columns, a logo strip. A centered hero is also the most common generated one, so choose it on purpose ([hero](../standards/hero.md)). Feature grids, split layouts and anything text-heavy read better from a left edge. Across a whole page, left-aligned openers should outnumber centered ones.
 
 ## In the stylesheet
 

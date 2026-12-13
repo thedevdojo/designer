@@ -23,6 +23,10 @@ The range is 16–20px, a 1.5px stroke, one family (Heroicons-style outlines or 
 - Match the size class to the grid. A path drawn on 24 units and displayed at 16px scales its stroke to two-thirds weight and its details to mush; displayed at 32px it turns clumsy. If an icon feels too small, the answer is a version drawn for the larger size, not a bigger class on the same path.
 - Stroke or fill is a family-level choice. Outlines carry `stroke-width="1.5"` with round caps and joins; at 16px many families switch to solid shapes because a 1.5px outline has no room to describe anything. Follow the family: its 16px set at 16, its 20px set at 20. What you avoid is an outline icon and a solid icon doing the same job in the same list.
 - Every arrow on the page is the same arrow, the same size. Every check is the same check.
+- Stroke weight tracks the text beside it: a 1.5px outline suits regular and medium text, and a heavier label wants the family's heavier cut, not the same icon looking thin beside it. An icon scaled by its container keeps its stroke with `vector-effect: non-scaling-stroke`.
+- Outline and solid versions of one glyph make a good state pair: outline at rest, solid when selected or active (a bookmark, a heart, a current tab). That is the one place the two styles meet.
+- Some shapes need an optical nudge inside their box: a play triangle sits a pixel or two right of center, an arrow in a circle slightly toward its point.
+- A character typed from the keyboard or pulled from Unicode (an arrow, a check, a star, a bullet) is not an icon. It changes shape with the font and the platform. Use the family's SVG.
 - Icons go beside their text with nothing behind them. A tinted circle or rounded square under each feature icon is one of the quickest ways to make a block look machine-made. If a feature row needs more presence, give it to the title.
 
 ## Sitting with text
@@ -63,6 +67,8 @@ There are two correct ways to color an SVG, and one way to get it wrong:
 ## In practice
 
 - Paths come from the page's one family, pasted inline. There is no icon package at runtime. The brand mark is the exception: hand-drawn, one or two paths with `fill="currentColor"`, 20–24px in the header, and the same mark in the footer and the favicon.
+- Drawing a brand mark: get the silhouette right first, in one flat color, and check that it survives at 16px. A favicon is usually a simplified redraw (fewer details, thicker strokes), not the full mark scaled down.
+- Real third-party marks (an integration, a payment method, a social network) are used as their owners publish them, in one treatment per row, usually monochrome, each in an equal box and sized by the visual mass of its ink so none looks heavier than its neighbors. They appear only where the relationship is real.
 - When the SVG itself may be swapped later, size and color classes go on a wrapper you control (`class="size-5 shrink-0 text-muted-foreground/80 [&>svg]:size-full"`), since a replacement SVG will not carry them.
 - Icons inside a repeated row must look right for any row count and any label length: alignment by `h-lh` and `items-start`, never by a margin tuned to today's text.
 - Inside a drawn product window the same rules hold at the smaller scale: 16px icons, `text-muted-foreground/80` at rest, one family — a mock with mixed icons stops looking like a product.
@@ -72,6 +78,6 @@ There are two correct ways to color an SVG, and one way to get it wrong:
 - Every icon on the page shares one stroke weight and corner style; arrows and checks are identical wherever they recur.
 - Each SVG's size class equals its `viewBox` (16 → `size-4`, 20 → `size-5`, 24 → `size-6`), and nothing in running UI is larger than 20px except the brand mark and social glyphs.
 - Beside multi-line text, the icon's center sits on the first line's center.
-- No feature icon sits in a tinted circle or tile; no emoji anywhere.
+- No feature icon sits in a tinted circle or tile; no emoji and no keyboard or Unicode glyph stands in for an icon.
 - `grep -n 'fill="#\|stroke="#\|xmlns=' <block>` prints nothing, and no element has both `fill="currentColor"` and a `fill-*` class.
 - Icon-only controls have an accessible name and a 44px hit area at 390px.

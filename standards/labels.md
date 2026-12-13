@@ -15,12 +15,15 @@ Shape matters more than it seems. Fully round pills on every label is a well-wor
 | Kind | Treatment |
 |---|---|
 | Neutral tag or category | `bg-muted text-foreground/78`, or outlined: `border border-border text-muted-foreground` |
-| The one attention badge in view | `bg-primary/10 text-primary`, or `bg-primary text-primary-foreground` if nothing else nearby uses the accent |
+| The one attention badge in view | `bg-primary/10 text-primary` where that pair measures 4.5:1 (many brand colors fail on their own pale tint; then the text takes a darker step of the same hue, or foreground), or `bg-primary text-primary-foreground` if nothing else nearby uses the accent |
 | Status | neutral box and text with a `size-1.5 rounded-full` dot carrying the color |
 | On a `bg-foreground` band | `border border-background/15 text-background/70` |
 
 - An accented badge counts toward the three accent moments per viewport. On a pricing row that usually means the badge and the featured plan's button are two of the three.
 - Status color lives in the dot, and the word says the state as well, so nothing depends on telling green from amber. State colors are role tokens added to the project's tokens (`--color-success`, `--color-warning`, `--color-danger`) — there is no palette green in a block.
+- A pill is for a compact status, tag, filter or action. It is not a shape for general content.
+- The announcement chip above a hero carries news the headline does not, and links somewhere real. One that restates the headline or the nav is deleted.
+- A status dot pulses only when the data behind it is live and changing. A pulsing dot beside static text is a tell, and so is a status pill with nothing behind it.
 - Pick one construction per page — filled or outlined — and one corner radius. Mixing both styles in one card looks like two libraries.
 
 ## Size and padding
@@ -42,6 +45,8 @@ A label's words come from content: a plan's badge is shown when the row's `featu
 ## Check
 
 - No label is larger, bolder or higher in contrast than the title or text it annotates.
+- Removing any chip or badge would lose information, and no dot animates unless its data changes.
+- Text on every tinted badge reaches 4.5:1 by measurement.
 - At most one accented badge per view; every other label is neutral, and all labels share one radius and one construction.
 - A label with an icon or dot has visibly less padding on that side, and the word looks centered in what remains.
 - Status pills state the status in words; their color comes from a role token on the dot.

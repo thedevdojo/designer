@@ -15,22 +15,25 @@ Which half is loud flips with the pattern. In a spec list the reader hunts for t
 - Figures that stack or sit in a row use `tabular-nums`, so digits share a width and columns of numbers line up. Numeric columns align right, text columns left, and a column's heading aligns the same way as its cells.
 - The unit is visibly smaller than the figure: a currency sign, `%`, `ms`, `/mo` or "per seat" at roughly 40–50% of the figure's size, in `text-muted-foreground`, sharing the figure's baseline (`flex items-baseline gap-1`, not centered).
 - Big numbers are `font-display` in `text-foreground` with the display tracking; table cells stay `font-sans` (or `font-mono` on a technical brand) at body size.
-- Dollars, commas for thousands, and odd, specific values (38 days, $4.2M) rather than round ones. Counting a stat up on scroll is on motion.md's does-not-earn-it list.
+- Dollars, commas for thousands, and odd, specific values (38 days, $4.2M) rather than round ones. A count-up is allowed on one signature stat, a real figure, once, with the final value in the markup ([motion.md](../foundations/motion.md)); counting up every stat on scroll is decoration. Negative values use a true minus sign (−), not a hyphen.
+- A figure used as proof says what it measures and over what period, in its label or caption. A bare number is never a headline alone: it carries its unit and the line that says what it means. Large, dramatic, unsupported figures are a tell, and so is a figure derived from the brief to fill a row ("365 mornings" from "open every day").
 
 ## Tables
 
 A table sits straight on its block's background. Wrapping it in a bordered, shadowed card adds a box around something that is already a grid, and then the row rules collide with the card edge. The exception is a table inside a drawn product window, which is a picture of an interface rather than page content.
 
-- **Rules run one way.** Horizontal hairlines between rows (`divide-y divide-border`, or `border-b border-border` per row), a slightly stronger one under the head (`border-border-strong`). No vertical rules, no outer frame, no stripes. Column separation comes from padding: `px-4` per cell, with the first and last cells flush to the container edge (`first:pl-0 last:pr-0`) so the table shares the page's left edge.
+- **Rules run one way.** Horizontal hairlines between rows (`divide-y divide-border`, or `border-b border-border` per row), a slightly stronger one under the head (`border-border-strong`). No vertical rules, no outer frame, and no stripes on a short table. (A long, wide table that is read across many columns may use a very faint zebra, `even:bg-muted/50`, instead of rules.) Column separation comes from padding: `px-4` per cell, with the first and last cells flush to the container edge (`first:pl-0 last:pr-0`) so the table shares the page's left edge.
 - **Column heads are quiet and single-line.** 13–14px `font-medium text-muted-foreground`, sentence case, `whitespace-nowrap`. Uppercase tracked heads compete with the data beneath them. If a design already sets its small labels in uppercase `font-mono` and uses that for column heads consistently, keep its choice and mention the tension in the report.
 - **Heads can go silent.** In a two- or three-column table whose cells explain themselves (a name, a date, a link) the head row is `sr-only`: present for screen readers, absent for the eye.
-- **Rows.** `py-3` to `py-4`; the identifying cell `text-foreground` (medium weight at most), other cells `text-foreground/78`, secondary detail `text-muted-foreground`. The table is `w-full` with `text-left`. The number of rows will change, so nothing may depend on how many there are.
+- **Rows.** `py-3` to `py-4` (a marketing table's rows run about 56–72px tall); the column that names the row is one step heavier; the identifying cell `text-foreground` (medium weight at most), other cells `text-foreground/78`, secondary detail `text-muted-foreground`. The table is `w-full` with `text-left`. The number of rows will change, so nothing may depend on how many there are.
 
 **Comparison tables** add three things. The feature name column is the row header (`<th scope="row">`, left aligned, `text-foreground`). Included and not-included are a drawn check in `text-foreground` and a dash in `text-muted-foreground/80`, each with an `sr-only` word, while real values ("5 seats", "Unlimited") stay as text. The recommended plan is marked by a `bg-primary/10` or `bg-muted` tint down its column and its filled button — one signal, not tint plus border plus badge. Row groups get a full-width subheading row in the design's label style, not a second table.
 
 ## Tables on a phone
 
 First try to make it fit: `hidden sm:table-cell` on the least important column, or a secondary value folded under the primary cell as a `text-muted-foreground` line. A plan comparison usually becomes one plan at a time behind a switcher at 390px.
+
+On a phone the column that names the row and the one that acts on it stay in view: restack each row as a labeled block, or pin the first column (`sticky left-0` with a surface color). A table that opens with half its columns off-screen and no cue has failed, and ten columns on a phone is a redesign, not a squeeze.
 
 When every column matters, the table scrolls sideways and the scroll area runs to the screen edges, so cut-off content signals that there is more. That takes two wrappers. The outer one scrolls and cancels the block's gutter; the inner one restores it, so the first column still starts on the page's left edge:
 
@@ -59,6 +62,8 @@ Use `<dl>` for metadata: client, year, role; plan limits; an order summary; "Pub
 - **Separation by space or a hairline**, not cards: `gap-x-12` with optional `border-l border-border pl-8` on each item, or `divide-y divide-border` when stacked. Three or four bordered stat cards in a row is the three-card grid again.
 - **Any count.** Two, three, four or five stats must all hold. Use a grid that wraps (`grid-cols-2 lg:grid-cols-4`, or `auto-fit` over a `minmax(11rem, 1fr)` track) and look at the leftover case: one stat alone on a second row is fine left-aligned and awkward centered.
 - **Size to the container, not the window.** A stat block gets reused in a full-width band, in half a split block, and inside a product mock. Mark the wrapper `@container` and step the columns and figure size with `@md:` / `@xl:` variants so it responds to the room it actually has.
+- **In a dashboard tile the order flips**: label first, then the figure, then the change and what it is compared with. Tiles, sortable tables and the rest of worked-in data are in [app-screens](app-screens.md); charts and sparklines are in [charts](charts.md).
+- A stat's label never truncates and a fixed set you wrote does not leave one orphan on a last row: change the column count. (A list the owner edits may leave one, left-aligned.)
 - A delta (up or down) is a small `text-muted-foreground` figure with a drawn arrow; if it needs green and red, those are role tokens in `@theme` (`--color-success`, `--color-danger`), and the arrow or a sign carries the meaning as well as the color.
 
 ## In practice
@@ -77,3 +82,5 @@ Use `<dl>` for metadata: client, year, role; plan limits; an order summary; "Pub
 - Column heads sit on one line in sentence case and are quieter than the cells under them.
 - At 390px the table either fits or scrolls edge to edge inside its own region; the page does not scroll sideways and nothing is shrunk below 14px.
 - Adding or removing a row, a stat or a term pair leaves rules, tints and alignment intact, and no live ellipsis appears.
+- Every figure offered as proof says what it measures and over what period.
+- At 390px the naming column and the action column of every table are visible without scrolling.

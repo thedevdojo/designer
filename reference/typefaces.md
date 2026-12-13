@@ -6,6 +6,16 @@ The rules: a display face with an opinion, a text face that disappears, at most 
 
 The token names describe roles, not classifications. A serif chosen for body copy still goes in `--font-sans`; there is no `--font-serif` in the token set.
 
+## Read this before picking from the list
+
+The faces below are good, and they are also the ones nearly every generated page reaches for. Treat the list as a floor, not a house style: it guarantees a competent pairing, and it cannot give a site a voice of its own.
+
+- **Choose by the idea, not the name.** Decide the class the direction calls for, shortlist two or three faces, and judge them on the page's real headline set in each: the shape of the words, the color of the paragraph. A face's reputation or its association with a trade is not a reason.
+- **Look past grotesk and serif.** A slab, a high-contrast serif, a rounded sans, a condensed or heavy display face, a mono used as display, a wide grotesk: each is a different voice.
+- **Faces that are less worn**, as places to look: for display serifs Gloock, Besley, Gambetta, Erode; for sans Rethink Sans, Albert Sans, Hanken Grotesk, Onest, Bricolage Grotesque, Switzer, Supreme, Clash Grotesk; for reading serifs Newsreader, Source Serif 4, Literata, Sentient. Check the weights, the italic and the license at the source before committing.
+- **Judging a pairing.** The two faces differ clearly (a serif with a sans, a wide with a narrow) or are one family; two similar sans faces look like a mistake. Their x-heights are close enough that mixed lines sit well, their moods agree with the direction's adjectives, and the text face has the weights and the real italic the page needs.
+- **Vary between builds.** If the last site used a pairing, the next brief starts somewhere else unless it asks for the same.
+
 ## Pairings by temperament
 
 | Temperament | `--font-display` | `--font-sans` | `--font-mono` | Notes |

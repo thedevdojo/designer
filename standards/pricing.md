@@ -10,9 +10,22 @@ A pricing block is a table that happens to be drawn as cards. People read it acr
 
 The recommended plan therefore wins by a small margin, not by costume. It stays in the row with its siblings, on the same surface, and earns attention through the one filled button on the row and a short label. That is enough; the visitor's eye finds a single solid button among outlined ones in well under a second.
 
+## What makes the choice easy
+
+- **Three plans by default**, four at most, one recommended. Past that, a comparison table.
+- **Each plan says who it is for** in a line under its name ("For solo founders"), then what it unlocks.
+- **Three to six differences per card**, not the whole feature list. The rest lives in a comparison below the cards, reached by a "Compare plans" link, grouped under subheadings (Core, Collaboration, Security, Support) so it is clear what changes at each tier.
+- **Every price shows its unit and its cadence**: per seat, per month. One value metric down the whole page (seats, or usage, or projects), never switched midway. "Starting at" only when the price really varies.
+- **The actual price is shown.** "Contact sales" on every tier tells the buyer the brand does not trust them. An enterprise tier with no public price reads as reassurance (security, compliance, a stated response time) and is often better as a row under the cards than as a fourth card.
+- **The recommended plan differs in substance**, not only in styling: say why it is recommended.
+- **One verb pattern on every plan's button.** Not "Get started", "Try now" and "Sign up" in one row. A signed-in visitor's own plan reads "Current plan" and is not a button.
+- **A risk line sits under the cards**: the trial length, cancel anytime, the refund. And the questions under pricing answer cancelling, hitting limits, discounts, who it is for and data ([faq](faq.md)).
+- **The billing switch** sits above the cards as a two-segment control with the saving stated ("Yearly, save 20%"). When yearly is selected, each card shows the monthly equivalent and the total billed ("$24/mo, billed $288 yearly"), and the billing note is present in both modes so nothing jumps.
+- Other shapes exist: a usage slider (the maths visible, defaulting to a typical customer) and two paths by kind of buyer before any price.
+
 ## Emphasis
 
-- The recommended plan carries the filled button (`bg-primary text-primary-foreground`, or `bg-primary text-primary-foreground` on a monochrome brand). Every other plan gets the outlined recipe (`border border-border-strong text-foreground`). One filled button per row also keeps the accent inside its budget of three per viewport.
+- The recommended plan carries the filled button (`bg-primary text-primary-foreground`, or `bg-foreground text-background` on a monochrome brand). Every other plan gets the outlined recipe (`border border-border-strong text-foreground`). One filled button per row also keeps the accent inside its budget of three per viewport.
 - Its label ("Most popular", "Best for teams") sits on the same line as the plan name, pushed to the right, in the design's eyebrow style — `font-mono text-xs text-primary`, or a small `bg-primary/10` chip. Placed above the name it would push that card's name, price and list one line lower than its neighbors.
 - The card keeps the `bg-card` of its siblings. A `border-border-strong` edge or a slightly deeper version of the page's one shadow is the most it needs. Flooding it with `bg-foreground` or the accent splits the row into one object and some leftovers, and spends the page's dark moment on a card.
 - It stays a child of the same grid. Pulled out into its own block above or beside the others, it stops being comparable.
@@ -61,7 +74,9 @@ Every plan is built from the same parts: name, price, period, description, an op
 
 ## Check
 
-- Exactly one filled button in the row; every other plan's button is outlined, and all of them share a baseline.
+- Exactly one filled button in the row; every other plan's button is outlined, and all of them share a baseline and one verb pattern.
+- Every price shows a unit and a cadence, and with yearly selected the billed total is visible.
+- Each card lists six or fewer differences and says who the plan is for; the rest is in a grouped comparison.
 - Plan names sit on one line across the row, with or without a badge.
 - Currency sign and period are visibly smaller and quieter than the figure; figures are tabular.
 - The recommended card has the same surface, padding and radius as its neighbors.

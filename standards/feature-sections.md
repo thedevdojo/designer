@@ -24,13 +24,20 @@ Beyond shape, vary the other axes between neighbors: alignment (centered heading
 
 What stays fixed across all of them is the heading group — eyebrow, heading size, lede tier and the gaps between them are identical in every block — plus one card recipe and one depth recipe. Variety lives in the layout, consistency in the parts.
 
+More compositions, with sizes, are in [rhythm-and-variety](../principles/rhythm-and-variety.md). Three notes on the ones above:
+
+- **A split has a job for each half.** One side shows, the other explains; one is denser than the other. Two equally crowded halves, or a split that is only a divider between two text columns, is the generic two-column. Consecutive splits differ in side or ratio, and three identical ones in a zigzag is its own template.
+- **A feature is a named moment, shown.** "Reconcile in one click" beside the screen where that happens beats an icon tile and an adjective. Where there is nothing to show for a feature, fold it into a list rather than giving it an empty card.
+- **Steps are for a real sequence** ([steps](steps.md)), and features are written as outcomes ([copy](copy.md)).
+
 ## Inside a feature
 
 - A set of features is a description list: `<dl>`, each feature a `<div>` holding a `<dt>` (the name) and a `<dd>` (the sentence). The pairing is what the content means, it keeps a dozen small `<h3>`s out of the document outline, and the wrapping `<div>` is what the grid lays out.
 - Name: `text-foreground`, in `font-display` when it is set at 20px or more and reads as a heading, otherwise `font-sans font-medium`. Sentence: `text-foreground/78` or `text-muted-foreground`, one sentence, held under about 45 characters per line in a column, with `text-pretty`.
 - Icons come from one outline family at 20px with a 1.5px stroke, in `text-foreground` or `text-muted-foreground/80`. An icon in a tinted circle on every card is a known tell, and accent-colored icons spend the accent budget on decoration. Skipping icons altogether is a legitimate choice, especially for a list.
 - Cards are optional. Features set open on the background, separated by space or a hairline above each, often look more expensive than the same content boxed.
-- A visual inside a cell is a fragment of the product drawn in markup — a toast, three rows of a table, a small chart — with plausible data. It is not a cropped screenshot.
+- A visual inside a cell is a fragment of the product drawn in markup — a toast, three rows of a table, a small chart — with plausible data, at its true size. It is either clear of the cell's edge by about 24px or decisively cut by it, placed differently from cell to cell, and it fills the lower half or so of a visual-led cell rather than floating small in the middle.
+- A visual-led cell is barely a card: the fragment is the thing to look at, so the cell's own border and shadow stay as quiet as the page allows.
 
 ## Holding up to edits
 
@@ -50,3 +57,5 @@ Every composition collapses to a single column, which means three different desk
 - Accent color appears on no more than three elements in any one viewport of the block.
 - With one row added and one removed, there is no hole, no stretched orphan and no exposed line-colored block.
 - At 390px the feature blocks are still distinguishable from one another.
+- Each half of every split can be given a one-word role, and the two differ in density.
+- No feature cell holds only an icon in a tile, a title and an adjective-led sentence where the product could have been shown.

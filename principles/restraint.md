@@ -24,12 +24,29 @@ Skipping straight to the last row is the common mistake. Step down the table unt
 - **Color.** One accent, spent on what matters most. Neutrals do the structural work.
 - **Depth.** One recipe per page: a hairline plus one soft shadow, or flat. A stray heavy shadow or glow reads as a different designer.
 - **Type.** Two families and a mono at most; two or three weights.
-- **Decoration.** A flourish earns its place by reinforcing the design's one signature idea. A second flourish dilutes the first.
+- **Decoration.** A flourish earns its place by reinforcing the design's one signature idea. A second flourish dilutes the first. The techniques a design may choose, each behind a gate, are in [decoration](../foundations/decoration.md).
+- **Structure.** Eyebrows, section numbers, arrows, mono labels and status dots are information. Each one must carry something the visitor would otherwise lack: a fact, a destination, a real sequence, a live state. Used as texture on every block they are the look of a generated page.
 - **Motion.** One resolving beat per page. See [Motion](../foundations/motion.md).
 
 ## Restraint is not blandness
 
-A design still needs a point of view: a signature element, a distinctive type choice, a composition nobody has seen on a hundred other sites. Restraint is what lets that one loud thing be heard. Spend boldly in one place and nowhere else.
+A design still needs a point of view: a signature element, a distinctive type choice, a composition nobody has seen on a hundred other sites. Restraint is what lets that one loud thing be heard. Spend boldly in one place and nowhere else. How to arrive at that point of view is in [choosing-a-direction](choosing-a-direction.md).
+
+Restraint works in both directions. It never means removing useful density, an edge, humor, asymmetry or expressive motion because it is unusual, and it never means swapping a distinctive choice for a fashionable neutral one. A design that declared a bold color strategy, a heavy display face or a textured surface is exercising restraint when it holds to that one decision everywhere.
+
+Simplifying has a floor as well. Nothing a visitor needs is removed to make a page calmer: labels stay on fields, the price stays on the pricing page, the way back stays visible.
+
+## The removal test
+
+For any element you doubt:
+
+1. Name it exactly: "tracked eyebrow", "radial light", "nested card", "icon tile", "status pill".
+2. Say what job it does: information, state, action, hierarchy or brand meaning.
+3. Remove it in your head. If the meaning survives and the block is clearer, delete it.
+4. If removing it loses something real, make the smallest correction with the existing system.
+5. Add a replacement only when the page needs one. Do not compensate with a new effect.
+
+The full list of patterns worth running through this test is in [generic-tells](../reference/generic-tells.md).
 
 ## Where character shows
 
@@ -47,4 +64,6 @@ Personality is spent like the accent: in a few places that earn it. On a site th
 - One depth recipe on the page.
 - The accent can be counted on one hand in any viewport.
 - You can name the design's signature element, and there is only one.
+- Every eyebrow, number, arrow, label and status dot carries a fact, a destination, a real sequence or a live state; deleting any one would lose information.
+- Every decorative layer left on the page has a job its author can state in a clause.
 - The signature element, the 404 line and the form's success and error messages each pass the neighbor test; none is a stock phrase, and each is still clear with the personality taken out.

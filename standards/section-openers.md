@@ -10,7 +10,7 @@ A page has six or eight of these, and a visitor reads them as one voice. When th
 
 The other half is line length. A headline and its lede are different sizes, so a comfortable line for each is a different physical width. Any single box drawn around both is wrong for at least one of them — and it will be wrong again the day an owner rewrites the copy. Measure each line of text in its own units and let the block around them be as wide as the layout allows.
 
-This standard is for promotional blocks. Article bodies, docs and changelogs follow long-form type rules instead.
+This standard is for promotional blocks. Article bodies, docs and changelogs follow long-form type rules instead. How the hero is composed around its opener (the visual, the fold, the postures) is in [hero](hero.md); what the words say is in [copy](copy.md).
 
 ## Measure
 
@@ -31,8 +31,8 @@ The aim is a headline that sets in two or three lines and a lede that sets in tw
 | 16px (`text-base`) | up to `58ch` | supporting copy, three or four lines |
 | 18px (`text-lg`) | about `50ch` | a lede, two or three lines |
 | 20–30px (`text-xl` to `text-3xl`) | `38–44ch` | a large lede or a small heading |
-| 36px (`text-4xl`) | `30–34ch` | a block headline |
-| 48px (`text-5xl`) | `25–28ch` | a block headline on an airy page, a modest hero |
+| 36px (`text-4xl`) | `30–34ch` | a block headline on a compact or reading-led page |
+| 48px (`text-5xl`) | `25–28ch` | a block headline on most marketing pages, a modest hero |
 | 60px (`text-6xl`) | `20–23ch` | a hero |
 | 72px and up | `16–19ch` | a display hero |
 
@@ -41,6 +41,18 @@ These are starting points, not constants: a condensed display face holds more ch
 - Display sizes are usually `clamp()`ed; choose the measure for the largest size the clamp reaches and confirm at 390px that the headline is not forced into one- and two-word lines; if it is, relax the measure below `sm`.
 - `text-balance` on the headline evens the lines and removes most orphans; `text-pretty` on the lede handles the last line. Neither replaces a sensible measure.
 - Targets: a headline of eight words or fewer should land on one to three lines, and a lede on three lines or fewer at 1440px.
+
+A block headline on a marketing page usually wants 40–52px at 1440: under that it tends to read as a label for its block rather than a statement, and the page looks unfinished. The hero sits about one and a half times above it. The 36px in the example suits a denser page; pick the step once and hold it.
+
+## Opening a block without an eyebrow
+
+The small label over every heading is among the most recognized patterns of a generated page. An eyebrow earns its place only when it carries a fact, a destination or an identifier the reader would otherwise lack: a category on an article, a step in a real sequence, the name of the product area. The test is to delete it and read the block. If nothing was lost but a name for what comes next, it was decoration.
+
+- Removing one is not bare deletion where the heading under it was figurative: the plain label becomes the heading ("Opening hours" over "When to find us" becomes "Opening hours").
+- A page may use eyebrows on some blocks and not others, as long as the ones it uses share one recipe.
+- Other ways to open a block, one or two per page: nothing but air and a heading that names its subject in its first words; a heavier lead-in inside the first paragraph; a rule that does more than divide (a double rule, a color edge); a change of ground; a numeral at graphic scale where the number is real and is the point; a real numbered list; a caption below the content in place of a label above it; a heading that stays pinned while its content scrolls.
+- Small type that is always legitimate: a figure's caption, a table head, a form label, a nav or tab label, a byline or date, a unit after its figure, a live status, a plan name.
+- Whatever opens it, a heading sits closer to what it heads than to what came before: at least twice the space above as below.
 
 ## Centered or left
 
@@ -73,8 +85,10 @@ Test each opener with a headline half as long and twice as long as the default. 
 ## Check
 
 - No element that wraps an opener carries a `max-w-*`; the headline and the lede each carry their own `ch` measure.
+- Deleting any eyebrow would lose a fact, a destination or an identifier; where it would not, the block opens another way.
+- Block headlines are large enough to read as statements, and the hero is clearly a step above them.
 - Lining up screenshots of every block, eyebrows are indistinguishable in style, and the three gaps measure the same in each.
-- No headline ends on a single orphaned word; no lede exceeds three lines at 1440px or 65 characters per line.
+- No headline ends on a single orphaned word; no lede exceeds three lines at 1440px or its measure.
 - Any centered lede is short (about 120 characters or fewer); longer ones are set left or split.
 - Left-aligned openers start exactly on the page's content edge.
 - Doubling the headline's length leaves the block intact at 1440px and 390px.

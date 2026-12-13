@@ -20,7 +20,7 @@ Width stays out of that class. The same article styles get used in a 65ch post, 
 <div class="prose mx-auto max-w-[65ch]"><!-- the rendered article HTML --></div>
 ```
 
-65ch is the ceiling from [type.md](../foundations/type.md); 58–62ch suits a 17px body. Code blocks and tables that want more room scroll inside themselves; the text column does not widen for them.
+65ch is the ceiling from [type.md](../foundations/type.md); 58–62ch suits a 17px body. (A `ch` is wider than an average letter, so these hold about 65–75 characters a line.) Code blocks and tables that want more room scroll inside themselves; the text column does not widen for them.
 
 ## Rhythm and body text
 
@@ -35,11 +35,23 @@ Article subheads use `var(--font-display)` like every other heading on the site,
 
 The post title lives outside the wrapper, in the page header, as markup you control. Set it with `text-pretty` rather than `text-balance`: balancing a long three-line title narrows every line to match the shortest, while `text-pretty` leaves the lines full and only rescues a stranded last word. Give each in-article heading a `scroll-margin-top` a little taller than the sticky header so anchor links do not land underneath it.
 
+## The page around the body
+
+The article's body is one column, and the page around it is designed too.
+
+- **The head**: a category or date in the label style, the title, then a deck (one or two sentences at lede size in the body tier) and a byline row with a small avatar, the name, the date and a reading time. Everything shares the body column's left edge.
+- **The first paragraph may lead in**: slightly larger, or with a drop cap (`first-letter:` float, about three lines tall, in the display face), one per article, only in a design with that editorial voice.
+- **A pull quote** is the display face at about twice the body size, with space above and below, and it repeats a line from the text, so it is `aria-hidden` or marked up as an aside.
+- **Wide figures** break out of the column on purpose. Give the article a grid with named lines (a content track of 65ch and a full track) so a figure, a table or a code block can take the wider track while text stays on the measure.
+- **Sidenotes**, where a design uses them, sit in the outer margin on desktop and fall inline, in the caption style, on a phone.
+- **The end**: an author block, a short list of related pieces by title, and the way back to the index. Not a second hero.
+- **Docs are a frame, not a column**: a side menu, the article, and a table of contents for the page, with the article still held to its measure ([navigation](navigation.md)).
+
 ## Every element that can arrive
 
 | Element | Treatment |
 |---|---|
-| `a` | Ink or accent text with an underline offset about 3px, the underline at reduced alpha and full strength on hover (`@variant hover`). Links in running text stay underlined; color alone does not mark them. |
+| `a` | Ink or accent text with an underline offset about 3px (`text-underline-offset`), a thickness of `from-font` or 1px, the underline at reduced alpha and full strength on hover (`@variant hover`). Links in running text stay underlined; color alone does not mark them. |
 | `ul`, `ol` | `padding-left` about 1.4em, `disc` and `decimal` restored, markers in `color-mix(in srgb, var(--muted-foreground) 80%, transparent)` via `::marker`; 0.4em between items; nested lists tighten to the item gap. |
 | `blockquote` | A 2–3px left rule in `var(--color-border-strong)` or the accent, 1.25rem of padding, foreground text. Italic only if the display face has a real italic. |
 | inline `code` | `var(--font-mono)` at 0.9em on `var(--muted)` with a small radius and 0.1em/0.35em padding; no backtick pseudo-elements. |
@@ -66,3 +78,4 @@ A transition added here (a link's underline color is the usual one) follows moti
 - Title and subheads share the display family; no more than three weights appear on the page.
 - A code block and a wide table scroll inside themselves at 390px; the page does not scroll sideways, and a long URL wraps.
 - The stylesheet has a rule for every tag in the table above, and none of them contains a hex value or a palette color.
+- The title, deck, byline and body share one left edge, and any figure wider than the column is wider on purpose and aligned to the page grid.

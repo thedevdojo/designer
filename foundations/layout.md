@@ -50,6 +50,47 @@ Write the phone layout as the unprefixed classes and add to it upward: `sm:` for
 - Decide the stacking order. A split that reads text-then-visual on desktop should not bury the button two screens under a tall mock on a phone.
 - Wide things that cannot reflow — a comparison table, a code sample — scroll inside their own box with a visible edge. The page itself never scrolls sideways.
 
+## The widths in between, and beyond
+
+Designing 390 and 1440 leaves the middle to chance, and the middle is where tablets and small laptops live.
+
+- **640–1023** is its own layout. Three columns usually become two, a split may stack with its visual capped in height, and the header keeps its call to action beside the menu button. A phone stack stretched to 900px wide (one huge card per row) is as wrong as desktop columns squeezed to it.
+- **1024–1279** is the small laptop: full navigation if it fits, tighter gaps, and the hero checked at 800px tall.
+- **Breakpoints come from the content.** Add one where this layout stops working, not where a device list says; show the nav links as soon as they fit.
+- **1920 and up**: the container stays capped and centered and the margins grow. Grids keep their 1440 column count, nothing sized in `vw` goes without a ceiling, and the hero still fits one screen.
+- **320** is walked as well as 390: it is the narrowest phone and it is what a desktop becomes at 400% zoom ([accessibility.md](accessibility.md)).
+- **Zoom out to test structure.** At 50% browser zoom a page shows its skeleton: drifting edges, uneven gaps and a missing rhythm are suddenly obvious.
+
+The full list of widths and what counts as broken at each is in [viewport-checks](../reference/viewport-checks.md).
+
+## Input, safe areas and what is hidden
+
+- **Capability, not width.** A wide screen may be touch and a narrow one may have a mouse. Hover styles belong in `@media (hover: hover)` (Tailwind's `hover:` does this), and larger targets come from `pointer-coarse:` where a control is small on desktop.
+- **Safe areas.** With `viewport-fit=cover`, fixed bars and full-bleed content respect the notch and the home bar: `padding-inline: max(1.5rem, env(safe-area-inset-left))`, `pb-[env(safe-area-inset-bottom)]` on a bottom bar.
+- **Heights in `dvh` or `svh`.** `100vh` on a phone is taller than the visible screen while the browser's bars show.
+- **Hidden content needs a cue.** A row that scrolls sideways shows it by cutting its last visible item at the edge, 16–32px of the next one peeking. A recipe that keeps the page gutter and snaps cleanly:
+
+```html
+<ul class="flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain px-6 scroll-px-6" tabindex="0" role="region" aria-label="Customer stories">
+    <li class="w-[85%] shrink-0 snap-start sm:w-[45%] lg:w-[30%]">…</li>
+</ul>
+```
+
+  The first item starts on the page's left edge, the padding is inside the scroller so nothing looks clipped, and the list can be scrolled from the keyboard. A rail stays a rail on a phone.
+- **A phone gets the content.** Text shown at 1440 and hidden at 390, navigation aside, is a defect, not a responsive strategy.
+- **Source order is visual order.** No `order-*` or `flex-row-reverse` to rearrange content between breakpoints; the keyboard and a screen reader follow the markup.
+
+## Things that break widths
+
+- `w-screen` and `100vw` include the scrollbar and cause sideways scroll: use `w-full`.
+- A fixed `h-*` on a box that holds text clips it when the text grows: use `min-h-*`.
+- A flex or grid child holding a long word, a URL or a `<pre>` needs `min-w-0`. An arbitrary grid template with a picture inside is written `[minmax(0,5fr)_minmax(0,7fr)]`; a bare `fr` track is pushed wide by its content.
+- A sideways-scroll guard on the root is `overflow-x: clip`, never `hidden`, which makes a scroll container and breaks `position: sticky`. The guard hides nothing that matters only if the real overflow has been found and fixed first.
+- Two sticky elements at `top-0` collide: the second takes a `top` equal to the first one's height.
+- A scrolling panel inside the page takes `overscroll-contain`, so reaching its end does not scroll the page behind.
+- One split line per page helps: where several blocks divide the width, they divide it at the same place, and split rows are top-aligned or centered consistently.
+- A picture that must run full-bleed inside a reading column uses a grid with named lines (a content track and a full track), not negative margins guessed per breakpoint.
+
 ## Container queries
 
 A breakpoint knows the width of the window, not the width of the slot a component was given. A card that appears three-up in one block and alone in a sidebar-width column in another needs to respond to its slot. Put `@container` on the closest wrapper around the thing that adapts — the grid cell or the card's own shell — and use `@md:`, `@xl:` and so on inside it. Putting it on the page container gives you a viewport query with extra steps, because that element is nearly as wide as the window.
@@ -70,5 +111,9 @@ Use viewport breakpoints for page structure (columns per block, block padding, n
 - No left-aligned heading group starts visibly inside the page margin.
 - Full-width grids reach both container edges; only self-contained objects sit in a narrower box.
 - A centered block never follows a left-aligned one without a visible reset between them.
+- `document.documentElement.scrollWidth - clientWidth` is 0 at 320, 390, 768, 1024, 1440 and 1920, and a sticky header still sticks.
+- At 320px and at 200% zoom nothing clips or overlaps; at 1920 the page is the 1440 layout with wider margins.
+- Between 640 and 1023 the layout has been composed, not left as squeezed desktop columns or a stretched phone stack.
+- A sideways scroller shows a cut-off item at its edge, and its first item starts on the page's left edge.
 - At 390px: one column, no sideways scroll, body copy at 16px or larger, tap targets at 44px, and the call to action arrives before the tall visual or immediately after the lede.
 - `@container` sits on a component's near wrapper, not on the block's `max-w-*` element.
