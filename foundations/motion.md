@@ -25,7 +25,7 @@ Every duration and curve on the page comes from this table. Two easing tokens ca
 | Dropdown close | 150–180ms | `ease-in` or same ease | exits are faster than entrances |
 | Mobile sheet | 280–320ms | `--ease-out-quart` | translate −8px + opacity; lock body scroll |
 | Accordion (`<details>`) | 300–350ms | `--ease-out-quart` | `interpolate-size: allow-keywords` + `::details-content` — the one sanctioned height animation |
-| Scroll reveal | 700–900ms | `--ease-spring` | opacity 0→1, translate 18px→0, an optional blur 6px→0. One recipe for the page, on the blocks that earn it; many pages need none |
+| Scroll reveal | 550–900ms | `--ease-spring` | opacity 0→1, translate 18–24px→0, an optional blur 6px→0. One recipe per kind of content (below), on the blocks that earn it; many pages need none |
 | Arrival cascade (hero) | 70ms steps, ≤ 6 steps | `--ease-spring` | `.reveal-1 … .reveal-6` delays |
 | Marquee / ticker | 30–60s loop | `linear` | a choice, not a default; a visible pause control when it runs past five seconds, stops on focus; a static wrapped row under reduced motion |
 | Number count-up | 900–1400ms | `--ease-out-quart` | only on a signature stat and a real figure, once; final value in the markup, and shown at once under reduced motion |
@@ -79,13 +79,13 @@ Two more curves, for designs that want them named: a move between two on-screen 
 - **Order follows reading order**: eyebrow, headline, supporting line, actions, then the visual. A cascade that lands the button before the headline has introduced the page backwards.
 - **Once.** A reveal does not replay when scrolled back to; the signature beat resolves and holds. The only loops are the table's marquee, a progress indicator while something is pending, and at most one short loop inside a product visual (2.5–4s, starting and ending on a finished frame) or one slow ambient loop the design names.
 - **Loops stop when nobody is looking.** Anything that runs continuously pauses off-screen, in a hidden tab and under reduced motion, and anything that moves for more than five seconds has a visible pause control ([accessibility.md](accessibility.md)). Pausing on hover alone does not count.
-- **Not every block reveals.** The same fade-up on every section is one of the most recognized generated patterns. Keep one reveal recipe and spend it on the few blocks whose arrival means something; the rest are simply there.
-- **A budget helps.** A page rarely needs more than three kinds of motion: one reveal, one hover answer, one functional or signature moment.
+- **Not every block reveals.** The same fade-up on every section is one of the most recognized generated patterns. Keep the reveal to the few blocks whose arrival means something; the rest are simply there. Where several do reveal, the recipe follows what the block is made of ([below](#a-reveal-per-kind-of-content)).
+- **A budget helps.** A page rarely needs more than three kinds of motion: its reveals, one hover answer, one functional or signature moment.
 - **When a layer opens over the page, the page steps back.** The mobile sheet covers it; a `<dialog>` dims it through `::backdrop` in a dark token at partial opacity, fading with the dialog's own timing. A panel floating over a fully lit, fully interactive page has no staging.
 
 ## Same kind, same motion
 
-Every button shares one transition; every card-link one; every dropdown one; every reveal one. Define each once — in the stylesheet, or as one utility string repeated exactly — and never retune it per block. When a new block's hover "needs" 300ms where the rest use 200ms, the block is wrong, not the system. The quick test: search the project for `duration-` and for `transition` in the stylesheet; the distinct values should be countable on one hand and each should map to a row of the timing table.
+Every button shares one transition; every card-link one; every dropdown one; every reveal of a kind one. Define each once — in the stylesheet, or as one utility string repeated exactly — and never retune it per block. When a new block's hover "needs" 300ms where the rest use 200ms, the block is wrong, not the system. The quick test: search the project for `duration-` and for `transition` in the stylesheet; the distinct values should be countable on one hand and each should map to a row of the timing table.
 
 ## Cheap to run
 
@@ -96,6 +96,21 @@ Every button shares one transition; every card-link one; every dropdown one; eve
 - `will-change` is a fix for a stutter you have watched happen, on the element that stutters, for `transform` or `opacity`. It is not a default and never goes on a whole block or a grid of cards: each one holds a layer in memory, and it creates a stacking context and a containing block for fixed children as a side effect.
 - No shadows or filters on items inside a moving marquee. Its track holds the sequence twice and moves from 0 to −50% with fixed item widths, so the seam never jumps; its ends fade with a mask ([decoration.md](decoration.md)); nothing a visitor must read carefully goes in one.
 
+## A reveal per kind of content
+
+One fade-up on every block is the tell; three unrelated entrances is a second site. The middle is a small family, chosen by what the block is made of, with the plan giving each block one of them or none ([page-plans](../reference/page-plans.md)):
+
+| Kind | For | What moves | Timing |
+|---|---|---|---|
+| Rise | a text group: opener, list, prose | up 18–24px and fades; children 70ms apart, the whole stagger within about 240ms | about 550ms, `--ease-spring` |
+| Media | a photograph or product visual | the picture scales from about 1.05 to 1 and fades, inside a frame that never moves | about 700ms, `--ease-spring` |
+| Row | a row of cards or tiles | cards rise about 28px, starting from the middle of the row and working outward, 80ms apart | about 700ms, `--ease-spring` |
+
+- The three share one curve and one feel, so they read as one hand. A design that wants only the first is complete with it.
+- A block has one kind. A split whose text rises while its picture settles is two blocks' worth of motion in one view; pick the one the block is about.
+- Neighboring blocks that both reveal use different kinds, which follows from their content differing ([rhythm-and-variety](../principles/rhythm-and-variety.md)).
+- The media kind scales the picture, never its frame: the frame is `overflow-hidden` at its fixed ratio, so nothing around it shifts.
+
 ## Reveals that cannot hide content
 
 The resting state in the markup is the finished state. A reveal may hide content only in a way that fails open:
@@ -104,6 +119,30 @@ The resting state in the markup is the finished state. A reveal may hide content
 - One `IntersectionObserver`, not a scroll listener, with `rootMargin: '0px 0px -10% 0px'`, and `unobserve` after the first hit so nothing replays.
 - Elements already in view when the script starts are marked visible at once. Reloading halfway down a page must not leave a blank screen.
 - A CSS-only fail-safe is cheap: give the hidden state an animation that makes it visible after a few seconds regardless.
+- Sturdier still: no hidden state in the stylesheet at all. The script holds at their first frame only the elements that are wholly below the viewport when it runs, and plays each once as it scrolls in. Anything on screen at first paint, and everything when the script never runs, is simply there:
+
+```js
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const held = new WeakMap();
+    const io = new IntersectionObserver(entries => entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        io.unobserve(e.target);
+        held.get(e.target).play();
+    }), { rootMargin: '0px 0px -10% 0px' });
+    document.querySelectorAll('[data-reveal]').forEach(el => {
+        if (el.getBoundingClientRect().top < innerHeight) return; // already in view: never hidden
+        const a = el.animate(
+            [{ opacity: 0, translate: '0 18px' }, { opacity: 1, translate: '0 0' }],
+            { duration: 700, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', fill: 'backwards' });
+        a.pause();
+        held.set(el, a);
+        io.observe(el);
+    });
+    document.addEventListener('visibilitychange', () => {
+        if (document.hidden) document.getAnimations().forEach(a => a.finish());
+    });
+}
+```
 - The hero's main picture is never hidden waiting to animate; it is the largest thing the first screen paints.
 - Text is never split into letters. A word-by-word headline reveal is an option for the one signature headline: each word rises 20px over about 800ms on `--ease-spring`, 60–80ms apart, the parent carries the full sentence as its accessible name with the word spans `aria-hidden`, and it never applies to text containing links.
 
@@ -161,5 +200,6 @@ Things that move pass over and under other things, so the order has to be decide
 - With reduced motion on, every page is fully visible and nothing travels, scales or loops, while hovers, presses and opened panels still show their state.
 - With JavaScript off, every heading and block is visible; reloading while scrolled halfway shows the content in view at once.
 - Every loop longer than five seconds has a visible pause control and stops off-screen; no fade-up is applied to every block by rote.
+- Blocks that reveal use at most three recipes, one per kind of content (text, picture, card row); no block runs two, and a revealing picture scales inside a frame that stays still.
 - Hovering the edge of any link or card does not make it flicker, and no disabled button presses.
 - At one-tenth speed no transition dips to empty, replays or snaps at its last frame.

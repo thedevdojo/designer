@@ -94,3 +94,4 @@ The mono uppercase eyebrow has become as recognizable as the sans one. It is a c
 - No paragraph runs wider than 65ch or narrower than about 45 characters, nothing meant to be read is under 16px at 390, and nothing at all renders under 12px.
 - No heading ends on a lone word, including after its text is swapped for a longer string.
 - Every eyebrow on the page is the same size, case, tracking and distance from its heading.
+- No family is declared or loaded that the direction did not name: `grep -rhoE "font-family:[^;]+|family=[^&\"']+" <src> | sort -u` lists the direction's faces and their fallbacks, and nothing else.

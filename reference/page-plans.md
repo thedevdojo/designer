@@ -79,6 +79,18 @@ A vocabulary for naming where a plan landed. Design the page the brief asks for,
 
 **Mirror test.** Would the neighboring brief in the same category get this exact combination? If yes, change one decision: where headings sit, how the body is composed, how blocks are divided, how the action is voiced, or how pictures are treated.
 
+## What the plan writes down
+
+One line per section, before any markup, so the decisions that make a page hang together are made once and can be checked:
+
+- its name, and the one claim it makes;
+- its composition ([rhythm-and-variety](../principles/rhythm-and-variety.md)), and its reference picture where the project has a library ([section-references](section-references.md));
+- its ground, taken from the direction's ordered list;
+- its pictures: what each shows, its role and its ratio;
+- how it arrives: one reveal kind or none ([motion](../foundations/motion.md)).
+
+Read down the column of compositions, then the column of grounds, then the column of reveals. A column that says the same thing five times is the template showing.
+
 ## A place people visit
 
 For a restaurant, shop, salon, clinic or venue, the practical block is part of the design, not footer material:

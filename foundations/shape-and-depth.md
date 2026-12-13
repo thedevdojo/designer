@@ -80,7 +80,7 @@ A page is either flat, with hairlines only, or it uses a hairline plus one soft 
 
 ## Check
 
-- Listing the distinct `rounded-*` values on the page gives one family of three or four steps, and every `rounded-full` is on a naturally round object.
+- Listing the distinct `rounded-*` values on the page gives one family of three or four steps, and every `rounded-full` is on a naturally round object. `grep -rhoE "rounded(-[a-z]+)*-(\[[^]]+\]|[0-9a-z]+)|border-radius:[^;]+" <src> | sort | uniq -c` shows them; a value outside the direction's scale, or more than five distinct ones, is drift.
 - Wherever a rounded element sits within about 12px of a rounded parent, the inner radius is visibly smaller and the curves look parallel.
 - The page uses at most two shadow values, both defined once as tokens in the stylesheet, or none.
 - No shadowed element has an opaque gray border or a visible ring-plus-border double edge, and none is darker than the surface beneath it.

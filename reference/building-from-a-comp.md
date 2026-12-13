@@ -8,6 +8,8 @@ A comp supplied by the person is the specification. The goal is "visually faithf
 
 A concept picture made by an image generator is different: it is a target for the first screen's composition, never an asset to embed, and its details are not instructions. Generators hand back tracked small-caps labels, violet gradients, glass and fake browser windows by habit. "The picture had it" is never a reason. Take its composition, not its compliance.
 
+A picture of one section from another site, used for its composition alone, is a third thing, with its own rules in [section-references](section-references.md).
+
 Either way, the accessibility floors still hold ([accessibility](../foundations/accessibility.md)). Where a comp's color pair fails contrast, build the nearest passing value and say so.
 
 ## Read it before coding

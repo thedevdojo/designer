@@ -44,7 +44,7 @@ To escape one, move the accent first, the ground second, and the display face la
 
 Good directions are borrowed from somewhere real. List about seven concrete things from the audience's world: objects, places, documents, tools, graphic traditions. For a climbing gym: route cards, chalk, taped holds, topo maps, guidebook grids. For an accounting tool: ledgers, receipts, bank statements, rubber stamps. Ask what this would have been before the web, and what it would be as a physical object. One of those usually gives the page its palette, its one unusual component and its voice.
 
-A reference somebody cites sets the craft bar, not the look. Take its hierarchy, pacing and care. Never its identity, layout or copy.
+A reference somebody cites sets the craft bar, not the look. Take its hierarchy, pacing and care. Never its identity, layout or copy. A library of section pictures is a different tool: each lends one section's composition under a contract, and never its identity ([section-references](../reference/section-references.md)).
 
 ## The four levers agree
 
@@ -85,13 +85,15 @@ Light or dark comes from where and how the thing is used (a kitchen tablet at no
 
 About ten lines, before any markup. This is what every later decision is checked against.
 
-- The idea in one sentence, and the decisive move.
+- The idea in one sentence.
+- **Signature**: the decisive move, with the two or three facts that keep it itself. "The name set across the hero photograph with the roofline in front of its lower letters: once on the page, regular weight, at least 88% of the content width" can be checked. "Bold typography" cannot.
 - Ground, ink and accent as actual values, and the color strategy ([color.md](../foundations/color.md)).
+- **Restraint**: where the strongest color goes, as a short closed list, and where it never goes. "The arrow well in the primary button, focus and selected states, one full band. Never a card fill, an icon tint or text on white."
+- **Grounds**: the section backgrounds in order, top to bottom ("photograph, near-white, near-white, one yellow band, near-white, near-black close"), and no others ([backgrounds](../foundations/backgrounds.md)).
 - The faces, and the one type move.
-- Radius, and the depth stance (flat, hairline, shadowed).
-- Which bands the page may use, and how many.
-- How pictures are treated, and where they come from.
-- The button pair.
+- Radius as a short scale of actual values, and the depth stance (flat, hairline, shadowed).
+- How pictures are treated (one grade, and one crop per set), and where they come from.
+- **One of each part**: the card, the label, the primary button and the secondary, each described once in a line. The page uses no second version of any of them.
 - How motion behaves, and whether there is a signature beat.
 - The copy voice in a phrase.
 - Three to five do-nots specific to this design's own way of going wrong.
@@ -101,6 +103,8 @@ Then get the hierarchy working in plain neutrals before the look goes on. A page
 ## Check
 
 - The idea can be said in one sentence, and the decisive move can be pointed at in the first screen and again further down.
+- The written direction names a signature with facts a reviewer can measure, a closed list of where the strongest color goes, and the grounds in order; the page matches all three.
+- Counting them on the page gives one card recipe, one label style, one primary button and one secondary.
 - Put a competitor's name on the page: the headline, the hero and at least one block stop making sense.
 - The palette and typeface could not be guessed from the trade alone, or the brief asked for the familiar route.
 - Typeface, color, radius and copy voice all describe the same personality.
